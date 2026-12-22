@@ -8,7 +8,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { LANGUAGES, SITE_CONFIG, TOPICS } from './data/siteConfig.js';
+import { LANGUAGES, SITE_CONFIG } from './data/siteConfig.js';
 import { ARTICLES } from './data/articles.js';
 import LegalModal, { LEGAL_TABS } from './components/LegalModal.jsx';
 import ArticleReaderModal from './components/ArticleReaderModal.jsx';
@@ -194,7 +194,7 @@ export default function App() {
     ? 'Saved Articles'
     : topic === 'all'
       ? 'Latest Articles'
-      : TOPICS.find((t) => t.id === topic)?.label || 'Articles';
+      : visibleArticles[0]?.tag || topic;
 
   return (
     <>
@@ -310,22 +310,6 @@ export default function App() {
               </button>
             </div>
           </div>
-
-          <nav className="nav-bar" aria-label="Topics">
-            {TOPICS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`tab-btn ${!showSaved && topic === item.id ? 'active' : ''}`}
-                onClick={() => {
-                  setShowSaved(false);
-                  setTopic(item.id);
-                }}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
         </div>
       </header>
 
