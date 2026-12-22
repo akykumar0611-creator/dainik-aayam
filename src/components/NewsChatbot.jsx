@@ -48,6 +48,7 @@ export default function NewsChatbot({ articles = [], edition = 'hi', categoryLab
       const compactArticles = articles.slice(0, 14).map((a) => ({
         title: a.title,
         source: a.source,
+        sourceCount: a.sourceCount || 1,
         summary: a.summary || '',
       }));
 
@@ -59,7 +60,7 @@ export default function NewsChatbot({ articles = [], edition = 'hi', categoryLab
           edition,
           category: categoryLabel,
           articles: compactArticles,
-          history: messages.slice(-4),
+          history: messages.slice(1).slice(-4),
         }),
       });
 
