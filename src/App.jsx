@@ -89,6 +89,8 @@ export default function App() {
   const [hideRead, setHideRead] = useState(false);
   const [briefOpen, setBriefOpen] = useState(true);
   const [expandedClusters, setExpandedClusters] = useState(() => new Set());
+  const [aiSummaries, setAiSummaries] = useState({});
+  const [aiLoading, setAiLoading] = useState({});
   const [showPrefsModal, setShowPrefsModal] = useState(false);
   const [keywordInput, setKeywordInput] = useState('');
 
@@ -248,6 +250,53 @@ export default function App() {
       else next.add(id);
       return next;
     });
+  };
+
+  const toggleExplainArticle = async (article) => {
+    const key = article.link;
+    if (aiLoading[key]) return;
+
+    // Toggle open/closed if already fetched in this session (saves free AI quota)
+    if (aiSummaries[key]?.text) {
+      setAiSummaries((prev) => ({
+        ...prev,
+        [key]: { ...prev[key], open: !prev[key].open },
+      }));
+      return;
+    }
+
+    setAiLoading((prev) => ({ ...prev, [key]: true }));
+    try {
+      const res = await fetch('/api/explain', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: article.title,
+          summary: article.summary || '',
+          source: article.source,
+          targetLang: 'hi',
+        }),
+      });
+      if (!res.ok) throw new Error('Explain API unavailable');
+      const data = await res.json();
+      setAiSummaries((prev) => ({
+        ...prev,
+        [key]: {
+          text: data.text || 'Could not generate a quick summary right now.',
+          open: true,
+        },
+      }));
+    } catch {
+      setAiSummaries((prev) => ({
+        ...prev,
+        [key]: {
+          text: 'On-demand AI summary runs on Cloudflare Workers AI once deployed to dainikaayam.com.',
+          open: true,
+        },
+      }));
+    } finally {
+      setAiLoading((prev) => ({ ...prev, [key]: false }));
+    }
   };
 
   const togglePinnedCategory = (catId) => {
@@ -759,9 +808,23 @@ export default function App() {
                       <p className="card-summary hindi-text">{article.summary}</p>
                     )}
 
-                    {/* 3. Compare Coverage */}
-                    {related.length > 0 && (
-                      <div>
+                    {/* On-demand AI Brief + Compare Coverage */}
+                    <div className="card-inline-tools">
+                      <button
+                        type="button"
+                        className={`compare-toggle ai-explain-btn ${aiSummaries[article.link]?.open ? 'active' : ''}`}
+                        onClick={() => toggleExplainArticle(article)}
+                        disabled={Boolean(aiLoading[article.link])}
+                      >
+                        <Sparkles size={12} />
+                        {aiLoading[article.link]
+                          ? 'Summarizing...'
+                          : edition === 'en'
+                            ? 'In Simple Hindi'
+                            : 'Explain Simply'}
+                      </button>
+
+                      {related.length > 0 && (
                         <button
                           type="button"
                           className="compare-toggle"
@@ -771,27 +834,36 @@ export default function App() {
                           Compare coverage ({related.length + 1})
                           {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                         </button>
+                      )}
+                    </div>
 
-                        {isExpanded && (
-                          <div className="compare-list">
-                            {related.map((rel) => (
-                              <div key={rel.link} className="compare-item">
-                                <a
-                                  href={rel.link}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="hindi-text"
-                                  onClick={() => markAsRead(rel.link)}
-                                >
-                                  {rel.title}
-                                </a>
-                                <span className="compare-item-meta">
-                                  {rel.source} · {formatTimeAgo(rel.pubDate)}
-                                </span>
-                              </div>
-                            ))}
+                    {aiSummaries[article.link]?.open && (
+                      <div className="ai-brief-box hindi-text">
+                        <p>{aiSummaries[article.link].text}</p>
+                        <span className="ai-brief-credit">
+                          AI summary of headline · Credit: {article.source}
+                        </span>
+                      </div>
+                    )}
+
+                    {related.length > 0 && isExpanded && (
+                      <div className="compare-list">
+                        {related.map((rel) => (
+                          <div key={rel.link} className="compare-item">
+                            <a
+                              href={rel.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hindi-text"
+                              onClick={() => markAsRead(rel.link)}
+                            >
+                              {rel.title}
+                            </a>
+                            <span className="compare-item-meta">
+                              {rel.source} · {formatTimeAgo(rel.pubDate)}
+                            </span>
                           </div>
-                        )}
+                        ))}
                       </div>
                     )}
                   </div>

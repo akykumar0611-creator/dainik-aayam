@@ -1254,3 +1254,45 @@ body {
     height: 62vh;
   }
 }
+
+/* On-demand AI Brief & inline card tools */
+.card-inline-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.card-inline-tools .compare-toggle {
+  margin-top: 0;
+}
+
+.ai-explain-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ai-explain-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.ai-brief-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  color: var(--text);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.ai-brief-credit {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.7rem;
+  color: var(--text-subtle);
+}

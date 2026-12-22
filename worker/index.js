@@ -1,5 +1,6 @@
 import { onRequestGet } from '../functions/api/news.js';
 import { handleChatRequest } from '../functions/api/chat.js';
+import { handleExplainRequest } from '../functions/api/explain.js';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -35,6 +36,19 @@ export default {
         });
       }
       return handleChatRequest(request, env);
+    }
+
+    if (url.pathname === '/api/explain') {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: CORS_HEADERS });
+      }
+      if (request.method !== 'POST') {
+        return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+          status: 405,
+          headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+        });
+      }
+      return handleExplainRequest(request, env);
     }
 
     return env.ASSETS.fetch(request);
