@@ -13,7 +13,6 @@ import { ARTICLES } from './data/articles.js';
 import LegalModal, { LEGAL_TABS } from './components/LegalModal.jsx';
 import ArticleReaderModal from './components/ArticleReaderModal.jsx';
 import NewsChatbot from './components/NewsChatbot.jsx';
-import AdminStudio from './components/AdminStudio.jsx';
 
 const STORAGE_BOOKMARKS = 'dainik_aayam_saved_articles';
 const STORAGE_THEME = 'dainik_aayam_theme';
@@ -54,11 +53,6 @@ function buildWhatsAppUrl(article) {
 export default function App() {
   const [topic, setTopic] = useState('all');
   const [showSaved, setShowSaved] = useState(false);
-  const [showAdmin, setShowAdmin] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const params = new URLSearchParams(window.location.search);
-    return params.get('admin') === '1' || window.location.pathname === '/admin';
-  });
   const [searchQuery, setSearchQuery] = useState('');
   const [activeLegalPage, setActiveLegalPage] = useState(null);
   const [activeArticle, setActiveArticle] = useState(() => {
@@ -201,21 +195,6 @@ export default function App() {
     : topic === 'all'
       ? 'Latest Articles'
       : visibleArticles[0]?.tag || topic;
-
-  if (showAdmin) {
-    return (
-      <AdminStudio
-        onBack={() => {
-          setShowAdmin(false);
-          try {
-            window.history.pushState({}, '', '/');
-          } catch {
-            // ignore
-          }
-        }}
-      />
-    );
-  }
 
   return (
     <>
