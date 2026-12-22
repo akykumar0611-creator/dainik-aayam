@@ -1,15 +1,23 @@
 import { handleChatRequest } from '../functions/api/chat.js';
 import { handleTranslateRequest } from '../functions/api/translate.js';
+import { handleAdminRequest } from '../functions/api/admin.js';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname.startsWith('/api/admin/')) {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: CORS_HEADERS });
+      }
+      return handleAdminRequest(request, env, url.pathname);
+    }
 
     if (url.pathname === '/api/chat') {
       if (request.method === 'OPTIONS') {
