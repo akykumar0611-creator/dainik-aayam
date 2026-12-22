@@ -228,7 +228,7 @@ export const ARTICLES = [
     readTime: '5 min read',
     featured: true,
     image: '/images/core-sector.jpg',
-    imageCredit: 'Illustration: Dainik Aayam Editorial',
+    imageCredit: 'Editorial Photo: Dainik Aayam',
     body: [
       '## Why Is It in the News?',
       'Core sector growth slowed to 4.5 per cent in November, from 11.6 per cent in October. Output was still higher than a year earlier, but it grew much more slowly.',
@@ -364,7 +364,7 @@ export const ARTICLES = [
     readTime: '5 min read',
     featured: true,
     image: '/images/coal-mine-safety.jpg',
-    imageCredit: 'Illustration: Dainik Aayam Editorial',
+    imageCredit: 'Editorial Photo: Dainik Aayam',
     body: [
       '## Why Is It in the News?',
       'An explosion tore through the Chinakuri No. 3 underground mine near Asansol, run under Eastern Coalfields Limited with a private operator. At least 42 workers have died and others remain missing. A methane blast is suspected, but the official cause is yet to be established.',
@@ -472,7 +472,7 @@ export const ARTICLES = [
     readTime: '6 min read',
     featured: true,
     image: '/images/mekedatu.jpg',
-    imageCredit: 'Illustration: Dainik Aayam Editorial',
+    imageCredit: 'Editorial Photo: Dainik Aayam',
     body: [
       '## Why Is It in the News?',
       'The National Board for Wildlife has recommended conditional clearance for survey and boring work at the site, inside the Cauvery Wildlife Sanctuary. This allows investigation only, not construction. Tamil Nadu has objected strongly and asked the Prime Minister to cancel it.',
