@@ -1,21 +1,126 @@
-import React, { useState } from 'react';
-import { ArrowLeft, Check, ExternalLink, Link2, Share2, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft, Check, ExternalLink, Languages, Link2, Share2, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig.js';
+
+const TRANSLATION_CACHE_PREFIX = 'dainik_aayam_tr_';
 
 function getArticleUrl(article) {
   return `https://${SITE_CONFIG.domain}/?article=${encodeURIComponent(article.id)}`;
 }
 
-function buildShareUrl(article) {
+function buildShareUrl(article, titleOverride) {
   const url = getArticleUrl(article);
-  const text = `${article.title}\n\nRead on ${SITE_CONFIG.name}: ${url}`;
+  const text = `${titleOverride || article.title}\n\nRead on ${SITE_CONFIG.name}: ${url}`;
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+function readCachedTranslation(articleId, targetLang) {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(`${TRANSLATION_CACHE_PREFIX}${articleId}_${targetLang}`);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedTranslation(articleId, targetLang, data) {
+  try {
+    localStorage.setItem(
+      `${TRANSLATION_CACHE_PREFIX}${articleId}_${targetLang}`,
+      JSON.stringify(data)
+    );
+  } catch {
+    // ignore storage quota errors
+  }
 }
 
 export default function ArticleReaderModal({ article, onClose }) {
   const [copied, setCopied] = useState(false);
+  const [viewLang, setViewLang] = useState(article?.language || 'en');
+  const [translated, setTranslated] = useState(null);
+  const [translating, setTranslating] = useState(false);
+  const [trError, setTrError] = useState('');
+
+  useEffect(() => {
+    if (!article) return;
+    setViewLang(article.language || 'en');
+    setTranslated(null);
+    setTranslating(false);
+    setTrError('');
+  }, [article]);
 
   if (!article) return null;
+
+  const originalLang = article.language || 'en';
+
+  const switchLanguage = async (targetLang) => {
+    setTrError('');
+    if (targetLang === originalLang) {
+      setViewLang(originalLang);
+      setTranslated(null);
+      return;
+    }
+
+    setViewLang(targetLang);
+
+    // 1. Built-in manual translation (instant, zero AI cost)
+    if (article.translations && article.translations[targetLang]) {
+      setTranslated(article.translations[targetLang]);
+      return;
+    }
+
+    // 2. Cached browser translation (instant, zero AI cost)
+    const cached = readCachedTranslation(article.id, targetLang);
+    if (cached && cached.title && Array.isArray(cached.body)) {
+      setTranslated(cached);
+      return;
+    }
+
+    // 3. On-demand free Cloudflare Workers AI translation
+    setTranslating(true);
+    try {
+      const res = await fetch('/api/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: article.title,
+          summary: article.summary,
+          body: article.body,
+          highlights: article.highlights || [],
+          targetLang,
+        }),
+      });
+      if (!res.ok) throw new Error('Translation unavailable');
+      const data = await res.json();
+      if (data.error || !data.title || !Array.isArray(data.body)) {
+        setTrError(data.error || 'Could not translate this article right now.');
+        setViewLang(originalLang);
+        setTranslated(null);
+        return;
+      }
+      const normalized = {
+        title: data.title,
+        summary: data.summary || article.summary,
+        body: data.body,
+        highlights: Array.isArray(data.highlights) ? data.highlights : [],
+      };
+      setTranslated(normalized);
+      writeCachedTranslation(article.id, targetLang, normalized);
+    } catch {
+      setTrError('Translation runs on Cloudflare Workers AI once deployed to dainikaayam.com.');
+      setViewLang(originalLang);
+      setTranslated(null);
+    } finally {
+      setTranslating(false);
+    }
+  };
+
+  const displayContent = viewLang !== originalLang && translated ? translated : article;
+  const isAiTranslated =
+    viewLang !== originalLang &&
+    !(article.translations && article.translations[viewLang]) &&
+    Boolean(translated);
 
   const copyLink = async () => {
     try {
@@ -33,87 +138,128 @@ export default function ArticleReaderModal({ article, onClose }) {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={article.title}
+      aria-label={displayContent.title}
     >
       <article
         className="modal-panel reader-modal-panel"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="reader-topbar">
-          <button
-            type="button"
-            className="reader-back-btn"
-            onClick={onClose}
-          >
+          <button type="button" className="reader-back-btn" onClick={onClose}>
             <ArrowLeft size={15} /> Back to Journal
           </button>
 
-          <div className="card-actions">
-            <button
-              type="button"
-              className="action-btn"
-              onClick={copyLink}
-              title={copied ? 'Link copied' : 'Copy shareable link'}
-              aria-label="Copy link"
-            >
-              {copied ? <Check size={15} /> : <Link2 size={15} />}
-            </button>
-            <a
-              href={buildShareUrl(article)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="action-btn wa"
-              title="Share article"
-              aria-label="Share article"
-            >
-              <Share2 size={15} />
-            </a>
-            <button
-              type="button"
-              className="action-btn"
-              onClick={onClose}
-              aria-label="Close reader"
-            >
-              <X size={16} />
-            </button>
-          </div>
-        </div>
-
-        <header className="reader-header">
-          <div className="reader-kicker">
-            <span>{article.tag}</span>
-            <span>·</span>
-            <span>{article.language === 'hi' ? 'Hindi' : 'English'}</span>
-            <span>·</span>
-            <span>{article.readTime}</span>
-          </div>
-
-          <h1 className="reader-title hindi-text">{article.title}</h1>
-          <p className="reader-summary hindi-text">{article.summary}</p>
-
-          <div className="reader-byline">
-            <span>By {article.author}</span>
-            <span>·</span>
-            <span>{article.date}</span>
-          </div>
-        </header>
-
-        <div className="reader-body hindi-text">
-          {(article.body || []).map((para, idx) => (
-            <p key={idx}>{para}</p>
-          ))}
-
-          {Array.isArray(article.highlights) && article.highlights.length > 0 && (
-            <div className="reader-highlights">
-              <h3>Key Takeaways</h3>
-              <ul>
-                {article.highlights.map((point, idx) => (
-                  <li key={idx}>{point}</li>
-                ))}
-              </ul>
+          <div className="reader-topbar-right">
+            <div className="edition-switch reader-lang-switch" role="group" aria-label="Read article in">
+              <Languages size={13} className="reader-lang-icon" />
+              <button
+                type="button"
+                className={`edition-btn ${viewLang === 'en' ? 'active' : ''}`}
+                onClick={() => switchLanguage('en')}
+                disabled={translating}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                className={`edition-btn ${viewLang === 'hi' ? 'active' : ''}`}
+                onClick={() => switchLanguage('hi')}
+                disabled={translating}
+              >
+                HI
+              </button>
             </div>
-          )}
+
+            <div className="card-actions">
+              <button
+                type="button"
+                className="action-btn"
+                onClick={copyLink}
+                title={copied ? 'Link copied' : 'Copy shareable link'}
+                aria-label="Copy link"
+              >
+                {copied ? <Check size={15} /> : <Link2 size={15} />}
+              </button>
+              <a
+                href={buildShareUrl(article, displayContent.title)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="action-btn wa"
+                title="Share article"
+                aria-label="Share article"
+              >
+                <Share2 size={15} />
+              </a>
+              <button
+                type="button"
+                className="action-btn"
+                onClick={onClose}
+                aria-label="Close reader"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          </div>
         </div>
+
+        {trError && <div className="notice-banner" style={{ marginBottom: 16 }}>{trError}</div>}
+
+        {isAiTranslated && (
+          <div className="reader-tr-note">
+            Translated into {viewLang === 'hi' ? 'Hindi' : 'English'} with Dainik Aayam AI.{' '}
+            <button
+              type="button"
+              className="reader-orig-btn"
+              onClick={() => switchLanguage(originalLang)}
+            >
+              View original ({originalLang.toUpperCase()})
+            </button>
+          </div>
+        )}
+
+        {translating ? (
+          <div className="reader-translating">
+            Translating article into {viewLang === 'hi' ? 'Hindi' : 'English'}...
+          </div>
+        ) : (
+          <>
+            <header className="reader-header">
+              <div className="reader-kicker">
+                <span>{article.tag}</span>
+                <span>·</span>
+                <span>{viewLang === 'hi' ? 'Hindi' : 'English'}</span>
+                <span>·</span>
+                <span>{article.readTime}</span>
+              </div>
+
+              <h1 className="reader-title hindi-text">{displayContent.title}</h1>
+              <p className="reader-summary hindi-text">{displayContent.summary}</p>
+
+              <div className="reader-byline">
+                <span>By {article.author}</span>
+                <span>·</span>
+                <span>{article.date}</span>
+              </div>
+            </header>
+
+            <div className="reader-body hindi-text">
+              {(displayContent.body || []).map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+
+              {Array.isArray(displayContent.highlights) && displayContent.highlights.length > 0 && (
+                <div className="reader-highlights">
+                  <h3>{viewLang === 'hi' ? 'मुख्य बिंदु' : 'Key Takeaways'}</h3>
+                  <ul>
+                    {displayContent.highlights.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </>
+        )}
 
         {Array.isArray(article.sources) && article.sources.length > 0 && (
           <footer className="reader-sources">

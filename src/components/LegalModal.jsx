@@ -55,19 +55,21 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
             <>
               <h3>About {SITE_CONFIG.name}</h3>
               <p>
-                <strong>{SITE_CONFIG.name}</strong> ({domain}) is an independent Hindi and
-                English digital journal focused on thoughtful, in-depth explainers,
-                analysis, and guides written in clear, everyday language.
+                <strong>{SITE_CONFIG.name}</strong> ({domain}) is an independent bilingual
+                digital journal — <strong>not</strong> a news aggregator — publishing
+                original, in-depth explainers, analysis, and guides in clear, everyday
+                language.
               </p>
               <p>
-                Instead of publishing noisy breaking-news alerts, we focus on fewer,
-                better-researched pieces that give readers real context and cite public,
-                verifiable references on every article.
+                Whether an article is written in English or Hindi, readers can switch
+                between <strong>EN</strong> and <strong>HI</strong> directly inside the
+                article reader. Every piece avoids noisy breaking-news clutter and cites
+                verifiable public references.
               </p>
               <ul>
-                <li><strong>Languages:</strong> Hindi (HI) and English (EN)</li>
-                <li><strong>Format:</strong> Original in-depth explainers &amp; guides</li>
-                <li><strong>Reader Experience:</strong> Clean, ad-free, no login required</li>
+                <li><strong>Languages:</strong> Read every article in English (EN) or Hindi (HI)</li>
+                <li><strong>Format:</strong> Original in-depth explainers, guides &amp; analysis</li>
+                <li><strong>Reader Experience:</strong> Calm, ad-free, no login required</li>
               </ul>
             </>
           )}
@@ -84,6 +86,12 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   <strong>Primary Sources:</strong> Where possible, we link directly to
                   official releases, regulatory bodies, and public records in each
                   article&apos;s <em>Sources &amp; References</em> section.
+                </li>
+                <li>
+                  <strong>English / Hindi Reading Option:</strong> When a reader switches
+                  languages inside an article that does not yet have a manual translation,
+                  our on-demand AI translator generates a reading version in the chosen
+                  language. Always refer to the original language version for exact wording.
                 </li>
                 <li>
                   <strong>Corrections:</strong> If you spot a factual error or outdated
@@ -122,9 +130,10 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 <li>
                   <strong>Infrastructure &amp; AI:</strong> This site is hosted on
                   Cloudflare Workers, which may process standard network metadata for
-                  security and caching. If you voluntarily use <em>Ask AI</em>, your
-                  question and visible article titles/summaries are sent to Cloudflare
-                  Workers AI to generate a response.
+                  security and caching. If you voluntarily use <em>Ask AI</em> or the
+                  on-demand <em>EN / HI</em> article translator, the relevant article text
+                  and your request are sent to Cloudflare Workers AI to generate the
+                  response or translation.
                 </li>
               </ul>
               <p>

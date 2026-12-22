@@ -1,4 +1,5 @@
 import { handleChatRequest } from '../functions/api/chat.js';
+import { handleTranslateRequest } from '../functions/api/translate.js';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -21,6 +22,19 @@ export default {
         });
       }
       return handleChatRequest(request, env);
+    }
+
+    if (url.pathname === '/api/translate') {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: CORS_HEADERS });
+      }
+      if (request.method !== 'POST') {
+        return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+          status: 405,
+          headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+        });
+      }
+      return handleTranslateRequest(request, env);
     }
 
     return env.ASSETS.fetch(request);

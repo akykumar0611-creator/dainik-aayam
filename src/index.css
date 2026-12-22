@@ -1764,3 +1764,56 @@ body {
     font-size: 1.5rem;
   }
 }
+
+/* Article Reader Language Switch & Translation Banner */
+.reader-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reader-lang-switch {
+  height: 30px;
+  padding-left: 7px;
+  gap: 2px;
+}
+
+.reader-lang-switch .edition-btn {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 0.72rem;
+}
+
+.reader-lang-icon {
+  color: var(--text-subtle);
+  margin-right: 2px;
+}
+
+.reader-tr-note {
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-subtle);
+}
+
+.reader-orig-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.reader-translating {
+  padding: 48px 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
