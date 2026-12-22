@@ -18,6 +18,8 @@ export const ARTICLES = [
     date: '2026-12-22',
     readTime: '6 min read',
     featured: true,
+    image: '/images/mekedatu.jpg',
+    imageCredit: 'Illustration: Dainik Aayam Editorial',
     body: [
       '## Why Is It in the News?',
       'The National Board for Wildlife has recommended conditional clearance for survey and boring work at the site, inside the Cauvery Wildlife Sanctuary. This allows investigation only, not construction. Tamil Nadu has objected strongly and asked the Prime Minister to cancel it.',
@@ -96,6 +98,8 @@ export const ARTICLES = [
     date: '2026-12-22',
     readTime: '4 min read',
     featured: true,
+    image: '/images/slow-journalism.jpg',
+    imageCredit: 'Illustration: Dainik Aayam Editorial',
     body: [
       'Most modern news websites compete on speed rather than clarity. Push notifications fire every few minutes, identical stories are rewritten across dozens of portals, and the reader is left with plenty of noise but very little context.',
       'In-depth reading flips that equation. Instead of chasing fifty disconnected fragments, one carefully structured article explains what happened, why it matters, what the background is, and which primary sources verify the facts.',
@@ -121,6 +125,8 @@ export const ARTICLES = [
     author: 'Dainik Aayam Editorial',
     date: '2026-12-21',
     readTime: '5 min read',
+    image: '/images/upi-india.jpg',
+    imageCredit: 'Illustration: Dainik Aayam Editorial',
     body: [
       'कुछ साल पहले तक किसी को तुरंत पैसे भेजने के लिए बैंक खाते का नंबर, IFSC कोड या नकदी की ज़रूरत पड़ती थी। आज केवल एक QR कोड स्कैन करके या मोबाइल नंबर डालकर कुछ ही सेकंड में सुरक्षित भुगतान हो जाता है।',
       'यूनिफाइड पेमेंट्स इंटरफेस (UPI) की सबसे बड़ी ताकत इसकी सरलता और कम लागत है। एक ही ऐप से कई बैंक खातों को जोड़ा जा सकता है, और छोटे से छोटे व्यापारी के लिए भी डिजिटल भुगतान लेना आसान हो गया है।',
@@ -147,6 +153,8 @@ export const ARTICLES = [
     author: 'Dainik Aayam Editorial',
     date: '2026-12-20',
     readTime: '5 min read',
+    image: '/images/inflation.jpg',
+    imageCredit: 'Illustration: Dainik Aayam Editorial',
     body: [
       'Inflation simply measures how quickly average prices rise over time. When headline inflation is reported at a certain percentage, it reflects a weighted basket of goods and services — including food, housing, fuel, healthcare, and education.',
       'That is why your personal experience can differ sharply from the national average. A household spending heavily on fresh vegetables or school fees may feel price changes far more strongly than someone whose biggest expense is a fixed-rate loan.',
@@ -173,6 +181,8 @@ export const ARTICLES = [
     author: 'Dainik Aayam Editorial',
     date: '2026-12-19',
     readTime: '4 min read',
+    image: '/images/ai-basics.jpg',
+    imageCredit: 'Illustration: Dainik Aayam Editorial',
     body: [
       'आजकल हर जगह आर्टिफिशियल इंटेलिजेंस या AI की चर्चा है। आसान भाषा में कहें तो AI ऐसे कंप्यूटर सिस्टम हैं जो बड़ी मात्रा में डेटा से पैटर्न पहचानकर लिखने, अनुवाद करने, जानकारी संक्षिप्त करने और सवालों के जवाब देने जैसे काम कर सकते हैं।',
       'शिक्षा, स्वास्थ्य, खेती और छोटे व्यवसायों में AI का उपयोग तेजी से बढ़ रहा है — उदाहरण के लिए कठिन विषय को सरल भाषा में समझना, दस्तावेज़ों का सारांश बनाना, या अलग-अलग भाषाओं में संवाद करना।',
@@ -198,6 +208,8 @@ export const ARTICLES = [
     author: 'Dainik Aayam Editorial',
     date: '2026-12-18',
     readTime: '3 min read',
+    image: '/images/misinformation.jpg',
+    imageCredit: 'Illustration: Dainik Aayam Editorial',
     body: [
       'Most false claims shared online are not sophisticated fakes — they are often old images given a new caption, short video clips taken out of context, or exaggerated headlines designed to trigger anger or fear.',
       'Before forwarding a viral message, pausing for sixty seconds usually reveals the truth. Check who originally published it, look for a date stamp, search the exact claim to see if independent outlets confirm it, and verify whether an official source has issued a statement.',

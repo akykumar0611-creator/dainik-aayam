@@ -41,6 +41,7 @@ export default function ArticleReaderModal({ article, onClose }) {
   const [translated, setTranslated] = useState(null);
   const [translating, setTranslating] = useState(false);
   const [trError, setTrError] = useState('');
+  const [readProgress, setReadProgress] = useState(0);
 
   useEffect(() => {
     if (!article) return;
@@ -48,7 +49,18 @@ export default function ArticleReaderModal({ article, onClose }) {
     setTranslated(null);
     setTranslating(false);
     setTrError('');
+    setReadProgress(0);
   }, [article]);
+
+  const handleScroll = (e) => {
+    const el = e.currentTarget;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    if (maxScroll <= 0) {
+      setReadProgress(100);
+      return;
+    }
+    setReadProgress(Math.min(100, Math.round((el.scrollTop / maxScroll) * 100)));
+  };
 
   if (!article) return null;
 
@@ -143,7 +155,11 @@ export default function ArticleReaderModal({ article, onClose }) {
       <article
         className="modal-panel reader-modal-panel"
         onClick={(e) => e.stopPropagation()}
+        onScroll={handleScroll}
       >
+        <div className="reader-progress-track" aria-hidden="true">
+          <div className="reader-progress-fill" style={{ width: `${readProgress}%` }} />
+        </div>
         <div className="reader-topbar">
           <button type="button" className="reader-back-btn" onClick={onClose}>
             <ArrowLeft size={15} /> Back to Journal
@@ -259,24 +275,33 @@ export default function ArticleReaderModal({ article, onClose }) {
             )}
 
             <div className="reader-body hindi-text">
-              {(displayContent.body || []).map((para, idx) => {
-                const trimmed = String(para || '').trim();
-                if (trimmed.startsWith('## ')) {
+              {(() => {
+                let firstParaDone = false;
+                return (displayContent.body || []).map((para, idx) => {
+                  const trimmed = String(para || '').trim();
+                  if (trimmed.startsWith('## ')) {
+                    return (
+                      <h2 key={idx} className="reader-subheading">
+                        {trimmed.slice(3)}
+                      </h2>
+                    );
+                  }
+                  if (trimmed.startsWith('• ')) {
+                    return (
+                      <p key={idx} className="reader-bullet">
+                        {trimmed}
+                      </p>
+                    );
+                  }
+                  const isFirst = !firstParaDone && viewLang === 'en';
+                  if (!firstParaDone) firstParaDone = true;
                   return (
-                    <h2 key={idx} className="reader-subheading">
-                      {trimmed.slice(3)}
-                    </h2>
-                  );
-                }
-                if (trimmed.startsWith('• ')) {
-                  return (
-                    <p key={idx} className="reader-bullet">
-                      {trimmed}
+                    <p key={idx} className={isFirst ? 'reader-dropcap' : undefined}>
+                      {para}
                     </p>
                   );
-                }
-                return <p key={idx}>{para}</p>;
-              })}
+                });
+              })()}
 
               {Array.isArray(displayContent.highlights) && displayContent.highlights.length > 0 && (
                 <div className="reader-highlights">

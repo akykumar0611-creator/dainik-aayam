@@ -1894,3 +1894,255 @@ body {
   line-height: 1.65;
   color: var(--text-muted);
 }
+
+/* =====================================================================
+   Flagship Magazine Masthead, Numbered Picks, Drop Cap & Progress Bar
+   ===================================================================== */
+
+.site-header {
+  position: relative;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.mag-dateline {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.mag-dateline-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 24px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.mag-dateline-center {
+  color: var(--accent);
+}
+
+.mag-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0 18px;
+  border-bottom: 3px double var(--border-strong);
+}
+
+.mag-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.mag-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+}
+
+.mag-masthead-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.mag-masthead-title span {
+  color: var(--accent);
+}
+
+.mag-utility-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+/* Dramatic Magazine Hero & Editor's Picks */
+.hero-section {
+  gap: 40px;
+  padding-bottom: 36px;
+  margin-bottom: 34px;
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', 'Noto Sans Devanagari', Georgia, serif;
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.hero-img {
+  border: 1px solid var(--border);
+}
+
+.article-card-img {
+  border: 1px solid var(--border);
+}
+
+.mag-side-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 0;
+}
+
+.mag-side-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mag-side-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.mag-side-thumb-btn {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 96px;
+}
+
+.mag-side-thumb {
+  display: block;
+  width: 96px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease;
+}
+
+.mag-side-thumb-btn:hover .mag-side-thumb {
+  transform: scale(1.04);
+}
+
+/* Serif Headlines on Cards for Cohesive Magazine Voice */
+.news-grid {
+  gap: 0 44px;
+}
+
+.news-card {
+  padding: 26px 0;
+}
+
+.card-headline {
+  font-family: 'Playfair Display', 'Noto Sans Devanagari', Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+/* Reader Reading Progress Bar & Drop Cap */
+.reader-modal-panel {
+  position: relative;
+}
+
+.reader-progress-track {
+  position: sticky;
+  top: -28px;
+  margin: -28px -32px 18px;
+  height: 3px;
+  background: var(--border);
+  z-index: 5;
+}
+
+.reader-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+
+.reader-dropcap::first-letter {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.35rem;
+  font-weight: 800;
+  float: left;
+  line-height: 0.85;
+  padding-right: 10px;
+  padding-top: 4px;
+  color: var(--accent);
+}
+
+/* Editorial Manifesto Band */
+.mag-manifesto {
+  border-top: 3px double var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 40px 0;
+  text-align: center;
+}
+
+.mag-manifesto-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mag-manifesto-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mag-manifesto-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+@media (max-width: 720px) {
+  .mag-dateline-inner {
+    justify-content: center;
+    padding: 6px 16px;
+  }
+  .mag-dateline-inner > span:not(.mag-dateline-center) {
+    display: none;
+  }
+  .mag-masthead {
+    padding: 18px 0 14px;
+  }
+  .mag-logo {
+    width: 34px;
+    height: 34px;
+  }
+  .mag-utility-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mag-utility-bar .search-box {
+    order: 2;
+    width: 100%;
+  }
+  .mag-utility-bar .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .reader-progress-track {
+    top: -20px;
+    margin: -20px -18px 14px;
+  }
+}

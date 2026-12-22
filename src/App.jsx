@@ -199,53 +199,55 @@ export default function App() {
   return (
     <>
       <header className="site-header">
-        <div className="container">
-          <div className="header-top">
-            <div className="brand">
-              <a
-                href="/"
-                className="brand-lockup"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setShowSaved(false);
-                  setTopic('all');
-                  setLangFilter('all');
-                  setSearchQuery('');
-                  closeArticle();
-                }}
-              >
-                <svg
-                  className="brand-logo"
-                  viewBox="0 0 64 64"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <rect width="64" height="64" rx="14" fill="var(--accent)" />
-                  <path
-                    d="M18 19H31C39.284 19 46 24.82 46 32C46 39.18 39.284 45 31 45H18V19Z"
-                    stroke="#ffffff"
-                    strokeWidth="3.4"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M25.5 26H30.5C34.642 26 38 28.686 38 32C38 35.314 34.642 38 30.5 38H25.5V26Z"
-                    fill="#ffffff"
-                    fillOpacity="0.22"
-                  />
-                  <circle cx="48" cy="17" r="4.5" fill="#ffffff" />
-                </svg>
-                <span className="brand-text-wrap">
-                  <span className="brand-title">
-                    Dainik <span>Aayam</span>
-                  </span>
-                  <span className="brand-subtitle">
-                    {todayDate ? `${todayDate} · ` : ''}
-                    {SITE_CONFIG.tagline}
-                  </span>
-                </span>
-              </a>
-            </div>
+        <div className="mag-dateline">
+          <div className="container mag-dateline-inner">
+            <span>{todayDate || 'Independent Edition'}</span>
+            <span className="mag-dateline-center">{SITE_CONFIG.tagline}</span>
+            <span>English &amp; Hindi · {SITE_CONFIG.domain}</span>
+          </div>
+        </div>
 
+        <div className="container">
+          <div className="mag-masthead">
+            <a
+              href="/"
+              className="mag-brand-link"
+              onClick={(e) => {
+                e.preventDefault();
+                setShowSaved(false);
+                setTopic('all');
+                setLangFilter('all');
+                setSearchQuery('');
+                closeArticle();
+              }}
+            >
+              <svg
+                className="brand-logo mag-logo"
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect width="64" height="64" rx="14" fill="var(--accent)" />
+                <path
+                  d="M18 19H31C39.284 19 46 24.82 46 32C46 39.18 39.284 45 31 45H18V19Z"
+                  stroke="#ffffff"
+                  strokeWidth="3.4"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M25.5 26H30.5C34.642 26 38 28.686 38 32C38 35.314 34.642 38 30.5 38H25.5V26Z"
+                  fill="#ffffff"
+                  fillOpacity="0.22"
+                />
+                <circle cx="48" cy="17" r="4.5" fill="#ffffff" />
+              </svg>
+              <span className="mag-masthead-title">
+                Dainik <span>Aayam</span>
+              </span>
+            </a>
+          </div>
+
+          <div className="mag-utility-bar">
             <div className="search-box">
               <Search size={15} className="search-icon" />
               <input
@@ -398,26 +400,42 @@ export default function App() {
             </article>
 
             {sidePicks.length > 0 && (
-              <aside className="hero-side" aria-label="Featured reads">
-                <div className="hero-side-label">Featured Reads</div>
-                {sidePicks.map((item) => (
-                  <article key={item.id} className="hero-side-item">
-                    <div className="hero-side-meta">
-                      <span>{item.tag}</span>
-                      <span>·</span>
-                      <span>{item.language === 'hi' ? 'Hindi' : 'English'}</span>
-                      <span>·</span>
-                      <span>{item.readTime}</span>
+              <aside className="hero-side" aria-label="Editor's picks">
+                <div className="hero-side-label">Editor&apos;s Picks</div>
+                {sidePicks.map((item, idx) => (
+                  <article key={item.id} className="hero-side-item mag-side-row">
+                    <div className="mag-side-text">
+                      <div className="hero-side-meta">
+                        <span className="mag-side-num">0{idx + 1}</span>
+                        <span>{item.tag}</span>
+                        <span>·</span>
+                        <span>{item.readTime}</span>
+                      </div>
+                      <h2 className="hero-side-title hindi-text">
+                        <button
+                          type="button"
+                          className="original-title-btn"
+                          onClick={() => openArticle(item)}
+                        >
+                          {item.title}
+                        </button>
+                      </h2>
                     </div>
-                    <h2 className="hero-side-title hindi-text">
+                    {item.image && (
                       <button
                         type="button"
-                        className="original-title-btn"
+                        className="mag-side-thumb-btn"
                         onClick={() => openArticle(item)}
+                        aria-label={item.title}
                       >
-                        {item.title}
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="mag-side-thumb"
+                          loading="eager"
+                        />
                       </button>
-                    </h2>
+                    )}
                   </article>
                 ))}
               </aside>
@@ -556,6 +574,18 @@ export default function App() {
           </section>
         )}
       </main>
+
+      <section className="mag-manifesto" aria-label="Editorial promise">
+        <div className="container mag-manifesto-inner">
+          <p className="mag-manifesto-quote">
+            &ldquo;Fewer stories, deeper clarity.&rdquo;
+          </p>
+          <p className="mag-manifesto-sub">
+            Every article on {SITE_CONFIG.name} is ad-free, cites public references, and
+            can be read in both English and Hindi.
+          </p>
+        </div>
+      </section>
 
       <footer className="site-footer">
         <div className="container footer-inner">
