@@ -1,0 +1,10 @@
+{
+  "name": "dainik-aayam",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
