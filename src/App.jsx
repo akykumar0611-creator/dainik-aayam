@@ -87,7 +87,8 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTopic, setActiveTopic] = useState('');
   const [hideRead, setHideRead] = useState(false);
-  const [briefOpen, setBriefOpen] = useState(true);
+  const [briefOpen, setBriefOpen] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(12);
   const [expandedClusters, setExpandedClusters] = useState(() => new Set());
   const [aiSummaries, setAiSummaries] = useState({});
   const [aiLoading, setAiLoading] = useState({});
@@ -147,6 +148,7 @@ export default function App() {
       setLoading(true);
       setUsingDemo(false);
       setExpandedClusters(new Set());
+      setVisibleLimit(12);
 
       try {
         if (targetCategory === 'myfeed') {
@@ -536,13 +538,13 @@ export default function App() {
       </header>
 
       <main className="container main-content">
-        {/* 1. Trending Topics Bar */}
+        {/* Subtle Editorial Trending Line */}
         {!showSaved && trending.length > 0 && (
           <div className="trending-bar" aria-label="Trending topics">
             <span className="trending-label">
-              <Flame size={14} /> Trending
+              <Flame size={12} /> Trending
             </span>
-            {trending.map((topic) => (
+            {trending.slice(0, 7).map((topic) => (
               <button
                 key={topic.term}
                 type="button"
@@ -552,13 +554,142 @@ export default function App() {
                 }
               >
                 #{topic.term}
-                <span className="topic-count">{topic.count}</span>
               </button>
             ))}
           </div>
         )}
 
-        {/* 2. 5-Minute Daily Brief (Top 10 Today) */}
+        {/* Editorial Hero Lead Story + Top Picks */}
+        {!showSaved &&
+          !loading &&
+          !activeTopic &&
+          !searchQuery.trim() &&
+          visibleArticles.length >= 5 && (() => {
+            const lead = visibleArticles[0];
+            const sidePicks = visibleArticles.slice(1, 4);
+            const leadSaved = bookmarkedSet.has(lead.link);
+            return (
+              <section className="hero-section" aria-label="Lead story">
+                <article className="hero-lead">
+                  <div>
+                    <div className="hero-kicker">
+                      <span>{lead.source}</span>
+                      {lead.sourceCount > 1 && (
+                        <span>· {lead.sourceCount} sources</span>
+                      )}
+                      <span className="hero-kicker-muted">
+                        · {formatTimeAgo(lead.pubDate)}
+                      </span>
+                    </div>
+
+                    <h1 className="hero-headline hindi-text">
+                      <a
+                        href={lead.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => markAsRead(lead.link)}
+                      >
+                        {lead.title}
+                      </a>
+                    </h1>
+
+                    {lead.summary && (
+                      <p className="hero-summary hindi-text">{lead.summary}</p>
+                    )}
+
+                    {aiSummaries[lead.link]?.open && (
+                      <div className="ai-brief-box hindi-text" style={{ marginBottom: 14 }}>
+                        <p>{aiSummaries[lead.link].text}</p>
+                        <span className="ai-brief-credit">
+                          AI summary of headline · Credit: {lead.source}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="card-footer">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                      <a
+                        href={lead.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="read-link"
+                        onClick={() => markAsRead(lead.link)}
+                      >
+                        Read full story <ExternalLink size={13} />
+                      </a>
+                      <button
+                        type="button"
+                        className={`compare-toggle ai-explain-btn ${aiSummaries[lead.link]?.open ? 'active' : ''}`}
+                        onClick={() => toggleExplainArticle(lead)}
+                        disabled={Boolean(aiLoading[lead.link])}
+                      >
+                        <Sparkles size={12} />
+                        {aiLoading[lead.link]
+                          ? 'Summarizing...'
+                          : edition === 'en'
+                            ? 'In Simple Hindi'
+                            : 'Explain Simply'}
+                      </button>
+                    </div>
+
+                    <div className="card-actions">
+                      <a
+                        href={buildWhatsAppUrl(lead)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="action-btn wa"
+                        aria-label="Share on WhatsApp"
+                        title="Share on WhatsApp"
+                      >
+                        <Share2 size={14} />
+                      </a>
+                      <button
+                        type="button"
+                        className={`action-btn ${leadSaved ? 'saved' : ''}`}
+                        onClick={() => toggleBookmark(lead)}
+                        aria-label={leadSaved ? 'Remove bookmark' : 'Save story'}
+                        title={leadSaved ? 'Remove bookmark' : 'Save story'}
+                      >
+                        <Bookmark size={14} fill={leadSaved ? 'currentColor' : 'none'} />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <aside className="hero-side" aria-label="Top picks">
+                  <div className="hero-side-label">Top Picks</div>
+                  {sidePicks.map((item) => {
+                    const isRead = readSet.has(item.link);
+                    return (
+                      <article
+                        key={`side-${item.link}`}
+                        className={`hero-side-item ${isRead ? 'is-read' : ''}`}
+                      >
+                        <div className="hero-side-meta">
+                          <span>{item.source}</span>
+                          <span>·</span>
+                          <span>{formatTimeAgo(item.pubDate)}</span>
+                        </div>
+                        <h2 className="hero-side-title hindi-text">
+                          <a
+                            href={item.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => markAsRead(item.link)}
+                          >
+                            {item.title}
+                          </a>
+                        </h2>
+                      </article>
+                    );
+                  })}
+                </aside>
+              </section>
+            );
+          })()}
+
+        {/* Collapsed 5-Minute Daily Brief Strip */}
         {!showSaved &&
           (category === 'top' || category === 'myfeed') &&
           !loading &&
@@ -574,10 +705,9 @@ export default function App() {
               >
                 <span className="brief-title-group">
                   <span className="brief-title">5-Minute Daily Brief</span>
-                  <span className="brief-badge">Top {briefArticles.length} Today</span>
-                  <span className="brief-badge">~2 min scan</span>
+                  <span className="brief-badge">Top {briefArticles.length} most-covered stories · ~2 min scan</span>
                 </span>
-                {briefOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                {briefOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
               </button>
 
               {briefOpen && (
@@ -766,159 +896,179 @@ export default function App() {
             })}
           </section>
         ) : (
-          /* Card View */
-          <section className="news-grid" aria-label="News articles">
-            {visibleArticles.map((article) => {
-              const id = article.id || article.link;
-              const isSaved = bookmarkedSet.has(article.link);
-              const isRead = readSet.has(article.link);
-              const related = Array.isArray(article.related) ? article.related : [];
-              const isExpanded = expandedClusters.has(id);
+          /* Card View — Calm 2-Column Editorial Feed */
+          (() => {
+            const showHero =
+              !showSaved && !loading && !activeTopic && !searchQuery.trim() && visibleArticles.length >= 5;
+            const feedArticles = showHero ? visibleArticles.slice(4) : visibleArticles;
+            const displayedArticles = feedArticles.slice(0, visibleLimit);
+            const hasMore = feedArticles.length > visibleLimit;
 
-              return (
-                <article
-                  key={id}
-                  className={`news-card ${isRead ? 'is-read' : ''}`}
-                >
-                  <div>
-                    <div className="card-top">
-                      <div className="card-badges">
-                        <span className="source-badge">{article.source}</span>
-                        {article.sourceCount > 1 && (
-                          <span className="coverage-badge">
-                            <Layers size={11} /> {article.sourceCount} sources
-                          </span>
-                        )}
-                      </div>
-                      <span className="time-label">{formatTimeAgo(article.pubDate)}</span>
-                    </div>
+            return (
+              <>
+                <section className="news-grid" aria-label="News articles">
+                  {displayedArticles.map((article) => {
+                    const id = article.id || article.link;
+                    const isSaved = bookmarkedSet.has(article.link);
+                    const isRead = readSet.has(article.link);
+                    const related = Array.isArray(article.related) ? article.related : [];
+                    const isExpanded = expandedClusters.has(id);
 
-                    <h2 className="card-headline hindi-text">
-                      <a
-                        href={article.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => markAsRead(article.link)}
+                    return (
+                      <article
+                        key={id}
+                        className={`news-card ${isRead ? 'is-read' : ''}`}
                       >
-                        {article.title}
-                      </a>
-                    </h2>
+                        <div>
+                          <div className="card-top">
+                            <div className="card-badges">
+                              <span className="source-badge">{article.source}</span>
+                              {article.sourceCount > 1 && (
+                                <span className="coverage-badge">
+                                  · {article.sourceCount} sources
+                                </span>
+                              )}
+                            </div>
+                            <span className="time-label">{formatTimeAgo(article.pubDate)}</span>
+                          </div>
 
-                    {article.summary && (
-                      <p className="card-summary hindi-text">{article.summary}</p>
-                    )}
-
-                    {/* On-demand AI Brief + Compare Coverage */}
-                    <div className="card-inline-tools">
-                      <button
-                        type="button"
-                        className={`compare-toggle ai-explain-btn ${aiSummaries[article.link]?.open ? 'active' : ''}`}
-                        onClick={() => toggleExplainArticle(article)}
-                        disabled={Boolean(aiLoading[article.link])}
-                      >
-                        <Sparkles size={12} />
-                        {aiLoading[article.link]
-                          ? 'Summarizing...'
-                          : edition === 'en'
-                            ? 'In Simple Hindi'
-                            : 'Explain Simply'}
-                      </button>
-
-                      {related.length > 0 && (
-                        <button
-                          type="button"
-                          className="compare-toggle"
-                          onClick={() => toggleCluster(id)}
-                        >
-                          <Layers size={12} />
-                          Compare coverage ({related.length + 1})
-                          {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-                        </button>
-                      )}
-                    </div>
-
-                    {aiSummaries[article.link]?.open && (
-                      <div className="ai-brief-box hindi-text">
-                        <p>{aiSummaries[article.link].text}</p>
-                        <span className="ai-brief-credit">
-                          AI summary of headline · Credit: {article.source}
-                        </span>
-                      </div>
-                    )}
-
-                    {related.length > 0 && isExpanded && (
-                      <div className="compare-list">
-                        {related.map((rel) => (
-                          <div key={rel.link} className="compare-item">
+                          <h2 className="card-headline hindi-text">
                             <a
-                              href={rel.link}
+                              href={article.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="hindi-text"
-                              onClick={() => markAsRead(rel.link)}
+                              onClick={() => markAsRead(article.link)}
                             >
-                              {rel.title}
+                              {article.title}
                             </a>
-                            <span className="compare-item-meta">
-                              {rel.source} · {formatTimeAgo(rel.pubDate)}
-                            </span>
+                          </h2>
+
+                          {article.summary && (
+                            <p className="card-summary hindi-text">{article.summary}</p>
+                          )}
+
+                          <div className="card-inline-tools">
+                            <button
+                              type="button"
+                              className={`compare-toggle ai-explain-btn ${aiSummaries[article.link]?.open ? 'active' : ''}`}
+                              onClick={() => toggleExplainArticle(article)}
+                              disabled={Boolean(aiLoading[article.link])}
+                            >
+                              <Sparkles size={12} />
+                              {aiLoading[article.link]
+                                ? 'Summarizing...'
+                                : edition === 'en'
+                                  ? 'Simple Hindi'
+                                  : 'Explain'}
+                            </button>
+
+                            {related.length > 0 && (
+                              <button
+                                type="button"
+                                className="compare-toggle"
+                                onClick={() => toggleCluster(id)}
+                              >
+                                <Layers size={12} />
+                                {related.length + 1} perspectives
+                                {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                              </button>
+                            )}
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
 
-                  {/* 4. WhatsApp Share + Mark Read + Save */}
-                  <div className="card-footer">
-                    <a
-                      href={article.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="read-link"
-                      onClick={() => markAsRead(article.link)}
+                          {aiSummaries[article.link]?.open && (
+                            <div className="ai-brief-box hindi-text">
+                              <p>{aiSummaries[article.link].text}</p>
+                              <span className="ai-brief-credit">
+                                AI summary · Credit: {article.source}
+                              </span>
+                            </div>
+                          )}
+
+                          {related.length > 0 && isExpanded && (
+                            <div className="compare-list">
+                              {related.map((rel) => (
+                                <div key={rel.link} className="compare-item">
+                                  <a
+                                    href={rel.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hindi-text"
+                                    onClick={() => markAsRead(rel.link)}
+                                  >
+                                    {rel.title}
+                                  </a>
+                                  <span className="compare-item-meta">
+                                    {rel.source} · {formatTimeAgo(rel.pubDate)}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="card-footer">
+                          <a
+                            href={article.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="read-link"
+                            onClick={() => markAsRead(article.link)}
+                          >
+                            Read story <ExternalLink size={12} />
+                          </a>
+
+                          <div className="card-actions">
+                            <a
+                              href={buildWhatsAppUrl(article)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="action-btn wa"
+                              aria-label="Share on WhatsApp"
+                              title="Share on WhatsApp"
+                            >
+                              <Share2 size={14} />
+                            </a>
+
+                            <button
+                              type="button"
+                              className={`action-btn ${isRead ? 'read-done' : ''}`}
+                              onClick={() => toggleRead(article.link)}
+                              aria-label={isRead ? 'Mark as unread' : 'Mark as read'}
+                              title={isRead ? 'Mark as unread' : 'Mark as read'}
+                            >
+                              <Check size={14} />
+                            </button>
+
+                            <button
+                              type="button"
+                              className={`action-btn ${isSaved ? 'saved' : ''}`}
+                              onClick={() => toggleBookmark(article)}
+                              aria-label={isSaved ? 'Remove bookmark' : 'Save story'}
+                              title={isSaved ? 'Remove bookmark' : 'Save story'}
+                            >
+                              <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </section>
+
+                {hasMore && (
+                  <div className="load-more-wrap">
+                    <button
+                      type="button"
+                      className="load-more-btn"
+                      onClick={() => setVisibleLimit((prev) => prev + 12)}
                     >
-                      Read story <ExternalLink size={13} />
-                    </a>
-
-                    <div className="card-actions">
-                      <a
-                        href={buildWhatsAppUrl(article)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="action-btn wa"
-                        aria-label="Share on WhatsApp"
-                        title="Share on WhatsApp"
-                      >
-                        <Share2 size={13} />
-                        <span>Share</span>
-                      </a>
-
-                      <button
-                        type="button"
-                        className={`action-btn ${isRead ? 'read-done' : ''}`}
-                        onClick={() => toggleRead(article.link)}
-                        aria-label={isRead ? 'Mark as unread' : 'Mark as read'}
-                        title={isRead ? 'Mark as unread' : 'Mark as read'}
-                      >
-                        <Check size={13} />
-                      </button>
-
-                      <button
-                        type="button"
-                        className={`action-btn ${isSaved ? 'saved' : ''}`}
-                        onClick={() => toggleBookmark(article)}
-                        aria-label={isSaved ? 'Remove bookmark' : 'Save story'}
-                        title={isSaved ? 'Remove bookmark' : 'Save story'}
-                      >
-                        <Bookmark size={13} fill={isSaved ? 'currentColor' : 'none'} />
-                        <span>{isSaved ? 'Saved' : 'Save'}</span>
-                      </button>
-                    </div>
+                      Load more stories ({feedArticles.length - visibleLimit} remaining)
+                    </button>
                   </div>
-                </article>
-              );
-            })}
-          </section>
+                )}
+              </>
+            );
+          })()
         )}
       </main>
 
