@@ -319,6 +319,21 @@ export default function App() {
           <section className="hero-section" aria-label="Featured article">
             <article className="hero-lead">
               <div>
+                {leadArticle.image && (
+                  <button
+                    type="button"
+                    className="media-btn"
+                    onClick={() => openArticle(leadArticle)}
+                    aria-label={leadArticle.title}
+                  >
+                    <img
+                      src={leadArticle.image}
+                      alt={leadArticle.title}
+                      className="hero-img"
+                      loading="eager"
+                    />
+                  </button>
+                )}
                 <div className="hero-kicker">
                   <span>{leadArticle.tag}</span>
                   <span className="hero-kicker-muted">
@@ -457,6 +472,21 @@ export default function App() {
               return (
                 <article key={article.id} className="news-card">
                   <div>
+                    {article.image && (
+                      <button
+                        type="button"
+                        className="media-btn"
+                        onClick={() => openArticle(article)}
+                        aria-label={article.title}
+                      >
+                        <img
+                          src={article.image}
+                          alt={article.title}
+                          className="article-card-img"
+                          loading="lazy"
+                        />
+                      </button>
+                    )}
                     <div className="card-top">
                       <div className="card-badges">
                         <span className="source-badge">{article.tag}</span>

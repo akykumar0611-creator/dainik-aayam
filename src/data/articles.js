@@ -2,6 +2,7 @@
 // How to publish a new article:
 // 1. Copy one object below and paste it at the TOP of the list.
 // 2. Update id (short URL-friendly slug), topic, language ('hi' or 'en'), title, summary, date, readTime, body, highlights, and sources.
+//    Optional image fields: image ('/images/photo.jpg'), imageCredit ('Photo: Name / Unsplash').
 // 3. Commit on GitHub (or paste your draft in chat) — Cloudflare auto-updates dainikaayam.com!
 
 export const ARTICLES = [

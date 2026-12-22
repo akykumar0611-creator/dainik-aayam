@@ -242,6 +242,22 @@ export default function ArticleReaderModal({ article, onClose }) {
               </div>
             </header>
 
+            {article.image && (
+              <figure className="reader-media">
+                <img
+                  src={article.image}
+                  alt={displayContent.title}
+                  className="reader-image"
+                  loading="lazy"
+                />
+                {article.imageCredit && (
+                  <figcaption className="reader-image-credit">
+                    {article.imageCredit}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+
             <div className="reader-body hindi-text">
               {(displayContent.body || []).map((para, idx) => (
                 <p key={idx}>{para}</p>
