@@ -6,7 +6,6 @@ export const SITE_CONFIG = {
 };
 
 export const LANGUAGES = [
-  { id: 'all', label: 'All' },
-  { id: 'hi', label: 'HI' },
   { id: 'en', label: 'EN' },
+  { id: 'hi', label: 'HI' },
 ];

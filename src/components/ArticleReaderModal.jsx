@@ -35,22 +35,98 @@ function writeCachedTranslation(articleId, targetLang, data) {
   }
 }
 
-export default function ArticleReaderModal({ article, onClose }) {
+export default function ArticleReaderModal({ article, preferredLang = 'en', onClose }) {
   const [copied, setCopied] = useState(false);
-  const [viewLang, setViewLang] = useState(article?.language || 'en');
+  const [viewLang, setViewLang] = useState(preferredLang || article?.language || 'en');
   const [translated, setTranslated] = useState(null);
   const [translating, setTranslating] = useState(false);
   const [trError, setTrError] = useState('');
   const [readProgress, setReadProgress] = useState(0);
 
+  const originalLang = article?.language || 'en';
+
+  const switchLanguage = async (targetLang, targetArticle = article) => {
+    if (!targetArticle) return;
+    const orig = targetArticle.language || 'en';
+    setTrError('');
+
+    if (targetLang === orig) {
+      setViewLang(orig);
+      setTranslated(null);
+      setTranslating(false);
+      return;
+    }
+
+    setViewLang(targetLang);
+
+    // 1. Built-in manual translation (instant, zero AI cost)
+    if (targetArticle.translations && targetArticle.translations[targetLang]) {
+      setTranslated(targetArticle.translations[targetLang]);
+      setTranslating(false);
+      return;
+    }
+
+    // 2. Cached browser translation (instant, zero AI cost)
+    const cached = readCachedTranslation(targetArticle.id, targetLang);
+    if (cached && cached.title && Array.isArray(cached.body)) {
+      setTranslated(cached);
+      setTranslating(false);
+      return;
+    }
+
+    // 3. On-demand free Cloudflare Workers AI translation
+    setTranslating(true);
+    try {
+      const res = await fetch('/api/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: targetArticle.title,
+          summary: targetArticle.summary,
+          body: targetArticle.body,
+          highlights: targetArticle.highlights || [],
+          targetLang,
+        }),
+      });
+      if (!res.ok) throw new Error('Translation unavailable');
+      const data = await res.json();
+      if (data.error || !data.title || !Array.isArray(data.body)) {
+        setTrError(data.error || 'Could not translate this article right now.');
+        setViewLang(orig);
+        setTranslated(null);
+        return;
+      }
+      const normalized = {
+        title: data.title,
+        summary: data.summary || targetArticle.summary,
+        body: data.body,
+        highlights: Array.isArray(data.highlights) ? data.highlights : [],
+      };
+      setTranslated(normalized);
+      writeCachedTranslation(targetArticle.id, targetLang, normalized);
+    } catch {
+      setTrError('Translation runs on Cloudflare Workers AI once deployed to dainikaayam.com.');
+      setViewLang(orig);
+      setTranslated(null);
+    } finally {
+      setTranslating(false);
+    }
+  };
+
   useEffect(() => {
     if (!article) return;
-    setViewLang(article.language || 'en');
-    setTranslated(null);
-    setTranslating(false);
-    setTrError('');
     setReadProgress(0);
-  }, [article]);
+    setTrError('');
+    const initialLang = preferredLang || article.language || 'en';
+    if (initialLang !== (article.language || 'en')) {
+      switchLanguage(initialLang, article);
+    } else {
+      setViewLang(article.language || 'en');
+      setTranslated(null);
+      setTranslating(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [article, preferredLang]);
 
   const handleScroll = (e) => {
     const el = e.currentTarget;
@@ -63,70 +139,6 @@ export default function ArticleReaderModal({ article, onClose }) {
   };
 
   if (!article) return null;
-
-  const originalLang = article.language || 'en';
-
-  const switchLanguage = async (targetLang) => {
-    setTrError('');
-    if (targetLang === originalLang) {
-      setViewLang(originalLang);
-      setTranslated(null);
-      return;
-    }
-
-    setViewLang(targetLang);
-
-    // 1. Built-in manual translation (instant, zero AI cost)
-    if (article.translations && article.translations[targetLang]) {
-      setTranslated(article.translations[targetLang]);
-      return;
-    }
-
-    // 2. Cached browser translation (instant, zero AI cost)
-    const cached = readCachedTranslation(article.id, targetLang);
-    if (cached && cached.title && Array.isArray(cached.body)) {
-      setTranslated(cached);
-      return;
-    }
-
-    // 3. On-demand free Cloudflare Workers AI translation
-    setTranslating(true);
-    try {
-      const res = await fetch('/api/translate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: article.title,
-          summary: article.summary,
-          body: article.body,
-          highlights: article.highlights || [],
-          targetLang,
-        }),
-      });
-      if (!res.ok) throw new Error('Translation unavailable');
-      const data = await res.json();
-      if (data.error || !data.title || !Array.isArray(data.body)) {
-        setTrError(data.error || 'Could not translate this article right now.');
-        setViewLang(originalLang);
-        setTranslated(null);
-        return;
-      }
-      const normalized = {
-        title: data.title,
-        summary: data.summary || article.summary,
-        body: data.body,
-        highlights: Array.isArray(data.highlights) ? data.highlights : [],
-      };
-      setTranslated(normalized);
-      writeCachedTranslation(article.id, targetLang, normalized);
-    } catch {
-      setTrError('Translation runs on Cloudflare Workers AI once deployed to dainikaayam.com.');
-      setViewLang(originalLang);
-      setTranslated(null);
-    } finally {
-      setTranslating(false);
-    }
-  };
 
   const displayContent = viewLang !== originalLang && translated ? translated : article;
   const isAiTranslated =

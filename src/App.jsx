@@ -50,6 +50,19 @@ function buildWhatsAppUrl(article) {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
+function getDisplayArticle(article, lang) {
+  if (lang === 'hi' && article.translations?.hi) {
+    return {
+      title: article.translations.hi.title || article.title,
+      summary: article.translations.hi.summary || article.summary,
+    };
+  }
+  return {
+    title: article.title,
+    summary: article.summary,
+  };
+}
+
 export default function App() {
   const [topic, setTopic] = useState('all');
   const [showSaved, setShowSaved] = useState(false);
@@ -65,9 +78,9 @@ export default function App() {
   const [copiedId, setCopiedId] = useState(null);
 
   const [langFilter, setLangFilter] = useState(() => {
-    if (typeof window === 'undefined') return 'all';
+    if (typeof window === 'undefined') return 'en';
     const saved = localStorage.getItem(STORAGE_LANG);
-    return ['all', 'hi', 'en'].includes(saved) ? saved : 'all';
+    return saved === 'hi' ? 'hi' : 'en';
   });
 
   const [theme, setTheme] = useState(() => {
@@ -161,28 +174,27 @@ export default function App() {
       list = list.filter((a) => a.topic === topic);
     }
 
-    if (!showSaved && langFilter !== 'all') {
-      list = list.filter((a) => a.language === langFilter);
-    }
-
     const q = searchQuery.trim().toLowerCase();
     if (q) {
-      list = list.filter(
-        (a) =>
+      list = list.filter((a) => {
+        const hi = a.translations?.hi;
+        return (
           a.title.toLowerCase().includes(q) ||
           a.summary.toLowerCase().includes(q) ||
-          a.tag.toLowerCase().includes(q)
-      );
+          a.tag.toLowerCase().includes(q) ||
+          (hi?.title && hi.title.toLowerCase().includes(q)) ||
+          (hi?.summary && hi.summary.toLowerCase().includes(q))
+        );
+      });
     }
 
     return list;
-  }, [showSaved, savedSet, topic, langFilter, searchQuery]);
+  }, [showSaved, savedSet, topic, searchQuery]);
 
   const todayDate = useMemo(() => getFormattedDate(), []);
   const showHero =
     !showSaved &&
     topic === 'all' &&
-    langFilter === 'all' &&
     !searchQuery.trim() &&
     visibleArticles.length >= 2;
 
@@ -191,9 +203,13 @@ export default function App() {
   const gridArticles = showHero ? visibleArticles.slice(4) : visibleArticles;
 
   const sectionTitle = showSaved
-    ? 'Saved Articles'
+    ? langFilter === 'hi'
+      ? 'सहेजे गए लेख'
+      : 'Saved Articles'
     : topic === 'all'
-      ? 'Latest Articles'
+      ? langFilter === 'hi'
+        ? 'ताज़ा लेख'
+        : 'Latest Articles'
       : visibleArticles[0]?.tag || topic;
 
   return (
@@ -216,7 +232,6 @@ export default function App() {
                 e.preventDefault();
                 setShowSaved(false);
                 setTopic('all');
-                setLangFilter('all');
                 setSearchQuery('');
                 closeArticle();
               }}
@@ -317,7 +332,9 @@ export default function App() {
 
       <main className="container main-content">
         {/* Hero Feature Article + Featured Reads */}
-        {showHero && leadArticle && (
+        {showHero && leadArticle && (() => {
+          const leadView = getDisplayArticle(leadArticle, langFilter);
+          return (
           <section className="hero-section" aria-label="Featured article">
             <article className="hero-lead">
               <div>
@@ -326,11 +343,11 @@ export default function App() {
                     type="button"
                     className="media-btn"
                     onClick={() => openArticle(leadArticle)}
-                    aria-label={leadArticle.title}
+                    aria-label={leadView.title}
                   >
                     <img
                       src={leadArticle.image}
-                      alt={leadArticle.title}
+                      alt={leadView.title}
                       className="hero-img"
                       loading="eager"
                     />
@@ -339,7 +356,7 @@ export default function App() {
                 <div className="hero-kicker">
                   <span>{leadArticle.tag}</span>
                   <span className="hero-kicker-muted">
-                    · {leadArticle.language === 'hi' ? 'Hindi' : 'English'} ·{' '}
+                    · {langFilter === 'hi' ? 'हिंदी' : 'English'} ·{' '}
                     {leadArticle.readTime}
                   </span>
                 </div>
@@ -350,11 +367,11 @@ export default function App() {
                     className="original-title-btn"
                     onClick={() => openArticle(leadArticle)}
                   >
-                    {leadArticle.title}
+                    {leadView.title}
                   </button>
                 </h1>
 
-                <p className="hero-summary hindi-text">{leadArticle.summary}</p>
+                <p className="hero-summary hindi-text">{leadView.summary}</p>
               </div>
 
               <div className="card-footer">
@@ -363,7 +380,7 @@ export default function App() {
                   className="read-link original-read-btn"
                   onClick={() => openArticle(leadArticle)}
                 >
-                  Read full article →
+                  {langFilter === 'hi' ? 'पूरा लेख पढ़ें →' : 'Read full article →'}
                 </button>
 
                 <div className="card-actions">
@@ -401,8 +418,12 @@ export default function App() {
 
             {sidePicks.length > 0 && (
               <aside className="hero-side" aria-label="Editor's picks">
-                <div className="hero-side-label">Editor&apos;s Picks</div>
-                {sidePicks.map((item, idx) => (
+                <div className="hero-side-label">
+                  {langFilter === 'hi' ? 'प्रमुख लेख' : "Editor's Picks"}
+                </div>
+                {sidePicks.map((item, idx) => {
+                  const itemView = getDisplayArticle(item, langFilter);
+                  return (
                   <article key={item.id} className="hero-side-item mag-side-row">
                     <div className="mag-side-text">
                       <div className="hero-side-meta">
@@ -417,7 +438,7 @@ export default function App() {
                           className="original-title-btn"
                           onClick={() => openArticle(item)}
                         >
-                          {item.title}
+                          {itemView.title}
                         </button>
                       </h2>
                     </div>
@@ -426,29 +447,35 @@ export default function App() {
                         type="button"
                         className="mag-side-thumb-btn"
                         onClick={() => openArticle(item)}
-                        aria-label={item.title}
+                        aria-label={itemView.title}
                       >
                         <img
                           src={item.image}
-                          alt={item.title}
+                          alt={itemView.title}
                           className="mag-side-thumb"
                           loading="eager"
                         />
                       </button>
                     )}
                   </article>
-                ))}
+                  );
+                })}
               </aside>
             )}
           </section>
-        )}
+          );
+        })()}
 
         {/* Section Header */}
         {(gridArticles.length > 0 || !showHero) && (
           <div className="meta-bar">
             <div className="meta-left">
               <h2 className="meta-title">
-                {showHero ? 'More from Dainik Aayam' : sectionTitle}
+                {showHero
+                  ? langFilter === 'hi'
+                    ? 'अन्य लेख'
+                    : 'More from Dainik Aayam'
+                  : sectionTitle}
               </h2>
               <span className="meta-status">
                 {(showHero ? gridArticles : visibleArticles).length}{' '}
@@ -457,14 +484,13 @@ export default function App() {
                   : 'articles'}
               </span>
             </div>
-            {(searchQuery || topic !== 'all' || langFilter !== 'all') && !showSaved && (
+            {(searchQuery || topic !== 'all') && !showSaved && (
               <button
                 type="button"
                 className="clear-filter-btn"
                 onClick={() => {
                   setSearchQuery('');
                   setTopic('all');
-                  setLangFilter('all');
                 }}
               >
                 Reset filters ×
@@ -480,13 +506,14 @@ export default function App() {
             <p>
               {showSaved
                 ? 'Click the bookmark icon on any article to save it for later reading.'
-                : 'Try clearing your search or choosing another topic or language.'}
+                : 'Try clearing your search or switching back to English.'}
             </p>
           </div>
         ) : (
           <section className="news-grid" aria-label="Published articles">
             {gridArticles.map((article) => {
               const isSaved = savedSet.has(article.id);
+              const artView = getDisplayArticle(article, langFilter);
               return (
                 <article key={article.id} className="news-card">
                   <div>
@@ -495,11 +522,11 @@ export default function App() {
                         type="button"
                         className="media-btn"
                         onClick={() => openArticle(article)}
-                        aria-label={article.title}
+                        aria-label={artView.title}
                       >
                         <img
                           src={article.image}
-                          alt={article.title}
+                          alt={artView.title}
                           className="article-card-img"
                           loading="lazy"
                         />
@@ -509,7 +536,7 @@ export default function App() {
                       <div className="card-badges">
                         <span className="source-badge">{article.tag}</span>
                         <span className="coverage-badge">
-                          · {article.language === 'hi' ? 'Hindi' : 'English'}
+                          · {langFilter === 'hi' ? 'हिंदी' : 'EN / HI'}
                         </span>
                       </div>
                       <span className="time-label">{article.readTime}</span>
@@ -521,11 +548,11 @@ export default function App() {
                         className="original-title-btn"
                         onClick={() => openArticle(article)}
                       >
-                        {article.title}
+                        {artView.title}
                       </button>
                     </h3>
 
-                    <p className="card-summary hindi-text">{article.summary}</p>
+                    <p className="card-summary hindi-text">{artView.summary}</p>
                   </div>
 
                   <div className="card-footer">
@@ -534,7 +561,7 @@ export default function App() {
                       className="read-link original-read-btn"
                       onClick={() => openArticle(article)}
                     >
-                      Read article →
+                      {langFilter === 'hi' ? 'लेख पढ़ें →' : 'Read article →'}
                     </button>
 
                     <div className="card-actions">
@@ -620,7 +647,11 @@ export default function App() {
         onClose={() => setActiveLegalPage(null)}
       />
 
-      <ArticleReaderModal article={activeArticle} onClose={closeArticle} />
+      <ArticleReaderModal
+        article={activeArticle}
+        preferredLang={langFilter}
+        onClose={closeArticle}
+      />
 
       <NewsChatbot articles={ARTICLES} />
     </>

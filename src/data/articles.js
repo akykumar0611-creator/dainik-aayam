@@ -1,9 +1,6 @@
 // Dainik Aayam — Original In-Depth Articles (₹0/month, stored right in GitHub).
-// How to publish a new article:
-// 1. Copy one object below and paste it at the TOP of the list.
-// 2. Update id (short URL-friendly slug), topic, language ('hi' or 'en'), title, summary, date, readTime, body, highlights, and sources.
-//    Optional image fields: image ('/images/photo.jpg'), imageCredit ('Photo: Name / Unsplash').
-// 3. Commit on GitHub (or paste your draft in chat) — Cloudflare auto-updates dainikaayam.com!
+// Every article defaults to English ('en'). Include translations.hi for instant Hindi switching
+// (otherwise the Article Reader uses Cloudflare Workers AI /api/translate automatically).
 
 export const ARTICLES = [
   {
@@ -81,6 +78,74 @@ export const ARTICLES = [
       'Karnataka must release 177.25 TMC to Tamil Nadu at Biligundlu in a normal year.',
       'Key deadlock: differing readings of the Supreme Court verdict, shortage-year uncertainty, politics, and ecological concerns.',
     ],
+    translations: {
+      hi: {
+        title: 'अंतर-राज्यीय नदी विवाद: मेकेदातु परियोजना आज भी अनसुलझी क्यों है?',
+        summary:
+          'मेकेदातु एक प्रस्तावित बांध है, लेकिन असली विवाद एक बड़े सवाल को लेकर है: साझा नदी के पानी पर नियंत्रण किसका है?',
+        body: [
+          '## यह चर्चा में क्यों है?',
+          'राष्ट्रीय वन्यजीव बोर्ड (National Board for Wildlife) ने कावेरी वन्यजीव अभयारण्य के भीतर स्थित इस स्थल पर सर्वेक्षण और बोरिंग कार्य के लिए सशर्त मंजूरी की सिफारिश की है। यह केवल जांच की अनुमति है, निर्माण की नहीं। तमिलनाडु ने इसका कड़ा विरोध किया है और प्रधानमंत्री से इसे रद्द करने की मांग की है।',
+          '## कावेरी नदी को समझिए',
+          'कावेरी नदी कर्नाटक के कोडागु जिले में तालकावेरी से निकलती है, कर्नाटक और तमिलनाडु से होकर बहती है, और बंगाल की खाड़ी में मिलती है। इसके जल में केरल और पुडुचेरी का भी हिस्सा है।',
+          'कर्नाटक ऊपरी तट (upstream) पर है और तमिलनाडु निचले तट (downstream) पर। यह महत्वपूर्ण है क्योंकि कर्नाटक जितना पानी संग्रहित करता है, उसका असर इस बात पर पड़ता है कि तमिलनाडु को पानी कब मिलेगा। कावेरी डेल्टा के किसान अपनी धान की फसलों के लिए समय पर पानी छोड़े जाने पर निर्भर हैं।',
+          '## मेकेदातु परियोजना क्या है?',
+          'मेकेदातु का अर्थ है "बकरी की छलांग"। प्रस्तावित स्थल तमिलनाडु सीमा के पास एक संकरी घाटी (gorge) है।',
+          'इसे एक बैलेंसिंग जलाशय के रूप में योजनाबद्ध किया गया है, जो अधिक बहाव होने पर पानी जमा करता है और आवश्यकता पड़ने पर छोड़ता है। इसकी प्रस्तावित क्षमता लगभग 67 TMC है। (TMC का अर्थ है हजार मिलियन क्यूबिक फीट।)',
+          'इसके दो मुख्य उद्देश्य हैं: बेंगलुरु की पेयजल जरूरतों के लिए 4.75 TMC पानी का उपयोग, और लगभग 400 मेगावाट (MW) जलविद्युत का उत्पादन।',
+          '## विवाद का इतिहास',
+          '• 1892 और 1924: मद्रास प्रेसीडेंसी और मैसूर रियासत ने नदी पर समझौते किए। बाद में कर्नाटक ने तर्क दिया कि ये समझौते मद्रास के पक्ष में थे।',
+          '• 1974: 1924 के समझौते से जुड़ी 50 वर्ष की अवधि समाप्त हो गई, और असहमति गहरी हो गई।',
+          '• 1990: केंद्र सरकार ने कावेरी जल विवाद न्यायाधिकरण (Tribunal) का गठन किया।',
+          '• 1991: न्यायाधिकरण के अंतरिम आदेश से विरोध प्रदर्शन और हिंसा हुई।',
+          '• 2007: न्यायाधिकरण ने अपना अंतिम फैसला (award) दिया।',
+          '• 2018: सुप्रीम कोर्ट ने फैसले में संशोधन किया और कावेरी जल प्रबंधन प्राधिकरण (CWMA) का गठन हुआ।',
+          '• 2025: सुप्रीम कोर्ट ने मेकेदातु के खिलाफ तमिलनाडु की चुनौती को समय से पहले (premature) माना।',
+          '## पानी का बंटवारा कैसे होता है?',
+          'सुप्रीम कोर्ट के फैसले के बाद वार्षिक हिस्सेदारी इस प्रकार है:',
+          '• तमिलनाडु: 404.25 TMC',
+          '• कर्नाटक: 284.75 TMC',
+          '• केरल: 30 TMC',
+          '• पुडुचेरी: 7 TMC',
+          'सामान्य वर्ष में कर्नाटक को सीमा पर स्थित बिलिगुंडलू (Biligundlu) में तमिलनाडु को 177.25 TMC पानी छोड़ना होता है। ध्यान दें कि यह कर्नाटक से छोड़े जाने वाला पानी है, न कि तमिलनाडु की कुल हिस्सेदारी।',
+          '## कर्नाटक के तर्क',
+          '• बांध उसकी अपनी जमीन पर और उसके अपने खर्च से बनाया जाएगा।',
+          '• बेंगलुरु की बढ़ती आबादी को अधिक पीने के पानी की जरूरत है।',
+          '• जलाशय अतिरिक्त पानी को संग्रहित करेगा और जल प्रवाह को नियमित करने में मदद करेगा।',
+          '• तमिलनाडु को उसका तय हिस्सा मिलता रहेगा।',
+          '## तमिलनाडु के तर्क',
+          '• नदी साझा है, इसलिए बेसिन राज्यों की सहमति के बिना कोई नई परियोजना शुरू नहीं की जानी चाहिए।',
+          '• नया जलाशय कर्नाटक को पानी छोड़ने के समय पर अधिक नियंत्रण दे देगा।',
+          '• देरी से या कम पानी मिलने से डेल्टा की खेती को नुकसान पहुंच सकता है।',
+          '• तय की गई जल-बंटवारा व्यवस्था से छेड़छाड़ नहीं की जानी चाहिए।',
+          '## कानूनी ढांचा',
+          'पानी मुख्य रूप से राज्य सूची की प्रविष्टि 17 के तहत राज्य का विषय है। हालांकि, संघ सूची की प्रविष्टि 56 संसद को जनहित में अंतर-राज्यीय नदियों को विनियमित करने का अधिकार देती है।',
+          'अनुच्छेद 262 संसद को अंतर-राज्यीय नदी विवादों को सुलझाने के लिए कानून बनाने और अदालतों को उनकी सुनवाई से रोकने का अधिकार देता है। इसी उद्देश्य से अंतर-राज्यीय नदी जल विवाद अधिनियम पारित किया गया था।',
+          'सुप्रीम कोर्ट ने फिर भी अनुच्छेद 136 (विशेष अनुमति याचिका) के तहत कावेरी फैसले के खिलाफ अपीलों की सुनवाई की।',
+          '## यह विवाद अनसुलझा क्यों है?',
+          '1. दोनों राज्य फैसले की अलग-अलग व्याख्या करते हैं। इसमें पानी के हिस्से तय हैं, लेकिन वे इस बात पर असहमत हैं कि क्या कर्नाटक नया जलाशय बना सकता है।',
+          '2. अदालत ने बांध के गुण-दोष (merits) पर फैसला नहीं किया है। किसी चुनौती को समय से पहले कहना परियोजना को मंजूरी देना नहीं है।',
+          '3. कई अलग-अलग मंजूरियों की जरूरत है। जल, वन, वन्यजीव और पर्यावरण मंजूरियां अलग हैं, और हर एक को चुनौती दी जा सकती है।',
+          '4. खराब मानसून से टकराव बढ़ता है। पानी की कमी वाले वर्ष में नुकसान बांटने का कोई सरल, सर्वमान्य फॉर्मूला नहीं है।',
+          '5. पानी राजनीति से जुड़ा मुद्दा है। दोनों राज्यों की पार्टियों के लिए समझौता करते हुए दिखना कठिन होता है।',
+          '6. पारिस्थितिकी संबंधी चिंताएं हैं। जलाशय एक संवेदनशील वन्यजीव क्षेत्र की वन भूमि को डुबो सकता है और वन्यजीवों व नदी के जीवन को प्रभावित कर सकता है।',
+          '## आगे का रास्ता क्या हो सकता है?',
+          '• पानी की कमी वाले वर्षों में जल बंटवारे के स्पष्ट फॉर्मूले पर सहमति बने।',
+          '• बारिश, जलाशय स्तर और छोड़े गए पानी के रीयल-टाइम आंकड़े सार्वजनिक किए जाएं।',
+          '• जल प्रवाह और पर्यावरण पर बांध के प्रभाव का स्वतंत्र अध्ययन कराया जाए।',
+          '• केंद्र की निष्पक्ष मध्यस्थता में दोनों राज्यों के बीच नियमित बातचीत हो।',
+          '• जल पुनर्चक्रण, वर्षा जल संचयन और कुशल सिंचाई के माध्यम से मांग कम की जाए।',
+          '## निष्कर्ष',
+          'मेकेदातु सहकारी संघवाद की एक परीक्षा है। कर्नाटक की पेयजल जरूरतें और तमिलनाडु की कृषि चिंताएं दोनों ही गंभीर हैं। स्थायी समाधान के लिए कानूनी फैसलों के साथ-साथ भरोसेमंद डेटा, कमी वाले वर्षों के लिए निष्पक्ष नियम और निरंतर संवाद की जरूरत है।',
+        ],
+        highlights: [
+          'प्रस्तावित 67 TMC बैलेंसिंग जलाशय: बेंगलुरु के लिए 4.75 TMC पेयजल और लगभग 400 MW जलविद्युत का लक्ष्य।',
+          'सामान्य वर्ष में वार्षिक हिस्सेदारी: तमिलनाडु 404.25 TMC, कर्नाटक 284.75 TMC, केरल 30 TMC, पुडुचेरी 7 TMC।',
+          'कर्नाटक को सामान्य वर्ष में बिलिगुंडलू पर तमिलनाडु को 177.25 TMC पानी छोड़ना होता है।',
+          'मुख्य गतिरोध: सुप्रीम कोर्ट के फैसले की अलग व्याख्या, सूखे के वर्षों की अनिश्चितता, राजनीति और पर्यावरणीय चिंताएं।',
+        ],
+      },
+    },
     sources: [
       { label: 'Constitution of India — Article 262 & Entry 17/56', url: 'https://legislative.gov.in/constitution-of-india/' },
       { label: 'Ministry of Jal Shakti — Cauvery Water Management Authority', url: 'https://jalshakti-dowr.gov.in' },
@@ -103,13 +168,30 @@ export const ARTICLES = [
     body: [
       'Most modern news websites compete on speed rather than clarity. Push notifications fire every few minutes, identical stories are rewritten across dozens of portals, and the reader is left with plenty of noise but very little context.',
       'In-depth reading flips that equation. Instead of chasing fifty disconnected fragments, one carefully structured article explains what happened, why it matters, what the background is, and which primary sources verify the facts.',
-      'That is the idea behind Dainik Aayam: fewer pieces, more depth, zero pop-up clutter, and honest citations on every story. Whether you read in Hindi or English, the goal is simple — you should leave smarter and calmer than when you opened the page.',
+      'That is the idea behind Dainik Aayam: fewer pieces, more depth, zero pop-up clutter, and honest citations on every story. Whether you read in English or Hindi, the goal is simple — you should leave smarter and calmer than when you opened the page.',
     ],
     highlights: [
       'Depth and context outlast breaking-news noise.',
       'Every Dainik Aayam article cites verifiable, public references.',
       'Reading one strong explainer a day builds clearer judgment than skimming 50 alerts.',
     ],
+    translations: {
+      hi: {
+        title: 'लगातार ब्रेकिंग न्यूज़ अलर्ट से बेहतर क्यों है शांत और गहरा अध्ययन',
+        summary:
+          'लगातार शोर और दस-सेकंड की हेडलाइंस वाले इंटरनेट युग में, एक अच्छे लेख पर दस शांत मिनट बिताना दुनिया को देखने का नज़रिया बदल सकता है।',
+        body: [
+          'आज की अधिकांश न्यूज़ वेबसाइटें स्पष्टता के बजाय रफ्तार की होड़ में लगी हैं। हर कुछ मिनट में नोटिफिकेशन आते हैं, एक ही खबर दर्जनों पोर्टल पर दोहराई जाती है, और पाठक के पास शोर तो बहुत होता है पर संदर्भ बहुत कम।',
+          'गहराई से पढ़ना इस स्थिति को बदल देता है। पचास बिखरे हुए टुकड़ों के पीछे भागने के बजाय, एक सुव्यवस्थित लेख बताता है कि क्या हुआ, क्यों मायने रखता है, इसकी पृष्ठभूमि क्या है, और किन स्रोतों से तथ्य प्रमाणित होते हैं।',
+          'दैनिक आयाम का यही विचार है: कम लेख, अधिक गहराई, बिना पॉप-अप शोर के, और हर कहानी पर ईमानदार संदर्भ। चाहे आप अंग्रेज़ी में पढ़ें या हिंदी में, लक्ष्य सरल है — पेज बंद करते समय आप पहले से अधिक स्पष्ट और शांत महसूस करें।',
+        ],
+        highlights: [
+          'गहराई और संदर्भ हमेशा ब्रेकिंग न्यूज़ के शोर से ज्यादा टिकते हैं।',
+          'दैनिक आयाम का हर लेख सार्वजनिक और सत्यापित स्रोतों का हवाला देता है।',
+          '50 अलर्ट स्किम करने से बेहतर है रोज़ एक अच्छा एक्सप्लेनर पढ़ना।',
+        ],
+      },
+    },
     sources: [
       { label: 'Dainik Aayam Editorial Policy', url: 'https://dainikaayam.com' },
     ],
@@ -117,26 +199,43 @@ export const ARTICLES = [
   {
     id: 'how-digital-india-payments-work',
     topic: 'india',
-    language: 'hi',
+    language: 'en',
     tag: 'India',
-    title: 'UPI और डिजिटल भुगतान ने आम भारतीय के रोज़मर्रा के लेनदेन को कैसे बदला',
+    title: 'How UPI and Digital Payments Transformed Everyday Transactions in India',
     summary:
-      'सब्जी की दुकान से लेकर ऑनलाइन सेवाओं तक, भारत के रीयल-टाइम भुगतान मॉडल की आसान शब्दों में पूरी समझ।',
+      'From neighborhood vegetable stalls to online services, a clear look at how India built a simple, real-time digital payment habit.',
     author: 'Dainik Aayam Editorial',
     date: '2026-12-21',
     readTime: '5 min read',
     image: '/images/upi-india.jpg',
     imageCredit: 'Illustration: Dainik Aayam Editorial',
     body: [
-      'कुछ साल पहले तक किसी को तुरंत पैसे भेजने के लिए बैंक खाते का नंबर, IFSC कोड या नकदी की ज़रूरत पड़ती थी। आज केवल एक QR कोड स्कैन करके या मोबाइल नंबर डालकर कुछ ही सेकंड में सुरक्षित भुगतान हो जाता है।',
-      'यूनिफाइड पेमेंट्स इंटरफेस (UPI) की सबसे बड़ी ताकत इसकी सरलता और कम लागत है। एक ही ऐप से कई बैंक खातों को जोड़ा जा सकता है, और छोटे से छोटे व्यापारी के लिए भी डिजिटल भुगतान लेना आसान हो गया है।',
-      'हालांकि सुविधा के साथ सतर्कता भी ज़रूरी है। किसी भी अज्ञात लिंक पर क्लिक न करना, अपना UPI पिन कभी साझा न करना, और भुगतान से पहले प्राप्तकर्ता का नाम जांचना डिजिटल सुरक्षा की सबसे अहम आदतें हैं।',
+      'Until just a few years ago, sending money instantly required bank account numbers, IFSC codes, or carrying cash. Today, scanning a simple QR code or entering a mobile number completes a secure payment in seconds.',
+      'The biggest strength of the Unified Payments Interface (UPI) is its simplicity and low cost. Multiple bank accounts can be linked inside a single app, making digital acceptance easy even for the smallest street vendor.',
+      'Convenience also calls for awareness. Avoiding unknown links, never sharing your UPI PIN, and verifying the recipient name before confirming payment remain the most important digital safety habits.',
     ],
     highlights: [
-      'UPI ने छोटे व्यापारियों और ग्राहकों दोनों के लिए भुगतान को तुरंत और आसान बनाया।',
-      'पैसे प्राप्त करने के लिए कभी भी UPI पिन डालने की ज़रूरत नहीं होती।',
-      'बड़े या अनजान लेनदेन से पहले प्राप्तकर्ता का नाम और राशि ध्यान से जांचें।',
+      'UPI made instant payments simple and accessible for both small merchants and consumers.',
+      'You never need to enter your UPI PIN to receive money.',
+      'Always verify the recipient name and amount before completing a large or unfamiliar transfer.',
     ],
+    translations: {
+      hi: {
+        title: 'UPI और डिजिटल भुगतान ने आम भारतीय के रोज़मर्रा के लेनदेन को कैसे बदला',
+        summary:
+          'सब्जी की दुकान से लेकर ऑनलाइन सेवाओं तक, भारत के रीयल-टाइम भुगतान मॉडल की आसान शब्दों में पूरी समझ।',
+        body: [
+          'कुछ साल पहले तक किसी को तुरंत पैसे भेजने के लिए बैंक खाते का नंबर, IFSC कोड या नकदी की ज़रूरत पड़ती थी। आज केवल एक QR कोड स्कैन करके या मोबाइल नंबर डालकर कुछ ही सेकंड में सुरक्षित भुगतान हो जाता है।',
+          'यूनिफाइड पेमेंट्स इंटरफेस (UPI) की सबसे बड़ी ताकत इसकी सरलता और कम लागत है। एक ही ऐप से कई बैंक खातों को जोड़ा जा सकता है, और छोटे से छोटे व्यापारी के लिए भी डिजिटल भुगतान लेना आसान हो गया है।',
+          'हालांकि सुविधा के साथ सतर्कता भी ज़रूरी है। किसी भी अज्ञात लिंक पर क्लिक न करना, अपना UPI पिन कभी साझा न करना, और भुगतान से पहले प्राप्तकर्ता का नाम जांचना डिजिटल सुरक्षा की सबसे अहम आदतें हैं।',
+        ],
+        highlights: [
+          'UPI ने छोटे व्यापारियों और ग्राहकों दोनों के लिए भुगतान को तुरंत और आसान बनाया।',
+          'पैसे प्राप्त करने के लिए कभी भी UPI पिन डालने की ज़रूरत नहीं होती।',
+          'बड़े या अनजान लेनदेन से पहले प्राप्तकर्ता का नाम और राशि ध्यान से जांचें।',
+        ],
+      },
+    },
     sources: [
       { label: 'NPCI — Unified Payments Interface', url: 'https://www.npci.org.in/what-we-do/upi/product-overview' },
       { label: 'Reserve Bank of India — Consumer Awareness', url: 'https://www.rbi.org.in' },
@@ -165,6 +264,23 @@ export const ARTICLES = [
       'Central banks raise or lower interest rates mainly to keep long-term inflation predictable.',
       'Comparing annual price trends is more reliable than reacting to one month of data.',
     ],
+    translations: {
+      hi: {
+        title: 'महंगाई आपके मासिक बजट को कैसे प्रभावित करती है — और आपको क्या देखना चाहिए',
+        summary:
+          'CPI महंगाई, ब्याज दरों और इस बात की सरल समझ कि राशन का बिल कई बार सरकारी आंकड़ों से अलग क्यों महसूस होता है।',
+        body: [
+          'महंगाई सीधे शब्दों में यह मापती है कि समय के साथ औसत कीमतें कितनी तेजी से बढ़ रही हैं। जब किसी प्रतिशत में महंगाई बताई जाती है, तो वह वस्तुओं और सेवाओं की एक औसत टोकरी — जैसे भोजन, आवास, ईंधन, स्वास्थ्य और शिक्षा — को दर्शाती है।',
+          'इसी कारण आपका व्यक्तिगत अनुभव राष्ट्रीय औसत से अलग हो सकता है। जिस परिवार का बड़ा खर्च ताज़ी सब्जियों या स्कूल फीस पर होता है, उसे कीमतों में बदलाव अधिक महसूस हो सकता है।',
+          'दो सरल संकेतों — खुदरा खाद्य महंगाई और केंद्रीय बैंक के ब्याज दर फैसलों — पर नज़र रखने से ज्यादातर परिवारों को बचत, EMI और रोज़मर्रा के खर्च का सही अंदाज़ा मिल जाता है।',
+        ],
+        highlights: [
+          'मुख्य महंगाई एक औसत टोकरी को मापती है; हर परिवार की अपनी निजी महंगाई दर अलग होती है।',
+          'केंद्रीय बैंक लंबे समय तक महंगाई को स्थिर रखने के लिए ब्याज दरें घटाते-बढ़ाते हैं।',
+          'सिर्फ एक महीने के आंकड़े के बजाय वार्षिक रुझान देखना अधिक विश्वसनीय होता है।',
+        ],
+      },
+    },
     sources: [
       { label: 'Reserve Bank of India — Monetary Policy', url: 'https://www.rbi.org.in' },
       { label: 'Ministry of Statistics and Programme Implementation', url: 'https://www.mospi.gov.in' },
@@ -173,26 +289,43 @@ export const ARTICLES = [
   {
     id: 'ai-basics-hindi-guide',
     topic: 'tech',
-    language: 'hi',
+    language: 'en',
     tag: 'Tech & AI',
-    title: 'आर्टिफिशियल इंटेलिजेंस (AI) क्या है और आम लोगों के काम कैसे आ रहा है',
+    title: 'What Is Artificial Intelligence — and How Everyday People Are Actually Using It',
     summary:
-      'बिना कठिन तकनीकी शब्दों के समझिए कि आधुनिक AI कैसे सीखता है, इसकी सीमाएँ क्या हैं, और इसे समझदारी से कैसे इस्तेमाल करें।',
+      'Without heavy technical jargon: how modern AI learns patterns, where it genuinely helps, and why human verification still matters.',
     author: 'Dainik Aayam Editorial',
     date: '2026-12-19',
     readTime: '4 min read',
     image: '/images/ai-basics.jpg',
     imageCredit: 'Illustration: Dainik Aayam Editorial',
     body: [
-      'आजकल हर जगह आर्टिफिशियल इंटेलिजेंस या AI की चर्चा है। आसान भाषा में कहें तो AI ऐसे कंप्यूटर सिस्टम हैं जो बड़ी मात्रा में डेटा से पैटर्न पहचानकर लिखने, अनुवाद करने, जानकारी संक्षिप्त करने और सवालों के जवाब देने जैसे काम कर सकते हैं।',
-      'शिक्षा, स्वास्थ्य, खेती और छोटे व्यवसायों में AI का उपयोग तेजी से बढ़ रहा है — उदाहरण के लिए कठिन विषय को सरल भाषा में समझना, दस्तावेज़ों का सारांश बनाना, या अलग-अलग भाषाओं में संवाद करना।',
-      'लेकिन AI हमेशा 100% सही नहीं होता। कभी-कभी यह आत्मविश्वास के साथ गलत जानकारी भी दे सकता है। इसलिए स्वास्थ्य, कानून, पैसे या ताज़ा खबरों से जुड़े मामलों में हमेशा आधिकारिक स्रोतों से पुष्टि करना ज़रूरी है।',
+      'Artificial intelligence (AI) is everywhere in the news today. In plain terms, AI refers to computer systems trained on large amounts of data to recognize patterns and help with writing, translation, summarizing information, and answering questions.',
+      'Its practical use is growing quickly across education, healthcare, agriculture, and small businesses — helping people understand tough topics in simple language, summarize documents, or communicate across languages.',
+      'Still, AI is never 100% infallible. It can occasionally present wrong information with confidence. For health, law, money, or current events, verifying key details against official sources always remains essential.',
     ],
     highlights: [
-      'AI एक सहायक उपकरण है, अंतिम निर्णय या तथ्य-जांच का विकल्प नहीं।',
-      'सरल भाषा में सीखने, अनुवाद और काम को तेज़ करने में यह सबसे उपयोगी है।',
-      'महत्वपूर्ण तथ्यों की पुष्टि हमेशा विश्वसनीय और आधिकारिक स्रोतों से करें।',
+      'AI is a helpful assistant, not a replacement for human judgment or fact-checking.',
+      'It shines brightest at simplifying complex topics, translating, and speeding up everyday work.',
+      'Always confirm critical facts using trusted primary or official sources.',
     ],
+    translations: {
+      hi: {
+        title: 'आर्टिफिशियल इंटेलिजेंस (AI) क्या है और आम लोगों के काम कैसे आ रहा है',
+        summary:
+          'बिना कठिन तकनीकी शब्दों के समझिए कि आधुनिक AI कैसे सीखता है, इसकी सीमाएँ क्या हैं, और इसे समझदारी से कैसे इस्तेमाल करें।',
+        body: [
+          'आजकल हर जगह आर्टिफिशियल इंटेलिजेंस या AI की चर्चा है। आसान भाषा में कहें तो AI ऐसे कंप्यूटर सिस्टम हैं जो बड़ी मात्रा में डेटा से पैटर्न पहचानकर लिखने, अनुवाद करने, जानकारी संक्षिप्त करने और सवालों के जवाब देने जैसे काम कर सकते हैं।',
+          'शिक्षा, स्वास्थ्य, खेती और छोटे व्यवसायों में AI का उपयोग तेजी से बढ़ रहा है — उदाहरण के लिए कठिन विषय को सरल भाषा में समझना, दस्तावेज़ों का सारांश बनाना, या अलग-अलग भाषाओं में संवाद करना।',
+          'लेकिन AI हमेशा 100% सही नहीं होता। कभी-कभी यह आत्मविश्वास के साथ गलत जानकारी भी दे सकता है। इसलिए स्वास्थ्य, कानून, पैसे या ताज़ा खबरों से जुड़े मामलों में हमेशा आधिकारिक स्रोतों से पुष्टि करना ज़रूरी है।',
+        ],
+        highlights: [
+          'AI एक सहायक उपकरण है, अंतिम निर्णय या तथ्य-जांच का विकल्प नहीं।',
+          'सरल भाषा में सीखने, अनुवाद और काम को तेज़ करने में यह सबसे उपयोगी है।',
+          'महत्वपूर्ण तथ्यों की पुष्टि हमेशा विश्वसनीय और आधिकारिक स्रोतों से करें।',
+        ],
+      },
+    },
     sources: [
       { label: 'Digital India — Emerging Technologies', url: 'https://www.digitalindia.gov.in' },
     ],
@@ -220,6 +353,23 @@ export const ARTICLES = [
       'Check the date — old photos and videos are frequently recycled as breaking news.',
       'Confirm major claims using at least one primary or official source.',
     ],
+    translations: {
+      hi: {
+        title: 'ऑनलाइन कुछ भी शेयर करने से पहले गलत जानकारी पहचानने के 5 आसान तरीके',
+        summary:
+          'पुरानी तस्वीरें, अधूरे वीडियो और भावुक कैप्शन सच्चाई से तेज फैलते हैं। यहां 60 सेकंड की एक सरल जांच सूची है।',
+        body: [
+          'ऑनलाइन फैलने वाले अधिकांश झूठे दावे बहुत तकनीकी नहीं होते — अक्सर वे पुरानी तस्वीरें होती हैं जिन्हें नया कैप्शन दे दिया जाता है, या ऐसे छोटे वीडियो जिन्हें संदर्भ से हटाकर शेयर किया जाता है।',
+          'किसी भी वायरल संदेश को आगे भेजने से पहले 60 सेकंड रुकने से सच्चाई सामने आ जाती है। देखें कि इसे सबसे पहले किसने प्रकाशित किया, तारीख की जांच करें, और आधिकारिक स्रोत से पुष्टि करें।',
+          'यह छोटी आदत आपके अपने विवेक और आपके परिवार व कार्यसमूह के लोगों दोनों की सुरक्षा करती है जो आपके शेयर किए संदेशों पर भरोसा करते हैं।',
+        ],
+        highlights: [
+          'जब कोई हेडलाइन आपको अचानक गुस्सा या घबराहट दिलाने वाली लगे, तो एक पल रुकें।',
+          'तारीख जरूर जांचें — पुरानी तस्वीरें अक्सर नई खबर के रूप में वायरल होती हैं।',
+          'बड़े दावों की पुष्टि कम से कम एक आधिकारिक स्रोत से करें।',
+        ],
+      },
+    },
     sources: [
       { label: 'Press Information Bureau — Fact Check', url: 'https://factcheck.pib.gov.in' },
     ],
