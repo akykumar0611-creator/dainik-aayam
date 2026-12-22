@@ -1,8 +1,9 @@
 import { RSS_FEEDS } from '../../src/data/feeds.js';
+import { clusterArticles, extractTrendingTopics } from '../../src/utils/newsUtils.js';
 
 const CACHE_SECONDS = 900; // 15 minutes
 const MAX_SUMMARY_LENGTH = 180;
-const MAX_ITEMS_PER_FEED = 12;
+const MAX_ITEMS_PER_FEED = 18;
 
 function decodeEntities(text = '') {
   return text
@@ -111,11 +112,18 @@ export async function onRequestGet(context) {
 
   articles.sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
 
+  const trending = extractTrendingTopics(articles, 8);
+  const clustered = clusterArticles(articles);
+  const sources = [...new Set(feeds.map((f) => f.name))];
+
   const payload = {
     category,
     updatedAt: new Date().toISOString(),
-    count: articles.length,
-    articles,
+    count: clustered.length,
+    rawCount: articles.length,
+    sources,
+    trending,
+    articles: clustered,
   };
 
   return new Response(JSON.stringify(payload), {

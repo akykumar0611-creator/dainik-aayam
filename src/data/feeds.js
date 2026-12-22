@@ -15,6 +15,8 @@ export const CATEGORIES = [
   { id: 'entertainment', label: 'Entertainment' },
 ];
 
+export const ALL_SOURCES = ['BBC Hindi', 'Navbharat Times', 'ABP Live'];
+
 // Reliable public Hindi RSS feeds.
 // Add or remove entries here to customize your sources.
 export const RSS_FEEDS = {

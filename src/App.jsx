@@ -1,16 +1,55 @@
-import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
+  Check,
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
+  Flame,
+  LayoutGrid,
+  Layers,
+  List,
   Moon,
   RefreshCw,
   Search,
+  Share2,
+  SlidersHorizontal,
+  Sparkles,
   Sun,
+  X,
 } from 'lucide-react';
-import { CATEGORIES, DEMO_ARTICLES, SITE_CONFIG } from './data/feeds.js';
+import { ALL_SOURCES, CATEGORIES, DEMO_ARTICLES, SITE_CONFIG } from './data/feeds.js';
+import { clusterArticles, extractTrendingTopics } from './utils/newsUtils.js';
 
 const STORAGE_BOOKMARKS = 'dainik_aayam_bookmarks';
+const STORAGE_READ = 'dainik_aayam_read';
 const STORAGE_THEME = 'dainik_aayam_theme';
+const STORAGE_VIEW = 'dainik_aayam_view';
+const STORAGE_PREFS = 'dainik_aayam_prefs';
+
+const DEFAULT_PREFS = {
+  pinnedCategories: ['top', 'india', 'sports'],
+  mutedSources: [],
+  keywords: [],
+};
+
+function readStorage(key, fallback) {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // ignore storage quota errors
+  }
+}
 
 function formatTimeAgo(dateString) {
   const now = Date.now();
@@ -24,29 +63,43 @@ function formatTimeAgo(dateString) {
   return `${diffDays}d ago`;
 }
 
+function buildWhatsAppUrl(article) {
+  const text = `${article.title}\n(${article.source})\n\nRead via Dainik Aayam: https://${SITE_CONFIG.domain}\nOriginal: ${article.link}`;
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
 export default function App() {
   const [category, setCategory] = useState('top');
   const [showSaved, setShowSaved] = useState(false);
   const [articles, setArticles] = useState([]);
+  const [trending, setTrending] = useState([]);
   const [loading, setLoading] = useState(true);
   const [usingDemo, setUsingDemo] = useState(false);
   const [updatedAt, setUpdatedAt] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeTopic, setActiveTopic] = useState('');
+  const [hideRead, setHideRead] = useState(false);
+  const [briefOpen, setBriefOpen] = useState(true);
+  const [expandedClusters, setExpandedClusters] = useState(() => new Set());
+  const [showPrefsModal, setShowPrefsModal] = useState(false);
+  const [keywordInput, setKeywordInput] = useState('');
+
+  const [viewMode, setViewMode] = useState(() => {
+    if (typeof window === 'undefined') return 'cards';
+    return localStorage.getItem(STORAGE_VIEW) || 'cards';
+  });
 
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'light';
     return localStorage.getItem(STORAGE_THEME) || 'light';
   });
 
-  const [bookmarks, setBookmarks] = useState(() => {
-    if (typeof window === 'undefined') return [];
-    try {
-      const saved = localStorage.getItem(STORAGE_BOOKMARKS);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [bookmarks, setBookmarks] = useState(() => readStorage(STORAGE_BOOKMARKS, []));
+  const [readLinks, setReadLinks] = useState(() => readStorage(STORAGE_READ, []));
+  const [prefs, setPrefs] = useState(() => ({
+    ...DEFAULT_PREFS,
+    ...readStorage(STORAGE_PREFS, DEFAULT_PREFS),
+  }));
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -54,38 +107,87 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(bookmarks));
-    } catch {
-      // ignore storage quota errors
-    }
+    localStorage.setItem(STORAGE_VIEW, viewMode);
+  }, [viewMode]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_BOOKMARKS, bookmarks);
   }, [bookmarks]);
 
-  const fetchNews = useCallback(async (targetCategory) => {
-    setLoading(true);
-    setUsingDemo(false);
-    try {
-      const res = await fetch(`/api/news?category=${encodeURIComponent(targetCategory)}`);
-      if (!res.ok) throw new Error('API unavailable');
-      const data = await res.json();
-      if (!Array.isArray(data.articles) || data.articles.length === 0) {
-        throw new Error('No articles returned');
+  useEffect(() => {
+    writeStorage(STORAGE_READ, readLinks.slice(0, 300));
+  }, [readLinks]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_PREFS, prefs);
+  }, [prefs]);
+
+  const fetchNews = useCallback(
+    async (targetCategory) => {
+      setLoading(true);
+      setUsingDemo(false);
+      setExpandedClusters(new Set());
+
+      try {
+        if (targetCategory === 'myfeed') {
+          const catsToFetch =
+            prefs.pinnedCategories.length > 0 ? prefs.pinnedCategories : ['top'];
+          const responses = await Promise.all(
+            catsToFetch.map((cat) =>
+              fetch(`/api/news?category=${encodeURIComponent(cat)}`).then((r) => {
+                if (!r.ok) throw new Error('API unavailable');
+                return r.json();
+              })
+            )
+          );
+
+          const seen = new Set();
+          const merged = [];
+          for (const data of responses) {
+            for (const item of data.articles || []) {
+              if (seen.has(item.link)) continue;
+              seen.add(item.link);
+              merged.push(item);
+            }
+          }
+          if (merged.length === 0) throw new Error('No articles returned');
+          merged.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+          setArticles(clusterArticles(merged));
+          setTrending(extractTrendingTopics(merged, 8));
+          setUpdatedAt(new Date().toISOString());
+        } else {
+          const res = await fetch(
+            `/api/news?category=${encodeURIComponent(targetCategory)}`
+          );
+          if (!res.ok) throw new Error('API unavailable');
+          const data = await res.json();
+          if (!Array.isArray(data.articles) || data.articles.length === 0) {
+            throw new Error('No articles returned');
+          }
+          setArticles(data.articles);
+          setTrending(
+            Array.isArray(data.trending) && data.trending.length
+              ? data.trending
+              : extractTrendingTopics(data.articles, 8)
+          );
+          setUpdatedAt(data.updatedAt || new Date().toISOString());
+        }
+      } catch {
+        const filteredDemo =
+          targetCategory === 'top' || targetCategory === 'myfeed'
+            ? DEMO_ARTICLES
+            : DEMO_ARTICLES.filter((item) => item.category === targetCategory);
+        const list = filteredDemo.length ? filteredDemo : DEMO_ARTICLES;
+        setArticles(clusterArticles(list));
+        setTrending(extractTrendingTopics(list, 8));
+        setUpdatedAt(new Date().toISOString());
+        setUsingDemo(true);
+      } finally {
+        setLoading(false);
       }
-      setArticles(data.articles);
-      setUpdatedAt(data.updatedAt || new Date().toISOString());
-    } catch {
-      // Local dev preview fallback when Cloudflare Pages Function isn't active
-      const filteredDemo =
-        targetCategory === 'top'
-          ? DEMO_ARTICLES
-          : DEMO_ARTICLES.filter((item) => item.category === targetCategory);
-      setArticles(filteredDemo.length ? filteredDemo : DEMO_ARTICLES);
-      setUpdatedAt(new Date().toISOString());
-      setUsingDemo(true);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    },
+    [prefs.pinnedCategories]
+  );
 
   useEffect(() => {
     if (!showSaved) {
@@ -93,36 +195,154 @@ export default function App() {
     }
   }, [category, showSaved, fetchNews]);
 
-  const bookmarkedIds = useMemo(
+  const bookmarkedSet = useMemo(
     () => new Set(bookmarks.map((item) => item.link)),
     [bookmarks]
   );
 
+  const readSet = useMemo(() => new Set(readLinks), [readLinks]);
+
   const toggleBookmark = (article) => {
     setBookmarks((prev) => {
       const exists = prev.some((item) => item.link === article.link);
-      if (exists) {
-        return prev.filter((item) => item.link !== article.link);
-      }
+      if (exists) return prev.filter((item) => item.link !== article.link);
       return [{ ...article, savedAt: new Date().toISOString() }, ...prev];
     });
   };
 
-  const visibleArticles = useMemo(() => {
-    const sourceList = showSaved ? bookmarks : articles;
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return sourceList;
-    return sourceList.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) ||
-        (item.summary && item.summary.toLowerCase().includes(q)) ||
-        item.source.toLowerCase().includes(q)
+  const toggleRead = (link) => {
+    setReadLinks((prev) =>
+      prev.includes(link) ? prev.filter((l) => l !== link) : [link, ...prev]
     );
-  }, [showSaved, bookmarks, articles, searchQuery]);
+  };
+
+  const markAsRead = (link) => {
+    setReadLinks((prev) => (prev.includes(link) ? prev : [link, ...prev]));
+  };
+
+  const toggleCluster = (id) => {
+    setExpandedClusters((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const togglePinnedCategory = (catId) => {
+    setPrefs((prev) => {
+      const exists = prev.pinnedCategories.includes(catId);
+      const next = exists
+        ? prev.pinnedCategories.filter((c) => c !== catId)
+        : [...prev.pinnedCategories, catId];
+      return { ...prev, pinnedCategories: next };
+    });
+  };
+
+  const toggleMutedSource = (sourceName) => {
+    setPrefs((prev) => {
+      const exists = prev.mutedSources.includes(sourceName);
+      const next = exists
+        ? prev.mutedSources.filter((s) => s !== sourceName)
+        : [...prev.mutedSources, sourceName];
+      return { ...prev, mutedSources: next };
+    });
+  };
+
+  const addKeyword = (e) => {
+    e.preventDefault();
+    const cleaned = keywordInput.trim();
+    if (!cleaned) return;
+    setPrefs((prev) => {
+      if (prev.keywords.some((k) => k.toLowerCase() === cleaned.toLowerCase())) {
+        return prev;
+      }
+      return { ...prev, keywords: [...prev.keywords, cleaned] };
+    });
+    setKeywordInput('');
+  };
+
+  const removeKeyword = (kw) => {
+    setPrefs((prev) => ({
+      ...prev,
+      keywords: prev.keywords.filter((k) => k !== kw),
+    }));
+  };
+
+  const visibleArticles = useMemo(() => {
+    let list = showSaved ? bookmarks : articles;
+
+    // Apply muted publishers filter on live feeds
+    if (!showSaved && prefs.mutedSources.length > 0) {
+      const muted = new Set(prefs.mutedSources);
+      list = list.filter((item) => !muted.has(item.source));
+    }
+
+    // Apply trending topic filter
+    if (!showSaved && activeTopic) {
+      const t = activeTopic.toLowerCase();
+      list = list.filter(
+        (item) =>
+          item.title.toLowerCase().includes(t) ||
+          (item.summary && item.summary.toLowerCase().includes(t))
+      );
+    }
+
+    // Apply search query
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      list = list.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          (item.summary && item.summary.toLowerCase().includes(q)) ||
+          item.source.toLowerCase().includes(q)
+      );
+    }
+
+    // Hide already-read stories if enabled
+    if (hideRead) {
+      list = list.filter((item) => !readSet.has(item.link));
+    }
+
+    // In My Feed, float keyword-matched stories to the top
+    if (!showSaved && category === 'myfeed' && prefs.keywords.length > 0) {
+      const lowerKws = prefs.keywords.map((k) => k.toLowerCase());
+      const matchesKw = (item) => {
+        const text = `${item.title} ${item.summary || ''}`.toLowerCase();
+        return lowerKws.some((kw) => text.includes(kw));
+      };
+      list = [...list].sort((a, b) => Number(matchesKw(b)) - Number(matchesKw(a)));
+    }
+
+    return list;
+  }, [
+    showSaved,
+    bookmarks,
+    articles,
+    prefs.mutedSources,
+    prefs.keywords,
+    activeTopic,
+    searchQuery,
+    hideRead,
+    readSet,
+    category,
+  ]);
+
+  const briefArticles = useMemo(() => {
+    if (showSaved) return [];
+    const muted = new Set(prefs.mutedSources);
+    return articles
+      .filter((item) => !muted.has(item.source))
+      .slice()
+      .sort((a, b) => (b.sourceCount || 1) - (a.sourceCount || 1))
+      .slice(0, 10);
+  }, [showSaved, articles, prefs.mutedSources]);
 
   const activeCategoryLabel = showSaved
     ? 'Saved Stories'
-    : CATEGORIES.find((c) => c.id === category)?.label || 'Top News';
+    : category === 'myfeed'
+      ? 'My Feed'
+      : CATEGORIES.find((c) => c.id === category)?.label || 'Top News';
 
   return (
     <>
@@ -139,7 +359,7 @@ export default function App() {
             </div>
 
             <div className="search-box">
-              <Search size={16} className="search-icon" />
+              <Search size={15} className="search-icon" />
               <input
                 type="search"
                 className="search-input"
@@ -153,11 +373,22 @@ export default function App() {
             <div className="header-actions">
               <button
                 type="button"
+                className="icon-btn"
+                onClick={() => setShowPrefsModal(true)}
+                aria-label="Customize My Feed"
+                title="Customize My Feed"
+              >
+                <SlidersHorizontal size={15} />
+                <span>Customize</span>
+              </button>
+
+              <button
+                type="button"
                 className={`icon-btn ${showSaved ? 'active' : ''}`}
                 onClick={() => setShowSaved((prev) => !prev)}
                 aria-label="Toggle saved stories"
               >
-                <Bookmark size={16} fill={showSaved ? 'currentColor' : 'none'} />
+                <Bookmark size={15} fill={showSaved ? 'currentColor' : 'none'} />
                 <span>Saved ({bookmarks.length})</span>
               </button>
 
@@ -169,7 +400,7 @@ export default function App() {
                 aria-label="Refresh feed"
                 title="Refresh feed"
               >
-                <RefreshCw size={16} className={loading ? 'spin' : ''} />
+                <RefreshCw size={15} className={loading ? 'spin' : ''} />
               </button>
 
               <button
@@ -179,12 +410,25 @@ export default function App() {
                 aria-label="Toggle light and dark theme"
                 title="Toggle theme"
               >
-                {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+                {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
               </button>
             </div>
           </div>
 
           <nav className="nav-bar" aria-label="News categories">
+            <button
+              type="button"
+              className={`tab-btn ${!showSaved && category === 'myfeed' ? 'active' : ''}`}
+              onClick={() => {
+                setShowSaved(false);
+                setActiveTopic('');
+                setCategory('myfeed');
+              }}
+            >
+              <Sparkles size={14} />
+              My Feed
+            </button>
+
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
@@ -192,6 +436,7 @@ export default function App() {
                 className={`tab-btn ${!showSaved && category === cat.id ? 'active' : ''}`}
                 onClick={() => {
                   setShowSaved(false);
+                  setActiveTopic('');
                   setCategory(cat.id);
                 }}
               >
@@ -203,20 +448,154 @@ export default function App() {
       </header>
 
       <main className="container main-content">
+        {/* 1. Trending Topics Bar */}
+        {!showSaved && trending.length > 0 && (
+          <div className="trending-bar" aria-label="Trending topics">
+            <span className="trending-label">
+              <Flame size={14} /> Trending
+            </span>
+            {trending.map((topic) => (
+              <button
+                key={topic.term}
+                type="button"
+                className={`topic-pill hindi-text ${activeTopic === topic.term ? 'active' : ''}`}
+                onClick={() =>
+                  setActiveTopic((prev) => (prev === topic.term ? '' : topic.term))
+                }
+              >
+                #{topic.term}
+                <span className="topic-count">{topic.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* 2. 5-Minute Daily Brief (Top 10 Today) */}
+        {!showSaved &&
+          (category === 'top' || category === 'myfeed') &&
+          !loading &&
+          !activeTopic &&
+          !searchQuery.trim() &&
+          briefArticles.length >= 3 && (
+            <section className="brief-card" aria-label="5-minute daily brief">
+              <button
+                type="button"
+                className="brief-header"
+                onClick={() => setBriefOpen((prev) => !prev)}
+                aria-expanded={briefOpen}
+              >
+                <span className="brief-title-group">
+                  <span className="brief-title">5-Minute Daily Brief</span>
+                  <span className="brief-badge">Top {briefArticles.length} Today</span>
+                  <span className="brief-badge">~2 min scan</span>
+                </span>
+                {briefOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+              </button>
+
+              {briefOpen && (
+                <ol className="brief-list">
+                  {briefArticles.map((item, idx) => {
+                    const isRead = readSet.has(item.link);
+                    return (
+                      <li
+                        key={`brief-${item.link}`}
+                        className={`brief-item ${isRead ? 'is-read' : ''}`}
+                      >
+                        <span className="brief-num">{idx + 1}</span>
+                        <div className="brief-body">
+                          <a
+                            href={item.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="brief-link hindi-text"
+                            onClick={() => markAsRead(item.link)}
+                          >
+                            {item.title}
+                          </a>
+                          <div className="brief-meta">
+                            <span>{item.source}</span>
+                            {item.sourceCount > 1 && (
+                              <span>· {item.sourceCount} sources</span>
+                            )}
+                            <span>· {formatTimeAgo(item.pubDate)}</span>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          className={`action-btn ${isRead ? 'read-done' : ''}`}
+                          onClick={() => toggleRead(item.link)}
+                          title={isRead ? 'Mark as unread' : 'Mark as read'}
+                        >
+                          <Check size={14} />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+            </section>
+          )}
+
+        {/* Section Toolbar */}
         <div className="meta-bar">
-          <h1 className="meta-title">{activeCategoryLabel}</h1>
-          <div className="meta-status">
-            <span>{visibleArticles.length} stories</span>
-            {updatedAt && !showSaved && (
-              <span>· Updated {formatTimeAgo(updatedAt) || 'just now'}</span>
-            )}
+          <div className="meta-left">
+            <h1 className="meta-title">{activeCategoryLabel}</h1>
+            <span className="meta-status">
+              {visibleArticles.length} stories
+              {updatedAt && !showSaved && ` · Updated ${formatTimeAgo(updatedAt) || 'just now'}`}
+            </span>
+          </div>
+
+          <div className="toolbar">
+            <button
+              type="button"
+              className={`pill-toggle ${hideRead ? 'active' : ''}`}
+              onClick={() => setHideRead((prev) => !prev)}
+            >
+              <Check size={13} />
+              {hideRead ? 'Unread Only' : 'Hide Read'}
+            </button>
+
+            <div className="view-switch" role="group" aria-label="View mode">
+              <button
+                type="button"
+                className={`view-btn ${viewMode === 'cards' ? 'active' : ''}`}
+                onClick={() => setViewMode('cards')}
+                title="Card view"
+              >
+                <LayoutGrid size={13} /> Cards
+              </button>
+              <button
+                type="button"
+                className={`view-btn ${viewMode === 'compact' ? 'active' : ''}`}
+                onClick={() => setViewMode('compact')}
+                title="Compact scanner view"
+              >
+                <List size={13} /> List
+              </button>
+            </div>
           </div>
         </div>
 
+        {activeTopic && (
+          <div className="active-filter-row">
+            <span>
+              Filtering by trending topic: <strong className="hindi-text">#{activeTopic}</strong>
+            </span>
+            <button
+              type="button"
+              className="clear-filter-btn"
+              onClick={() => setActiveTopic('')}
+            >
+              Clear ×
+            </button>
+          </div>
+        )}
+
         {usingDemo && !showSaved && (
           <div className="notice-banner">
-            Showing sample Hindi headlines for local preview. Once deployed to Cloudflare
-            Pages, live RSS feeds will load automatically via <code>/api/news</code>.
+            Showing sample Hindi headlines for local preview. Once deployed to Cloudflare,
+            live RSS feeds load automatically via <code>/api/news</code>.
           </div>
         )}
 
@@ -231,58 +610,199 @@ export default function App() {
             <h3>{showSaved ? 'No saved stories yet' : 'No matching stories found'}</h3>
             <p>
               {showSaved
-                ? 'Click the Save button on any news card to bookmark it here.'
-                : 'Try a different search term or switch categories.'}
+                ? 'Click Save on any news card to bookmark it here.'
+                : 'Try clearing filters, switching categories, or customizing your sources.'}
             </p>
           </div>
+        ) : viewMode === 'compact' ? (
+          /* 5. Compact Scanner View */
+          <section className="compact-list" aria-label="Compact news list">
+            {visibleArticles.map((article) => {
+              const isSaved = bookmarkedSet.has(article.link);
+              const isRead = readSet.has(article.link);
+              return (
+                <div
+                  key={article.id || article.link}
+                  className={`compact-row ${isRead ? 'is-read' : ''}`}
+                >
+                  <div className="compact-main">
+                    <a
+                      href={article.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="compact-title hindi-text"
+                      onClick={() => markAsRead(article.link)}
+                    >
+                      {article.title}
+                    </a>
+                    <div className="compact-meta">
+                      <span className="source-badge">{article.source}</span>
+                      {article.sourceCount > 1 && (
+                        <span className="coverage-badge">
+                          <Layers size={11} /> {article.sourceCount} sources
+                        </span>
+                      )}
+                      <span>{formatTimeAgo(article.pubDate)}</span>
+                    </div>
+                  </div>
+
+                  <div className="card-actions">
+                    <a
+                      href={buildWhatsAppUrl(article)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="action-btn wa"
+                      title="Share on WhatsApp"
+                    >
+                      <Share2 size={14} />
+                    </a>
+                    <button
+                      type="button"
+                      className={`action-btn ${isRead ? 'read-done' : ''}`}
+                      onClick={() => toggleRead(article.link)}
+                      title={isRead ? 'Mark unread' : 'Mark read'}
+                    >
+                      <Check size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className={`action-btn ${isSaved ? 'saved' : ''}`}
+                      onClick={() => toggleBookmark(article)}
+                      title={isSaved ? 'Remove bookmark' : 'Save story'}
+                    >
+                      <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </section>
         ) : (
+          /* Card View */
           <section className="news-grid" aria-label="News articles">
             {visibleArticles.map((article) => {
-              const isSaved = bookmarkedIds.has(article.link);
+              const id = article.id || article.link;
+              const isSaved = bookmarkedSet.has(article.link);
+              const isRead = readSet.has(article.link);
+              const related = Array.isArray(article.related) ? article.related : [];
+              const isExpanded = expandedClusters.has(id);
+
               return (
-                <article key={article.id || article.link} className="news-card">
+                <article
+                  key={id}
+                  className={`news-card ${isRead ? 'is-read' : ''}`}
+                >
                   <div>
                     <div className="card-top">
-                      <span className="source-badge">{article.source}</span>
+                      <div className="card-badges">
+                        <span className="source-badge">{article.source}</span>
+                        {article.sourceCount > 1 && (
+                          <span className="coverage-badge">
+                            <Layers size={11} /> {article.sourceCount} sources
+                          </span>
+                        )}
+                      </div>
                       <span className="time-label">{formatTimeAgo(article.pubDate)}</span>
                     </div>
 
-                    <h2 className="card-headline hindi-text" style={{ marginTop: 10 }}>
+                    <h2 className="card-headline hindi-text">
                       <a
                         href={article.link}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => markAsRead(article.link)}
                       >
                         {article.title}
                       </a>
                     </h2>
 
                     {article.summary && (
-                      <p className="card-summary hindi-text" style={{ marginTop: 8 }}>
-                        {article.summary}
-                      </p>
+                      <p className="card-summary hindi-text">{article.summary}</p>
+                    )}
+
+                    {/* 3. Compare Coverage */}
+                    {related.length > 0 && (
+                      <div>
+                        <button
+                          type="button"
+                          className="compare-toggle"
+                          onClick={() => toggleCluster(id)}
+                        >
+                          <Layers size={12} />
+                          Compare coverage ({related.length + 1})
+                          {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                        </button>
+
+                        {isExpanded && (
+                          <div className="compare-list">
+                            {related.map((rel) => (
+                              <div key={rel.link} className="compare-item">
+                                <a
+                                  href={rel.link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="hindi-text"
+                                  onClick={() => markAsRead(rel.link)}
+                                >
+                                  {rel.title}
+                                </a>
+                                <span className="compare-item-meta">
+                                  {rel.source} · {formatTimeAgo(rel.pubDate)}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     )}
                   </div>
 
+                  {/* 4. WhatsApp Share + Mark Read + Save */}
                   <div className="card-footer">
                     <a
                       href={article.link}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="read-link"
+                      onClick={() => markAsRead(article.link)}
                     >
-                      Read full story <ExternalLink size={14} />
+                      Read story <ExternalLink size={13} />
                     </a>
 
-                    <button
-                      type="button"
-                      className={`bookmark-btn ${isSaved ? 'saved' : ''}`}
-                      onClick={() => toggleBookmark(article)}
-                      aria-label={isSaved ? 'Remove bookmark' : 'Save story'}
-                    >
-                      <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
-                      <span>{isSaved ? 'Saved' : 'Save'}</span>
-                    </button>
+                    <div className="card-actions">
+                      <a
+                        href={buildWhatsAppUrl(article)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="action-btn wa"
+                        aria-label="Share on WhatsApp"
+                        title="Share on WhatsApp"
+                      >
+                        <Share2 size={13} />
+                        <span>Share</span>
+                      </a>
+
+                      <button
+                        type="button"
+                        className={`action-btn ${isRead ? 'read-done' : ''}`}
+                        onClick={() => toggleRead(article.link)}
+                        aria-label={isRead ? 'Mark as unread' : 'Mark as read'}
+                        title={isRead ? 'Mark as unread' : 'Mark as read'}
+                      >
+                        <Check size={13} />
+                      </button>
+
+                      <button
+                        type="button"
+                        className={`action-btn ${isSaved ? 'saved' : ''}`}
+                        onClick={() => toggleBookmark(article)}
+                        aria-label={isSaved ? 'Remove bookmark' : 'Save story'}
+                        title={isSaved ? 'Remove bookmark' : 'Save story'}
+                      >
+                        <Bookmark size={13} fill={isSaved ? 'currentColor' : 'none'} />
+                        <span>{isSaved ? 'Saved' : 'Save'}</span>
+                      </button>
+                    </div>
                   </div>
                 </article>
               );
@@ -290,6 +810,105 @@ export default function App() {
           </section>
         )}
       </main>
+
+      {/* 6. Personal "My Feed" Customization Modal */}
+      {showPrefsModal && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setShowPrefsModal(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Customize My Feed"
+        >
+          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Customize My Feed</h2>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setShowPrefsModal(false)}
+                aria-label="Close"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="modal-section">
+              <div className="modal-section-title">Pinned Categories (for My Feed)</div>
+              <div className="chip-group">
+                {CATEGORIES.map((cat) => {
+                  const active = prefs.pinnedCategories.includes(cat.id);
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      className={`pref-chip ${active ? 'active' : ''}`}
+                      onClick={() => togglePinnedCategory(cat.id)}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="modal-section">
+              <div className="modal-section-title">Publishers (click to mute/unmute)</div>
+              <div className="chip-group">
+                {ALL_SOURCES.map((source) => {
+                  const isMuted = prefs.mutedSources.includes(source);
+                  return (
+                    <button
+                      key={source}
+                      type="button"
+                      className={`pref-chip ${!isMuted ? 'active' : ''}`}
+                      onClick={() => toggleMutedSource(source)}
+                    >
+                      {isMuted ? `Muted: ${source}` : source}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="modal-section">
+              <div className="modal-section-title">Follow Keywords (prioritized in My Feed)</div>
+              <form className="kw-form" onSubmit={addKeyword}>
+                <input
+                  type="text"
+                  className="kw-input"
+                  placeholder="e.g. क्रिकेट, बजट, AI"
+                  value={keywordInput}
+                  onChange={(e) => setKeywordInput(e.target.value)}
+                />
+                <button type="submit" className="kw-add-btn">
+                  Add
+                </button>
+              </form>
+              <div className="chip-group">
+                {prefs.keywords.map((kw) => (
+                  <span key={kw} className="kw-tag hindi-text">
+                    {kw}
+                    <button
+                      type="button"
+                      className="kw-remove"
+                      onClick={() => removeKeyword(kw)}
+                      aria-label={`Remove ${kw}`}
+                    >
+                      <X size={12} />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>
+              All preferences are saved privately in your browser — no account or login
+              required.
+            </p>
+          </div>
+        </div>
+      )}
 
       <footer className="site-footer">
         <div className="container footer-inner">
