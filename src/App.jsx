@@ -26,6 +26,7 @@ import {
   SOURCES_BY_EDITION,
 } from './data/feeds.js';
 import { clusterArticles, extractTrendingTopics } from './utils/newsUtils.js';
+import NewsChatbot from './components/NewsChatbot.jsx';
 
 const STORAGE_BOOKMARKS = 'dainik_aayam_bookmarks';
 const STORAGE_READ = 'dainik_aayam_read';
@@ -969,6 +970,11 @@ export default function App() {
           </p>
         </div>
       </footer>
+      <NewsChatbot
+        articles={visibleArticles}
+        edition={edition}
+        categoryLabel={activeCategoryLabel}
+      />
     </>
   );
 }
