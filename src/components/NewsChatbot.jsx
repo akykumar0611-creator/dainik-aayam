@@ -1,21 +1,57 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MessageSquare, Send, Sparkles, X } from 'lucide-react';
+import { ArrowRight, RotateCcw, Send, Sparkles, X } from 'lucide-react';
 
-const QUICK_PROMPTS = [
-  'Summarize your latest articles',
-  'हिंदी में कौन-कौन से लेख हैं?',
-  'Explain your article on inflation',
-];
+function getWelcomeMessage(preferredLang, activeArticle) {
+  if (activeArticle) {
+    return preferredLang === 'hi'
+      ? `मैं अभी "${activeArticle.translations?.hi?.title || activeArticle.title}" पढ़ रहा हूँ। इससे जुड़ा कोई भी सवाल पूछें!`
+      : `I'm reading "${activeArticle.title}" with you. Ask me for key facts, a quick summary, or a Hindi explanation!`;
+  }
+  return preferredLang === 'hi'
+    ? 'नमस्ते! दैनिक आयाम के सभी लेखों के बारे में कुछ भी पूछें — हिंदी या अंग्रेज़ी में।'
+    : 'Hi! I know every article on Dainik Aayam. Ask for summaries, exact facts, comparisons, or explanations in English or Hindi.';
+}
 
-export default function NewsChatbot({ articles = [] }) {
-  const [open, setOpen] = useState(false);
+function getQuickPrompts(preferredLang, activeArticle) {
+  if (activeArticle) {
+    return preferredLang === 'hi'
+      ? ['इस लेख का सार बताओ', 'मुख्य तथ्य और आँकड़े क्या हैं?', 'Explain this simply in English']
+      : ['Summarize this article', 'Key facts & numbers', 'इसे सरल हिंदी में समझाएं'];
+  }
+  return preferredLang === 'hi'
+    ? ['मेकेदातु विवाद क्या है?', 'महंगाई वाला लेख समझाएं', 'सभी लेखों का संक्षिप्त सार बताओ']
+    : ["What's the Mekedatu dispute?", 'Summarize all latest articles', 'हिंदी में मुख्य बातें बताएं'];
+}
+
+export default function NewsChatbot({
+  articles = [],
+  activeArticle = null,
+  preferredLang = 'en',
+  isOpen,
+  onToggle,
+  onOpenArticle,
+}) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const [hasOpenedOnce, setHasOpenedOnce] = useState(false);
+  const open = typeof isOpen === 'boolean' ? isOpen : internalOpen;
+
+  const setOpen = (next) => {
+    const value = typeof next === 'function' ? next(open) : next;
+    if (value) setHasOpenedOnce(true);
+    if (typeof onToggle === 'function') {
+      onToggle(value);
+    } else {
+      setInternalOpen(value);
+    }
+  };
+
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content:
-        'Hi! Ask me anything about the articles published on Dainik Aayam — in English or Hindi.',
+      content: getWelcomeMessage(preferredLang, activeArticle),
+      suggestedIds: [],
     },
   ]);
 
@@ -27,6 +63,17 @@ export default function NewsChatbot({ articles = [] }) {
     }
   }, [messages, open, loading]);
 
+  const resetChat = () => {
+    setMessages([
+      {
+        role: 'assistant',
+        content: getWelcomeMessage(preferredLang, activeArticle),
+        suggestedIds: [],
+      },
+    ]);
+    setInput('');
+  };
+
   const sendMessage = async (rawText) => {
     const text = String(rawText || '').trim();
     if (!text || loading) return;
@@ -37,19 +84,37 @@ export default function NewsChatbot({ articles = [] }) {
     setLoading(true);
 
     try {
-      const compactArticles = articles.slice(0, 10).map((a) => ({
+      const richArticles = articles.slice(0, 8).map((a) => ({
+        id: a.id,
         title: a.title,
         tag: a.tag,
         summary: a.summary || '',
+        highlights: Array.isArray(a.highlights) ? a.highlights : [],
+        body: Array.isArray(a.body) ? a.body.slice(0, 28) : [],
       }));
+
+      const activePayload = activeArticle
+        ? {
+            id: activeArticle.id,
+            title: activeArticle.title,
+            tag: activeArticle.tag,
+            summary: activeArticle.summary || '',
+            body: Array.isArray(activeArticle.body) ? activeArticle.body.slice(0, 30) : [],
+          }
+        : null;
 
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: text,
-          articles: compactArticles,
-          history: messages.slice(1).slice(-4),
+          preferredLang,
+          articles: richArticles,
+          activeArticle: activePayload,
+          history: messages.slice(1).slice(-6).map((m) => ({
+            role: m.role,
+            content: m.content,
+          })),
         }),
       });
 
@@ -60,6 +125,7 @@ export default function NewsChatbot({ articles = [] }) {
         {
           role: 'assistant',
           content: data.reply || 'Sorry, I could not generate a reply right now.',
+          suggestedIds: Array.isArray(data.suggestedIds) ? data.suggestedIds : [],
         },
       ]);
     } catch {
@@ -69,6 +135,7 @@ export default function NewsChatbot({ articles = [] }) {
           role: 'assistant',
           content:
             'The free AI assistant runs on Cloudflare Workers AI once deployed to dainikaayam.com.',
+          suggestedIds: [],
         },
       ]);
     } finally {
@@ -81,44 +148,95 @@ export default function NewsChatbot({ articles = [] }) {
     sendMessage(input);
   };
 
+  const prompts = getQuickPrompts(preferredLang, activeArticle);
+
   return (
     <div className="chatbot-root">
       {open && (
         <section className="chatbot-panel" aria-label="Ask AI reading assistant">
           <div className="chatbot-header">
             <div className="chatbot-title-wrap">
-              <Sparkles size={15} />
+              <span className="chatbot-badge-icon">
+                <Sparkles size={14} />
+              </span>
               <div>
                 <div className="chatbot-title">Dainik Aayam AI</div>
-                <div className="chatbot-subtitle">Free Reading Assistant</div>
+                <div className="chatbot-subtitle">
+                  {activeArticle
+                    ? `Reading: ${activeArticle.tag}`
+                    : `Knows all ${articles.length} articles · EN / HI`}
+                </div>
               </div>
             </div>
-            <button
-              type="button"
-              className="chatbot-close"
-              onClick={() => setOpen(false)}
-              aria-label="Close AI chat"
-            >
-              <X size={16} />
-            </button>
+            <div className="chatbot-header-actions">
+              <button
+                type="button"
+                className="chatbot-close"
+                onClick={resetChat}
+                aria-label="Clear chat"
+                title="Clear chat"
+              >
+                <RotateCcw size={13} />
+              </button>
+              <button
+                type="button"
+                className="chatbot-close"
+                onClick={() => setOpen(false)}
+                aria-label="Close AI chat"
+                title="Close"
+              >
+                <X size={15} />
+              </button>
+            </div>
           </div>
 
           <div className="chatbot-messages">
-            {messages.map((msg, idx) => (
-              <div
-                key={idx}
-                className={`chat-bubble hindi-text ${msg.role === 'user' ? 'user' : 'assistant'}`}
-              >
-                {msg.content}
+            {messages.map((msg, idx) => {
+              const suggestedArticles = Array.isArray(msg.suggestedIds)
+                ? msg.suggestedIds
+                    .map((id) => articles.find((a) => a.id === id))
+                    .filter(Boolean)
+                : [];
+              return (
+                <div key={idx} className={`chat-turn ${msg.role}`}>
+                  <div className={`chat-bubble hindi-text ${msg.role}`}>
+                    {msg.content}
+                  </div>
+                  {msg.role === 'assistant' && suggestedArticles.length > 0 && onOpenArticle && (
+                    <div className="chat-suggestions">
+                      {suggestedArticles.map((art) => {
+                        const displayTitle =
+                          preferredLang === 'hi' && art.translations?.hi?.title
+                            ? art.translations.hi.title
+                            : art.title;
+                        return (
+                          <button
+                            key={art.id}
+                            type="button"
+                            className="chat-suggest-link hindi-text"
+                            onClick={() => onOpenArticle(art)}
+                          >
+                            <span>{displayTitle}</span>
+                            <ArrowRight size={12} />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            {loading && (
+              <div className="chat-bubble assistant typing">
+                <span className="typing-dots">Thinking</span>
               </div>
-            ))}
-            {loading && <div className="chat-bubble assistant typing">Thinking...</div>}
+            )}
             <div ref={endRef} />
           </div>
 
           {messages.length <= 2 && (
             <div className="chatbot-prompts">
-              {QUICK_PROMPTS.map((prompt) => (
+              {prompts.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
@@ -135,9 +253,13 @@ export default function NewsChatbot({ articles = [] }) {
           <form className="chatbot-form" onSubmit={handleSubmit}>
             <input
               type="text"
-              className="chatbot-input"
-              placeholder="Ask in English or Hindi..."
-              maxLength={300}
+              className="chatbot-input hindi-text"
+              placeholder={
+                preferredLang === 'hi'
+                  ? 'हिंदी या अंग्रेज़ी में पूछें...'
+                  : 'Ask anything in English or Hindi...'
+              }
+              maxLength={360}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={loading}
@@ -156,11 +278,11 @@ export default function NewsChatbot({ articles = [] }) {
 
       <button
         type="button"
-        className="chatbot-fab"
+        className={`chatbot-fab ${!open && !hasOpenedOnce ? 'pulse-ring' : ''}`}
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? 'Close Ask AI assistant' : 'Open Ask AI assistant'}
       >
-        {open ? <X size={18} /> : <MessageSquare size={18} />}
+        {open ? <X size={17} /> : <Sparkles size={17} />}
         <span>{open ? 'Close' : 'Ask AI'}</span>
       </button>
     </div>

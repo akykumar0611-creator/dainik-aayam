@@ -5,6 +5,7 @@ import {
   Moon,
   Search,
   Share2,
+  Sparkles,
   Sun,
   X,
 } from 'lucide-react';
@@ -76,6 +77,7 @@ export default function App() {
   });
   const [installPrompt, setInstallPrompt] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
+  const [aiOpen, setAiOpen] = useState(false);
 
   const [langFilter, setLangFilter] = useState(() => {
     if (typeof window === 'undefined') return 'en';
@@ -276,6 +278,16 @@ export default function App() {
             </div>
 
             <div className="header-actions">
+              <button
+                type="button"
+                className={`header-ai-btn ${aiOpen ? 'active' : ''}`}
+                onClick={() => setAiOpen((prev) => !prev)}
+                aria-label="Open Dainik Aayam AI"
+              >
+                <Sparkles size={13} />
+                <span>Ask AI</span>
+              </button>
+
               {installPrompt && (
                 <button
                   type="button"
@@ -653,7 +665,14 @@ export default function App() {
         onClose={closeArticle}
       />
 
-      <NewsChatbot articles={ARTICLES} />
+      <NewsChatbot
+        articles={ARTICLES}
+        activeArticle={activeArticle}
+        preferredLang={langFilter}
+        isOpen={aiOpen}
+        onToggle={setAiOpen}
+        onOpenArticle={openArticle}
+      />
     </>
   );
 }
