@@ -18,7 +18,13 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { ALL_SOURCES, CATEGORIES, DEMO_ARTICLES, SITE_CONFIG } from './data/feeds.js';
+import {
+  CATEGORIES,
+  DEMO_ARTICLES_BY_EDITION,
+  EDITIONS,
+  SITE_CONFIG,
+  SOURCES_BY_EDITION,
+} from './data/feeds.js';
 import { clusterArticles, extractTrendingTopics } from './utils/newsUtils.js';
 
 const STORAGE_BOOKMARKS = 'dainik_aayam_bookmarks';
@@ -26,6 +32,7 @@ const STORAGE_READ = 'dainik_aayam_read';
 const STORAGE_THEME = 'dainik_aayam_theme';
 const STORAGE_VIEW = 'dainik_aayam_view';
 const STORAGE_PREFS = 'dainik_aayam_prefs';
+const STORAGE_EDITION = 'dainik_aayam_edition';
 
 const DEFAULT_PREFS = {
   pinnedCategories: ['top', 'india', 'sports'],
@@ -84,6 +91,12 @@ export default function App() {
   const [showPrefsModal, setShowPrefsModal] = useState(false);
   const [keywordInput, setKeywordInput] = useState('');
 
+  const [edition, setEdition] = useState(() => {
+    if (typeof window === 'undefined') return 'hi';
+    const saved = localStorage.getItem(STORAGE_EDITION);
+    return saved === 'en' ? 'en' : 'hi';
+  });
+
   const [viewMode, setViewMode] = useState(() => {
     if (typeof window === 'undefined') return 'cards';
     return localStorage.getItem(STORAGE_VIEW) || 'cards';
@@ -100,6 +113,10 @@ export default function App() {
     ...DEFAULT_PREFS,
     ...readStorage(STORAGE_PREFS, DEFAULT_PREFS),
   }));
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_EDITION, edition);
+  }, [edition]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -123,7 +140,7 @@ export default function App() {
   }, [prefs]);
 
   const fetchNews = useCallback(
-    async (targetCategory) => {
+    async (targetCategory, targetEdition) => {
       setLoading(true);
       setUsingDemo(false);
       setExpandedClusters(new Set());
@@ -134,7 +151,9 @@ export default function App() {
             prefs.pinnedCategories.length > 0 ? prefs.pinnedCategories : ['top'];
           const responses = await Promise.all(
             catsToFetch.map((cat) =>
-              fetch(`/api/news?category=${encodeURIComponent(cat)}`).then((r) => {
+              fetch(
+                `/api/news?edition=${encodeURIComponent(targetEdition)}&category=${encodeURIComponent(cat)}`
+              ).then((r) => {
                 if (!r.ok) throw new Error('API unavailable');
                 return r.json();
               })
@@ -157,7 +176,7 @@ export default function App() {
           setUpdatedAt(new Date().toISOString());
         } else {
           const res = await fetch(
-            `/api/news?category=${encodeURIComponent(targetCategory)}`
+            `/api/news?edition=${encodeURIComponent(targetEdition)}&category=${encodeURIComponent(targetCategory)}`
           );
           if (!res.ok) throw new Error('API unavailable');
           const data = await res.json();
@@ -173,11 +192,12 @@ export default function App() {
           setUpdatedAt(data.updatedAt || new Date().toISOString());
         }
       } catch {
+        const editionDemo = DEMO_ARTICLES_BY_EDITION[targetEdition] || DEMO_ARTICLES_BY_EDITION.hi;
         const filteredDemo =
           targetCategory === 'top' || targetCategory === 'myfeed'
-            ? DEMO_ARTICLES
-            : DEMO_ARTICLES.filter((item) => item.category === targetCategory);
-        const list = filteredDemo.length ? filteredDemo : DEMO_ARTICLES;
+            ? editionDemo
+            : editionDemo.filter((item) => item.category === targetCategory);
+        const list = filteredDemo.length ? filteredDemo : editionDemo;
         setArticles(clusterArticles(list));
         setTrending(extractTrendingTopics(list, 8));
         setUpdatedAt(new Date().toISOString());
@@ -191,9 +211,9 @@ export default function App() {
 
   useEffect(() => {
     if (!showSaved) {
-      fetchNews(category);
+      fetchNews(category, edition);
     }
-  }, [category, showSaved, fetchNews]);
+  }, [category, edition, showSaved, fetchNews]);
 
   const bookmarkedSet = useMemo(
     () => new Set(bookmarks.map((item) => item.link)),
@@ -371,6 +391,24 @@ export default function App() {
             </div>
 
             <div className="header-actions">
+              <div className="edition-switch" role="group" aria-label="News edition">
+                {EDITIONS.map((ed) => (
+                  <button
+                    key={ed.id}
+                    type="button"
+                    className={`edition-btn ${edition === ed.id ? 'active' : ''}`}
+                    onClick={() => {
+                      setShowSaved(false);
+                      setActiveTopic('');
+                      setEdition(ed.id);
+                    }}
+                    title={`Switch to ${ed.name} edition`}
+                  >
+                    {ed.label}
+                  </button>
+                ))}
+              </div>
+
               <button
                 type="button"
                 className="icon-btn"
@@ -395,7 +433,7 @@ export default function App() {
               <button
                 type="button"
                 className="icon-btn"
-                onClick={() => fetchNews(category)}
+                onClick={() => fetchNews(category, edition)}
                 disabled={loading || showSaved}
                 aria-label="Refresh feed"
                 title="Refresh feed"
@@ -853,9 +891,11 @@ export default function App() {
             </div>
 
             <div className="modal-section">
-              <div className="modal-section-title">Publishers (click to mute/unmute)</div>
+              <div className="modal-section-title">
+                Publishers ({edition === 'en' ? 'Global English' : 'Hindi'} — click to mute/unmute)
+              </div>
               <div className="chip-group">
-                {ALL_SOURCES.map((source) => {
+                {(SOURCES_BY_EDITION[edition] || []).map((source) => {
                   const isMuted = prefs.mutedSources.includes(source);
                   return (
                     <button

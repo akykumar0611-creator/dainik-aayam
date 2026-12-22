@@ -180,6 +180,38 @@ body {
   }
 }
 
+.edition-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  background: var(--bg);
+  height: 36px;
+}
+
+.edition-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.edition-btn:hover {
+  color: var(--text);
+}
+
+.edition-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
 /* Category Tabs */
 .nav-bar {
   display: flex;
