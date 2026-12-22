@@ -259,9 +259,24 @@ export default function ArticleReaderModal({ article, onClose }) {
             )}
 
             <div className="reader-body hindi-text">
-              {(displayContent.body || []).map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
+              {(displayContent.body || []).map((para, idx) => {
+                const trimmed = String(para || '').trim();
+                if (trimmed.startsWith('## ')) {
+                  return (
+                    <h2 key={idx} className="reader-subheading">
+                      {trimmed.slice(3)}
+                    </h2>
+                  );
+                }
+                if (trimmed.startsWith('• ')) {
+                  return (
+                    <p key={idx} className="reader-bullet">
+                      {trimmed}
+                    </p>
+                  );
+                }
+                return <p key={idx}>{para}</p>;
+              })}
 
               {Array.isArray(displayContent.highlights) && displayContent.highlights.length > 0 && (
                 <div className="reader-highlights">
