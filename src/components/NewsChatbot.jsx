@@ -8,19 +8,19 @@ function getWelcomeMessage(preferredLang, activeArticle) {
       : `I'm reading "${activeArticle.title}" with you. Ask me for key facts, a quick summary, or a Hindi explanation!`;
   }
   return preferredLang === 'hi'
-    ? 'नमस्ते! दैनिक आयाम के सभी लेखों के बारे में कुछ भी पूछें — हिंदी या अंग्रेज़ी में।'
-    : 'Hi! I know every article on Dainik Aayam. Ask for summaries, exact facts, comparisons, or explanations in English or Hindi.';
+    ? 'नमस्ते! दैनिक आयाम के लेखों या किसी भी सामान्य विषय पर सवाल पूछें — हिंदी या अंग्रेज़ी में।'
+    : 'Hi! Ask me anything — our published articles, Indian polity, economy, science, tech, or general knowledge. I reply in crisp English (or Hindi if you ask in Hindi).';
 }
 
 function getQuickPrompts(preferredLang, activeArticle) {
   if (activeArticle) {
     return preferredLang === 'hi'
       ? ['इस लेख का सार बताओ', 'मुख्य तथ्य और आँकड़े क्या हैं?', 'Explain this simply in English']
-      : ['Summarize this article', 'Key facts & numbers', 'इसे सरल हिंदी में समझाएं'];
+      : ['Summarize this article', 'Key facts & numbers', 'Explain this in Hindi'];
   }
   return preferredLang === 'hi'
-    ? ['मेकेदातु विवाद क्या है?', 'महंगाई वाला लेख समझाएं', 'सभी लेखों का संक्षिप्त सार बताओ']
-    : ["What's the Mekedatu dispute?", 'Summarize all latest articles', 'हिंदी में मुख्य बातें बताएं'];
+    ? ['मेकेदातु विवाद क्या है?', 'भारत के संघीय ढांचे को समझाएं', 'सभी लेखों का संक्षिप्त सार बताओ']
+    : ["What's the Mekedatu dispute?", 'Explain cooperative federalism', 'Summarize all latest articles'];
 }
 
 export default function NewsChatbot({
@@ -163,8 +163,8 @@ export default function NewsChatbot({
                 <div className="chatbot-title">Dainik Aayam AI</div>
                 <div className="chatbot-subtitle">
                   {activeArticle
-                    ? `Reading: ${activeArticle.tag}`
-                    : `Knows all ${articles.length} articles · EN / HI`}
+                    ? `Reading: ${activeArticle.tag} · EN / HI`
+                    : 'Open-Knowledge AI · EN / HI'}
                 </div>
               </div>
             </div>

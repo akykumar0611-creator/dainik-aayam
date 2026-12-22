@@ -1,9 +1,10 @@
 const FALLBACK_MODELS = [
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
   '@cf/meta/llama-3.1-8b-instruct-fast',
   '@cf/meta/llama-3.1-8b-instruct',
   '@cf/meta/llama-3.2-3b-instruct',
 ];
-const MAX_MESSAGE_CHARS = 360;
+const MAX_MESSAGE_CHARS = 400;
 const MAX_CONTEXT_ARTICLES = 8;
 const MAX_HISTORY_MESSAGES = 6;
 
@@ -11,6 +12,18 @@ const CORS_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Origin': '*',
 };
+
+function detectResponseLanguage(message = '') {
+  const hasDevanagari = /[\u0900-\u097F]/.test(message);
+  if (hasDevanagari) return 'hi';
+
+  const lower = message.toLowerCase();
+  const asksForHindi =
+    /\b(in hindi|hindi me|hindi mein|translate to hindi|explain in hindi)\b/.test(lower);
+  if (asksForHindi) return 'hi';
+
+  return 'en';
+}
 
 function extractSearchTerms(text = '') {
   return String(text || '')
@@ -71,21 +84,21 @@ export async function handleChatRequest(request, env) {
     });
   }
 
-  const preferredLang = body?.preferredLang === 'hi' ? 'hi' : 'en';
+  const responseLang = detectResponseLanguage(userMessage);
   const rawArticles = Array.isArray(body?.articles) ? body.articles : [];
   const activeArticle = body?.activeArticle || null;
 
   const contextLines = rawArticles.slice(0, MAX_CONTEXT_ARTICLES).map((item, idx) => {
     const title = String(item?.title || '').trim().slice(0, 140);
     const tag = String(item?.tag || '').trim().slice(0, 30);
-    const summary = String(item?.summary || '').trim().slice(0, 180);
+    const summary = String(item?.summary || '').trim().slice(0, 160);
     const highlights = Array.isArray(item?.highlights)
-      ? item.highlights.slice(0, 4).map((h) => String(h).trim().slice(0, 130)).join(' | ')
+      ? item.highlights.slice(0, 4).map((h) => String(h).trim().slice(0, 120)).join(' | ')
       : '';
-    return `${idx + 1}. [${tag || 'Article'}] ${title}\n   Summary: ${summary}${highlights ? `\n   Key facts: ${highlights}` : ''}`;
+    return `${idx + 1}. [${tag || 'Article'}] ${title} — ${summary}${highlights ? ` (Key facts: ${highlights})` : ''}`;
   });
 
-  // Include rich body excerpts for the currently open article (or the best matching article)
+  // Only inject detailed body excerpts when relevant to the user's question or currently open article
   let focusBlock = '';
   if (activeArticle && activeArticle.title) {
     const focusBody = Array.isArray(activeArticle.body)
@@ -93,7 +106,7 @@ export async function handleChatRequest(request, env) {
       : '';
     focusBlock = [
       '',
-      `Currently open article the reader is looking at: "${activeArticle.title}"`,
+      `The reader currently has this article open: "${activeArticle.title}"`,
       focusBody.slice(0, 2800),
     ].join('\n');
   } else {
@@ -102,21 +115,27 @@ export async function handleChatRequest(request, env) {
     if (topMatch && Array.isArray(topMatch.body) && topMatch.body.length > 0) {
       focusBlock = [
         '',
-        `Detailed excerpts from the most relevant article ("${topMatch.title}"):`,
+        `Most relevant published article ("${topMatch.title}"):`,
         topMatch.body.slice(0, 24).map((p) => String(p).trim()).join('\n').slice(0, 2600),
       ].join('\n');
     }
   }
 
+  const languageRule =
+    responseLang === 'hi'
+      ? 'LANGUAGE RULE (STRICT): Reply ONLY in clean, natural Hindi using Devanagari script (हिंदी). Do NOT write Romanized Hinglish.'
+      : 'LANGUAGE RULE (STRICT): Reply ONLY in crisp, natural, fluent English. Do NOT use Hindi or Hinglish.';
+
   const systemPrompt = [
-    'You are Dainik Aayam AI, the smart editorial assistant for Dainik Aayam (dainikaayam.com), an independent English & Hindi digital magazine.',
-    'Give clear, accurate, crisp, well-structured answers (use short bullet points when listing facts or comparing views). Keep answers concise (under 180 words).',
-    'Base factual answers ONLY on the Dainik Aayam articles provided below. Include exact numbers, years, and terms when they appear in the text.',
-    `Reply in Hindi (Devanagari script) if the user writes in Hindi OR if they ask for Hindi; otherwise reply in clear English. Site language preference: ${preferredLang === 'hi' ? 'Hindi' : 'English'}.`,
-    'If the question is outside what the articles cover, say so politely and suggest reading one of the available topics.',
+    'You are Dainik Aayam AI, a sharp, knowledgeable, open-knowledge AI assistant built into Dainik Aayam (dainikaayam.com).',
+    languageRule,
+    'You can answer ANY question clearly and intelligently — including general knowledge, Indian polity, history, economy, science, technology, exam prep, explanations, and everyday topics — even if Dainik Aayam has not published an article on it yet.',
+    'When a question relates to one of the Dainik Aayam articles listed below, weave in its exact facts, numbers, and years accurately.',
+    'Be concise, articulate, well-structured (use short bullets when helpful), and honest if something requires checking real-time breaking news.',
+    'Keep most answers under 200 words unless the user asks for a detailed explanation.',
     '',
-    'Published Dainik Aayam articles:',
-    contextLines.length ? contextLines.join('\n') : '(No articles provided)',
+    'Dainik Aayam published articles (for reference):',
+    contextLines.length ? contextLines.join('\n') : '(None)',
     focusBlock,
   ].join('\n');
 
@@ -137,6 +156,7 @@ export async function handleChatRequest(request, env) {
     { role: 'user', content: userMessage },
   ];
 
+  // Only show suggested article links when the question actually overlaps strongly with an article
   const suggestedIds = findRelevantArticleIds(
     userMessage,
     rawArticles,
@@ -148,8 +168,8 @@ export async function handleChatRequest(request, env) {
     try {
       const result = await env.AI.run(modelId, {
         messages,
-        max_tokens: 380,
-        temperature: 0.25,
+        max_tokens: 420,
+        temperature: 0.35,
       });
 
       const reply =
