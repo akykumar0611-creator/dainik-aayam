@@ -27,6 +27,7 @@ import {
 } from './data/feeds.js';
 import { clusterArticles, extractTrendingTopics } from './utils/newsUtils.js';
 import NewsChatbot from './components/NewsChatbot.jsx';
+import LegalModal, { LEGAL_TABS } from './components/LegalModal.jsx';
 
 const STORAGE_BOOKMARKS = 'dainik_aayam_bookmarks';
 const STORAGE_READ = 'dainik_aayam_read';
@@ -93,6 +94,7 @@ export default function App() {
   const [aiSummaries, setAiSummaries] = useState({});
   const [aiLoading, setAiLoading] = useState({});
   const [showPrefsModal, setShowPrefsModal] = useState(false);
+  const [activeLegalPage, setActiveLegalPage] = useState(null);
   const [keywordInput, setKeywordInput] = useState('');
 
   const [edition, setEdition] = useState(() => {
@@ -422,12 +424,36 @@ export default function App() {
         <div className="container">
           <div className="header-top">
             <div className="brand">
-              <a href="/" className="brand-title">
-                Dainik <span>Aayam</span>
+              <a href="/" className="brand-lockup">
+                <svg
+                  className="brand-logo"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect width="64" height="64" rx="14" fill="var(--accent)" />
+                  <path
+                    d="M18 19H31C39.284 19 46 24.82 46 32C46 39.18 39.284 45 31 45H18V19Z"
+                    stroke="#ffffff"
+                    strokeWidth="3.4"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M25.5 26H30.5C34.642 26 38 28.686 38 32C38 35.314 34.642 38 30.5 38H25.5V26Z"
+                    fill="#ffffff"
+                    fillOpacity="0.22"
+                  />
+                  <circle cx="48" cy="17" r="4.5" fill="#ffffff" />
+                </svg>
+                <span className="brand-text-wrap">
+                  <span className="brand-title">
+                    Dainik <span>Aayam</span>
+                  </span>
+                  <span className="brand-subtitle">
+                    {SITE_CONFIG.tagline} · {SITE_CONFIG.domain}
+                  </span>
+                </span>
               </a>
-              <span className="brand-subtitle">
-                {SITE_CONFIG.tagline} · {SITE_CONFIG.domain}
-              </span>
             </div>
 
             <div className="search-box">
@@ -1179,19 +1205,33 @@ export default function App() {
             <strong>
               © {new Date().getFullYear()} {SITE_CONFIG.name}
             </strong>
-            <a href={`mailto:${SITE_CONFIG.contactEmail}`}>
-              Source Removal / Contact ({SITE_CONFIG.contactEmail})
-            </a>
+            {LEGAL_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                className="footer-link-btn"
+                onClick={() => setActiveLegalPage(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
           <p className="footer-disclaimer">
-            Disclaimer: Dainik Aayam is an independent Hindi news aggregator. All
-            headlines and brief summaries are sourced from publicly available RSS feeds
-            and belong to their respective publishers. Every story links directly to the
-            original article. Publishers who wish to be removed may contact us at{' '}
-            {SITE_CONFIG.contactEmail}.
+            Disclaimer: {SITE_CONFIG.name} is an independent Hindi &amp; Global English
+            news aggregator. All headlines and brief summaries are sourced from publicly
+            available RSS feeds and belong to their respective publishers. Every story
+            links directly to the original article. Publishers requesting removal may
+            contact <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.
           </p>
         </div>
       </footer>
+
+      <LegalModal
+        activePage={activeLegalPage}
+        onSelectPage={setActiveLegalPage}
+        onClose={() => setActiveLegalPage(null)}
+      />
+
       <NewsChatbot
         articles={visibleArticles}
         edition={edition}
