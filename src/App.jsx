@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
+  BookOpen,
   Check,
   ChevronDown,
   ChevronUp,
@@ -28,6 +29,8 @@ import {
 import { clusterArticles, extractTrendingTopics } from './utils/newsUtils.js';
 import NewsChatbot from './components/NewsChatbot.jsx';
 import LegalModal, { LEGAL_TABS } from './components/LegalModal.jsx';
+import ArticleReaderModal from './components/ArticleReaderModal.jsx';
+import { ORIGINAL_ARTICLES } from './data/articles.js';
 
 const STORAGE_BOOKMARKS = 'dainik_aayam_bookmarks';
 const STORAGE_READ = 'dainik_aayam_read';
@@ -103,6 +106,8 @@ export default function App() {
   const [aiLoading, setAiLoading] = useState({});
   const [showPrefsModal, setShowPrefsModal] = useState(false);
   const [activeLegalPage, setActiveLegalPage] = useState(null);
+  const [showOriginals, setShowOriginals] = useState(false);
+  const [activeOriginalArticle, setActiveOriginalArticle] = useState(null);
   const [keywordInput, setKeywordInput] = useState('');
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
@@ -584,9 +589,10 @@ export default function App() {
           <nav className="nav-bar" aria-label="News categories">
             <button
               type="button"
-              className={`tab-btn ${!showSaved && category === 'myfeed' ? 'active' : ''}`}
+              className={`tab-btn ${!showSaved && !showOriginals && category === 'myfeed' ? 'active' : ''}`}
               onClick={() => {
                 setShowSaved(false);
+                setShowOriginals(false);
                 setActiveTopic('');
                 setCategory('myfeed');
               }}
@@ -595,13 +601,27 @@ export default function App() {
               My Feed
             </button>
 
+            <button
+              type="button"
+              className={`tab-btn ${showOriginals && !showSaved ? 'active' : ''}`}
+              onClick={() => {
+                setShowSaved(false);
+                setShowOriginals(true);
+                setActiveTopic('');
+              }}
+            >
+              <BookOpen size={14} />
+              Originals
+            </button>
+
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
-                className={`tab-btn ${!showSaved && category === cat.id ? 'active' : ''}`}
+                className={`tab-btn ${!showSaved && !showOriginals && category === cat.id ? 'active' : ''}`}
                 onClick={() => {
                   setShowSaved(false);
+                  setShowOriginals(false);
                   setActiveTopic('');
                   setCategory(cat.id);
                 }}
@@ -614,6 +634,60 @@ export default function App() {
       </header>
 
       <main className="container main-content">
+        {showOriginals && !showSaved ? (
+          <section aria-label="Dainik Aayam Originals">
+            <div className="meta-bar">
+              <div className="meta-left">
+                <h1 className="meta-title">Dainik Aayam Originals</h1>
+                <span className="meta-status">
+                  {ORIGINAL_ARTICLES.length} original explainers &amp; guides
+                </span>
+              </div>
+            </div>
+
+            <div className="news-grid">
+              {ORIGINAL_ARTICLES.map((art) => (
+                <article key={art.id} className="news-card original-card">
+                  <div>
+                    <div className="card-top">
+                      <div className="card-badges">
+                        <span className="source-badge">{art.tag}</span>
+                        <span className="coverage-badge">
+                          · {art.language === 'hi' ? 'Hindi' : 'English'}
+                        </span>
+                      </div>
+                      <span className="time-label">{art.readTime}</span>
+                    </div>
+
+                    <h2 className="card-headline hindi-text">
+                      <button
+                        type="button"
+                        className="original-title-btn"
+                        onClick={() => setActiveOriginalArticle(art)}
+                      >
+                        {art.title}
+                      </button>
+                    </h2>
+
+                    <p className="card-summary hindi-text">{art.summary}</p>
+                  </div>
+
+                  <div className="card-footer">
+                    <button
+                      type="button"
+                      className="read-link original-read-btn"
+                      onClick={() => setActiveOriginalArticle(art)}
+                    >
+                      Read full article →
+                    </button>
+                    <span className="time-label">{art.date}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : (
+        <>
         {/* Returning Reader Catch-Up Banner */}
         {!showSaved &&
           !loading &&
@@ -1174,6 +1248,8 @@ export default function App() {
             );
           })()
         )}
+        </>
+        )}
       </main>
 
       {/* 6. Personal "My Feed" Customization Modal */}
@@ -1308,6 +1384,11 @@ export default function App() {
         activePage={activeLegalPage}
         onSelectPage={setActiveLegalPage}
         onClose={() => setActiveLegalPage(null)}
+      />
+
+      <ArticleReaderModal
+        article={activeOriginalArticle}
+        onClose={() => setActiveOriginalArticle(null)}
       />
 
       <NewsChatbot
