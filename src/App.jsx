@@ -35,6 +35,14 @@ const STORAGE_THEME = 'dainik_aayam_theme';
 const STORAGE_VIEW = 'dainik_aayam_view';
 const STORAGE_PREFS = 'dainik_aayam_prefs';
 const STORAGE_EDITION = 'dainik_aayam_edition';
+const STORAGE_LAST_VISIT = 'dainik_aayam_last_visit';
+
+function getDaypartEdition() {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Morning Edition';
+  if (hour < 17) return 'Afternoon Edition';
+  return 'Evening Edition';
+}
 
 const DEFAULT_PREFS = {
   pinnedCategories: ['top', 'india', 'sports'],
@@ -96,6 +104,33 @@ export default function App() {
   const [showPrefsModal, setShowPrefsModal] = useState(false);
   const [activeLegalPage, setActiveLegalPage] = useState(null);
   const [keywordInput, setKeywordInput] = useState('');
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState(null);
+
+  const [previousVisit] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    const raw = localStorage.getItem(STORAGE_LAST_VISIT);
+    return raw ? Number(raw) : null;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const timer = setTimeout(() => {
+      localStorage.setItem(STORAGE_LAST_VISIT, String(Date.now()));
+    }, 8000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const handler = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const daypartEdition = useMemo(() => getDaypartEdition(), []);
 
   const [edition, setEdition] = useState(() => {
     if (typeof window === 'undefined') return 'hi';
@@ -450,7 +485,7 @@ export default function App() {
                     Dainik <span>Aayam</span>
                   </span>
                   <span className="brand-subtitle">
-                    {SITE_CONFIG.tagline} · {SITE_CONFIG.domain}
+                    {daypartEdition} · {SITE_CONFIG.domain}
                   </span>
                 </span>
               </a>
@@ -461,7 +496,7 @@ export default function App() {
               <input
                 type="search"
                 className="search-input"
-                placeholder="Search Hindi news or source..."
+                placeholder="Search news or source..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search news"
@@ -469,6 +504,21 @@ export default function App() {
             </div>
 
             <div className="header-actions">
+              {installPrompt && (
+                <button
+                  type="button"
+                  className="icon-btn active"
+                  onClick={async () => {
+                    installPrompt.prompt();
+                    await installPrompt.userChoice;
+                    setInstallPrompt(null);
+                  }}
+                  title="Install Dainik Aayam on your phone"
+                >
+                  <span>Install</span>
+                </button>
+              )}
+
               <div className="edition-switch" role="group" aria-label="News edition">
                 {EDITIONS.map((ed) => (
                   <button
@@ -564,6 +614,34 @@ export default function App() {
       </header>
 
       <main className="container main-content">
+        {/* Returning Reader Catch-Up Banner */}
+        {!showSaved &&
+          !loading &&
+          !bannerDismissed &&
+          previousVisit &&
+          (() => {
+            const newCount = articles.filter((a) => {
+              const t = new Date(a.pubDate).getTime();
+              return !Number.isNaN(t) && t > previousVisit;
+            }).length;
+            if (newCount === 0) return null;
+            return (
+              <div className="return-banner" role="status">
+                <span>
+                  Welcome back — <strong>{newCount} new {newCount === 1 ? 'story' : 'stories'}</strong> since your last visit.
+                </span>
+                <button
+                  type="button"
+                  className="return-banner-close"
+                  onClick={() => setBannerDismissed(true)}
+                  aria-label="Dismiss"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            );
+          })()}
+
         {/* Subtle Editorial Trending Line */}
         {!showSaved && trending.length > 0 && (
           <div className="trending-bar" aria-label="Trending topics">

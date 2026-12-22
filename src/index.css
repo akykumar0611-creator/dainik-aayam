@@ -1557,3 +1557,36 @@ body {
     height: 32px;
   }
 }
+
+/* Returning Reader Catch-Up Banner */
+.return-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.return-banner strong {
+  color: var(--text);
+}
+
+.return-banner-close {
+  border: none;
+  background: transparent;
+  color: var(--text-subtle);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.return-banner-close:hover {
+  color: var(--text);
+}

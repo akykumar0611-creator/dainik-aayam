@@ -1,0 +1,19 @@
+{
+  "name": "Dainik Aayam — Hindi & Global News",
+  "short_name": "Dainik Aayam",
+  "description": "Clean, ad-free Hindi & Global English news aggregator with on-demand AI summaries.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#a61c1c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
