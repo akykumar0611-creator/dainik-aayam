@@ -1,20 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageSquare, Send, Sparkles, X } from 'lucide-react';
 
-const QUICK_PROMPTS = {
-  hi: [
-    'Summarize top 5 stories',
-    'आज की मुख्य खबरें संक्षेप में बताओ',
-    'Which story is covered most?',
-  ],
-  en: [
-    'Summarize top 5 stories',
-    'What is the biggest story right now?',
-    'Group the news by topic',
-  ],
-};
+const QUICK_PROMPTS = [
+  'Summarize your latest articles',
+  'हिंदी में कौन-कौन से लेख हैं?',
+  'Explain your article on inflation',
+];
 
-export default function NewsChatbot({ articles = [], edition = 'hi', categoryLabel = 'Top News' }) {
+export default function NewsChatbot({ articles = [] }) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -22,7 +15,7 @@ export default function NewsChatbot({ articles = [], edition = 'hi', categoryLab
     {
       role: 'assistant',
       content:
-        'Hi! Ask me anything about the headlines currently on Dainik Aayam — in English or Hindi.',
+        'Hi! Ask me anything about the articles published on Dainik Aayam — in English or Hindi.',
     },
   ]);
 
@@ -39,16 +32,14 @@ export default function NewsChatbot({ articles = [], edition = 'hi', categoryLab
     if (!text || loading) return;
 
     const userMsg = { role: 'user', content: text };
-    const nextHistory = [...messages, userMsg];
-    setMessages(nextHistory);
+    setMessages((prev) => [...prev, userMsg]);
     setInput('');
     setLoading(true);
 
     try {
-      const compactArticles = articles.slice(0, 14).map((a) => ({
+      const compactArticles = articles.slice(0, 10).map((a) => ({
         title: a.title,
-        source: a.source,
-        sourceCount: a.sourceCount || 1,
+        tag: a.tag,
         summary: a.summary || '',
       }));
 
@@ -57,8 +48,6 @@ export default function NewsChatbot({ articles = [], edition = 'hi', categoryLab
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: text,
-          edition,
-          category: categoryLabel,
           articles: compactArticles,
           history: messages.slice(1).slice(-4),
         }),
@@ -92,20 +81,16 @@ export default function NewsChatbot({ articles = [], edition = 'hi', categoryLab
     sendMessage(input);
   };
 
-  const prompts = QUICK_PROMPTS[edition] || QUICK_PROMPTS.hi;
-
   return (
     <div className="chatbot-root">
       {open && (
-        <section className="chatbot-panel" aria-label="Ask AI news assistant">
+        <section className="chatbot-panel" aria-label="Ask AI reading assistant">
           <div className="chatbot-header">
             <div className="chatbot-title-wrap">
               <Sparkles size={15} />
               <div>
                 <div className="chatbot-title">Dainik Aayam AI</div>
-                <div className="chatbot-subtitle">
-                  Free AI · {categoryLabel} ({edition === 'en' ? 'EN' : 'HI'})
-                </div>
+                <div className="chatbot-subtitle">Free Reading Assistant</div>
               </div>
             </div>
             <button
@@ -127,16 +112,13 @@ export default function NewsChatbot({ articles = [], edition = 'hi', categoryLab
                 {msg.content}
               </div>
             ))}
-
-            {loading && (
-              <div className="chat-bubble assistant typing">Thinking...</div>
-            )}
+            {loading && <div className="chat-bubble assistant typing">Thinking...</div>}
             <div ref={endRef} />
           </div>
 
           {messages.length <= 2 && (
             <div className="chatbot-prompts">
-              {prompts.map((prompt) => (
+              {QUICK_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"

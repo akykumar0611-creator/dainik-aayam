@@ -1,7 +1,7 @@
 {
-  "name": "Dainik Aayam — Hindi & Global News",
+  "name": "Dainik Aayam — Independent Journal",
   "short_name": "Dainik Aayam",
-  "description": "Clean, ad-free Hindi & Global English news aggregator with on-demand AI summaries.",
+  "description": "Calm, in-depth Hindi & English explainers, guides, and analysis.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

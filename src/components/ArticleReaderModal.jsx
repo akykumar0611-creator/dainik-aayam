@@ -1,14 +1,31 @@
-import React from 'react';
-import { ArrowLeft, ExternalLink, Share2, X } from 'lucide-react';
-import { SITE_CONFIG } from '../data/feeds.js';
+import React, { useState } from 'react';
+import { ArrowLeft, Check, ExternalLink, Link2, Share2, X } from 'lucide-react';
+import { SITE_CONFIG } from '../data/siteConfig.js';
+
+function getArticleUrl(article) {
+  return `https://${SITE_CONFIG.domain}/?article=${encodeURIComponent(article.id)}`;
+}
 
 function buildShareUrl(article) {
-  const text = `${article.title}\n\nRead on ${SITE_CONFIG.name}: https://${SITE_CONFIG.domain}`;
+  const url = getArticleUrl(article);
+  const text = `${article.title}\n\nRead on ${SITE_CONFIG.name}: ${url}`;
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
 export default function ArticleReaderModal({ article, onClose }) {
+  const [copied, setCopied] = useState(false);
+
   if (!article) return null;
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(getArticleUrl(article));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   return (
     <div
@@ -28,10 +45,19 @@ export default function ArticleReaderModal({ article, onClose }) {
             className="reader-back-btn"
             onClick={onClose}
           >
-            <ArrowLeft size={15} /> Back to Originals
+            <ArrowLeft size={15} /> Back to Journal
           </button>
 
           <div className="card-actions">
+            <button
+              type="button"
+              className="action-btn"
+              onClick={copyLink}
+              title={copied ? 'Link copied' : 'Copy shareable link'}
+              aria-label="Copy link"
+            >
+              {copied ? <Check size={15} /> : <Link2 size={15} />}
+            </button>
             <a
               href={buildShareUrl(article)}
               target="_blank"
