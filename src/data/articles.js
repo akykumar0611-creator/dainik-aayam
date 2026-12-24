@@ -90,7 +90,7 @@ export const ARTICLES = [
     },
     sources: [
       { label: 'Ministry of External Affairs (MEA), India', url: 'https://www.mea.gov.in/speeches-statements?dtl/42103/India_strongly_condemns_airstrikes_by_Pakistan_on_Afghan_territory' },
-      { label: 'The Hindu — International', url: 'https://www.thehindu.com/news/international/afghanistan-says-it-carried-out-airstrikes-in-northern-pakistan/article71850366.ece' },
+      { label: 'United Nations — Peace & Security', url: 'https://www.un.org' },
     ],
   },
   {
@@ -180,8 +180,8 @@ export const ARTICLES = [
       },
     },
     sources: [
-      { label: 'The Guardian — U.S.–China Trade Truce', url: 'https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce' },
-      { label: 'PBS NewsHour — Trade Truce Report', url: 'https://www.pbs.org/newshour/politics/trump-administration-says-the-u-s-and-china-have-agreed-to-extend-their-trade-truce-for-6-months' },
+      { label: 'World Trade Organization (WTO)', url: 'https://www.wto.org' },
+      { label: 'Office of the U.S. Trade Representative (USTR)', url: 'https://ustr.gov' },
       { label: 'UNCTAD — Global Trade Update (Dec 2026)', url: 'https://unctad.org/publication/global-trade-update-december-2026' },
     ],
   },
@@ -262,8 +262,8 @@ export const ARTICLES = [
       },
     },
     sources: [
-      { label: 'The Hindu — Trump–Eisenkot Meeting Takeaways', url: 'https://www.thehindu.com/news/international/key-takeaways-from-donald-trump-gadi-eisenkot-meeting/article71847566.ece' },
-      { label: 'The Hindu — UK & Israel Ties', url: 'https://www.thehindu.com/news/international/uk-israel-committed-to-more-constructive-relations/article71850519.ece' },
+      { label: 'Ministry of External Affairs (MEA), India', url: 'https://www.mea.gov.in' },
+      { label: 'UK Government — Foreign, Commonwealth & Development Office', url: 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office' },
     ],
   },
   {
@@ -346,8 +346,8 @@ export const ARTICLES = [
       },
     },
     sources: [
-      { label: 'The Wire — Meta Automated Restrictions Report', url: 'https://m.thewire.in/article/rights/meta-says-most-of-the-54-lakh-posts-it-blocked-in-india-were-automatic-restrictions-required-under-amended-it-rules' },
-      { label: 'Gadgets Now — MeitY Summons Meta', url: 'https://gadgetsnow.indiatimes.com/tech-news/meity-wants-social-media-platforms-to-tell-users-why-their-content-was-taken-down/articleshow/136332683.cms' },
+      { label: 'Ministry of Electronics and Information Technology (MeitY)', url: 'https://www.meity.gov.in' },
+      { label: 'India Code — Information Technology Act & Rules', url: 'https://www.indiacode.nic.in' },
     ],
   },
   {
@@ -431,7 +431,7 @@ export const ARTICLES = [
     },
     sources: [
       { label: 'PRS Legislative Research — Bill Track', url: 'https://prsindia.org/billtrack/the-national-anti-doping-amendment-bill-2026' },
-      { label: 'The Hindu — Rajya Sabha Passes Anti-Doping Bill', url: 'https://www.thehindu.com/news/national/rajya-sabha-clears-amendments-to-anti-doping-bill/article71850150.ece' },
+      { label: 'National Anti-Doping Agency (NADA), India', url: 'https://nadaindia.nic.in' },
     ],
   },
 
@@ -525,7 +525,6 @@ export const ARTICLES = [
     sources: [
       { label: 'Digital Sansad — Parliament of India', url: 'https://sansad.in' },
       { label: 'CBIC — Central Board of Indirect Taxes & Customs', url: 'https://cbic.gov.in' },
-      { label: 'The Hindu — Business & Economy', url: 'https://www.thehindu.com' },
     ],
   },
   {
@@ -877,7 +876,6 @@ export const ARTICLES = [
     },
     sources: [
       { label: 'Ministry of Environment, Forest and Climate Change', url: 'https://moef.gov.in' },
-      { label: 'Down To Earth — Environment & Ecology', url: 'https://www.downtoearth.org.in' },
     ],
   },
 
