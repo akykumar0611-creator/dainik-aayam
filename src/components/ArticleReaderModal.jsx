@@ -35,6 +35,9 @@ function writeCachedTranslation(articleId, targetLang, data) {
   }
 }
 
+const FONT_SIZES = ['sm', 'md', 'lg'];
+const STORAGE_FONT_SIZE = 'tid_reader_font_size';
+
 export default function ArticleReaderModal({ article, preferredLang = 'en', onClose }) {
   const [copied, setCopied] = useState(false);
   const [viewLang, setViewLang] = useState(preferredLang || article?.language || 'en');
@@ -42,6 +45,33 @@ export default function ArticleReaderModal({ article, preferredLang = 'en', onCl
   const [translating, setTranslating] = useState(false);
   const [trError, setTrError] = useState('');
   const [readProgress, setReadProgress] = useState(0);
+  const [fontSize, setFontSize] = useState(() => {
+    if (typeof window === 'undefined') return 'md';
+    const saved = localStorage.getItem(STORAGE_FONT_SIZE);
+    return FONT_SIZES.includes(saved) ? saved : 'md';
+  });
+
+  useEffect(() => {
+    if (!article) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [article, onClose]);
+
+  const stepFontSize = (delta) => {
+    setFontSize((prev) => {
+      const idx = Math.max(0, Math.min(FONT_SIZES.length - 1, FONT_SIZES.indexOf(prev) + delta));
+      const next = FONT_SIZES[idx];
+      try {
+        localStorage.setItem(STORAGE_FONT_SIZE, next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const originalLang = article?.language || 'en';
 
@@ -165,7 +195,7 @@ export default function ArticleReaderModal({ article, preferredLang = 'en', onCl
       aria-label={displayContent.title}
     >
       <article
-        className="modal-panel reader-modal-panel"
+        className={`modal-panel reader-modal-panel reader-font-${fontSize}`}
         onClick={(e) => e.stopPropagation()}
         onScroll={handleScroll}
       >
@@ -178,6 +208,29 @@ export default function ArticleReaderModal({ article, preferredLang = 'en', onCl
           </button>
 
           <div className="reader-topbar-right">
+            <div className="reader-font-switch" role="group" aria-label="Text size">
+              <button
+                type="button"
+                className="reader-font-btn"
+                onClick={() => stepFontSize(-1)}
+                disabled={fontSize === 'sm'}
+                title="Decrease text size"
+                aria-label="Decrease text size"
+              >
+                A-
+              </button>
+              <button
+                type="button"
+                className="reader-font-btn"
+                onClick={() => stepFontSize(1)}
+                disabled={fontSize === 'lg'}
+                title="Increase text size"
+                aria-label="Increase text size"
+              >
+                A+
+              </button>
+            </div>
+
             <div className="edition-switch reader-lang-switch" role="group" aria-label="Read article in">
               <Languages size={13} className="reader-lang-icon" />
               <button

@@ -2387,3 +2387,116 @@ body {
     height: 70vh;
   }
 }
+
+/* =====================================================================
+   Dynamic Editorial Topic Pills & Reader Font Size Controls
+   ===================================================================== */
+
+.topic-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 12px;
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.topic-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.topic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.topic-pill:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.topic-pill.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .topic-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.topic-pill-count {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.reader-font-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.reader-font-btn {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.reader-font-btn + .reader-font-btn {
+  border-left: 1px solid var(--border);
+}
+
+.reader-font-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--accent);
+}
+
+.reader-font-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.reader-font-sm .reader-body p,
+.reader-font-sm .reader-bullet {
+  font-size: 0.95rem;
+  line-height: 1.72;
+}
+
+.reader-font-md .reader-body p,
+.reader-font-md .reader-bullet {
+  font-size: 1.06rem;
+  line-height: 1.82;
+}
+
+.reader-font-lg .reader-body p,
+.reader-font-lg .reader-bullet {
+  font-size: 1.19rem;
+  line-height: 1.88;
+}

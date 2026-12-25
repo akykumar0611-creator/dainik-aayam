@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig.js';
 
@@ -11,6 +11,15 @@ export const LEGAL_TABS = [
 ];
 
 export default function LegalModal({ activePage, onSelectPage, onClose }) {
+  useEffect(() => {
+    if (!activePage) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activePage, onClose]);
+
   if (!activePage) return null;
 
   const email = SITE_CONFIG.contactEmail;
@@ -64,12 +73,12 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 Whether an article is written in English or Hindi, readers can switch
                 between <strong>EN</strong> and <strong>HI</strong> directly inside the
                 article reader. Every piece avoids noisy breaking-news clutter and cites
-                verifiable public references.
+                primary public references.
               </p>
               <ul>
                 <li><strong>Languages:</strong> Read every article in English (EN) or Hindi (HI)</li>
                 <li><strong>Format:</strong> Original in-depth explainers, guides &amp; analysis</li>
-                <li><strong>Reader Experience:</strong> Calm, ad-free, no login required</li>
+                <li><strong>Reader Experience:</strong> Clean, distraction-free layout, no login required</li>
               </ul>
             </>
           )}
@@ -84,8 +93,9 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               <ul>
                 <li>
                   <strong>Primary Sources:</strong> Where possible, we link directly to
-                  official releases, regulatory bodies, and public records in each
-                  article&apos;s <em>Sources &amp; References</em> section.
+                  official releases, parliamentary records, regulatory bodies, and
+                  international institutions in each article&apos;s{' '}
+                  <em>Sources &amp; References</em> section.
                 </li>
                 <li>
                   <strong>English / Hindi Reading Option:</strong> When a reader switches
@@ -101,8 +111,9 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 </li>
                 <li>
                   <strong>AI Assistant:</strong> The optional <em>Ask AI</em> chat
-                  assistant answers questions strictly from articles published on {domain}{' '}
-                  and may occasionally make mistakes.
+                  assistant can answer questions using {SITE_CONFIG.name}&apos;s full
+                  published archive as well as general knowledge, and may occasionally make
+                  mistakes.
                 </li>
               </ul>
             </>
@@ -119,13 +130,29 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               </p>
               <ul>
                 <li>
-                  <strong>No Accounts or Tracking Cookies:</strong> You do not need to sign
-                  in or share personal details to read any article.
+                  <strong>No Reader Accounts:</strong> You do not need to sign in or share
+                  personal details to read any article.
                 </li>
                 <li>
                   <strong>Browser Local Storage:</strong> Saved bookmarks, theme
-                  (light/dark), and language filter preferences are stored locally in your
-                  own browser and are not sent to any database we control.
+                  (light/dark), reading font size, and language preferences are stored
+                  locally in your own browser and are not sent to any database we control.
+                </li>
+                <li>
+                  <strong>Advertising &amp; Cookies:</strong> To support free independent
+                  journalism, {SITE_CONFIG.name} may display third-party advertisements
+                  (such as Google AdSense). Third-party vendors, including Google, may use
+                  cookies or similar technologies to serve ads based on a user&apos;s prior
+                  visits to this or other websites. You can manage or opt out of
+                  personalised advertising at{' '}
+                  <a
+                    href="https://adssettings.google.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Google Ads Settings
+                  </a>
+                  .
                 </li>
                 <li>
                   <strong>Infrastructure &amp; AI:</strong> This site is hosted on

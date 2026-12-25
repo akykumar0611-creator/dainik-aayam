@@ -10,7 +10,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { LANGUAGES, SITE_CONFIG } from './data/siteConfig.js';
+import { LANGUAGES, SITE_CONFIG, TOPIC_LABELS } from './data/siteConfig.js';
 import { ARTICLES } from './data/articles.js';
 import LegalModal, { LEGAL_TABS } from './components/LegalModal.jsx';
 import ArticleReaderModal from './components/ArticleReaderModal.jsx';
@@ -194,6 +194,22 @@ export default function App() {
     return Array.from(counts.entries())
       .sort((a, b) => b[0].localeCompare(a[0]))
       .map(([date, count]) => ({ date, count, label: formatShortDate(date) }));
+  }, []);
+
+  const availableTopics = useMemo(() => {
+    const counts = new Map();
+    for (const art of ARTICLES) {
+      if (!art.topic) continue;
+      counts.set(art.topic, (counts.get(art.topic) || 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([id, count]) => ({
+        id,
+        count,
+        labelEn: TOPIC_LABELS[id]?.en || id,
+        labelHi: TOPIC_LABELS[id]?.hi || id,
+      }));
   }, []);
 
   const visibleArticles = useMemo(() => {
@@ -424,6 +440,34 @@ export default function App() {
               </button>
             </div>
           </div>
+
+          <nav className="topic-bar" aria-label={langFilter === 'hi' ? 'विषय चुनें' : 'Browse topics'}>
+            <button
+              type="button"
+              className={`topic-pill ${!showSaved && topic === 'all' ? 'active' : ''}`}
+              onClick={() => {
+                setShowSaved(false);
+                setTopic('all');
+              }}
+            >
+              <span>{langFilter === 'hi' ? TOPIC_LABELS.all.hi : TOPIC_LABELS.all.en}</span>
+              <span className="topic-pill-count">{ARTICLES.length}</span>
+            </button>
+            {availableTopics.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`topic-pill ${!showSaved && topic === t.id ? 'active' : ''}`}
+                onClick={() => {
+                  setShowSaved(false);
+                  setTopic(t.id);
+                }}
+              >
+                <span>{langFilter === 'hi' ? t.labelHi : t.labelEn}</span>
+                <span className="topic-pill-count">{t.count}</span>
+              </button>
+            ))}
+          </nav>
         </div>
       </header>
 
@@ -705,8 +749,8 @@ export default function App() {
             &ldquo;Fewer stories, deeper clarity.&rdquo;
           </p>
           <p className="mag-manifesto-sub">
-            Every article on {SITE_CONFIG.name} is ad-free, cites public references, and
-            can be read in both English and Hindi.
+            Every article on {SITE_CONFIG.name} is independent, cites primary public
+            references, and can be read in both English and Hindi.
           </p>
         </div>
       </section>
