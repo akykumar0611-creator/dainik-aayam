@@ -1,12 +1,17 @@
+import { ARTICLES } from '../../src/data/articles.js';
+
 const FALLBACK_MODELS = [
   '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+  '@cf/qwen/qwen2.5-72b-instruct',
+  '@cf/meta/llama-3.1-70b-instruct',
   '@cf/meta/llama-3.1-8b-instruct-fast',
-  '@cf/meta/llama-3.1-8b-instruct',
   '@cf/meta/llama-3.2-3b-instruct',
 ];
-const MAX_MESSAGE_CHARS = 400;
-const MAX_CONTEXT_ARTICLES = 8;
-const MAX_HISTORY_MESSAGES = 6;
+
+const MAX_MESSAGE_CHARS = 1200;
+const MAX_HISTORY_MESSAGES = 12;
+const MAX_FOCUS_BODY_CHARS = 5500;
+const MAX_SECONDARY_BODY_CHARS = 1800;
 
 const CORS_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -26,32 +31,89 @@ function detectResponseLanguage(message = '') {
 }
 
 function extractSearchTerms(text = '') {
+  const stopWords = new Set([
+    'what', 'when', 'where', 'which', 'who', 'why', 'how', 'the', 'and', 'for',
+    'with', 'about', 'from', 'that', 'this', 'into', 'are', 'was', 'were',
+    'can', 'will', 'does', 'did', 'tell', 'explain', 'give', 'summarize',
+    'summary', 'article', 'articles', 'news', 'latest', 'today', 'please',
+    'hindi', 'english', 'mean', 'means', 'more', 'all', 'our', 'your',
+  ]);
   return String(text || '')
     .toLowerCase()
     .replace(/[^\p{L}\p{M}\p{N}\s]+/gu, ' ')
     .split(/\s+/)
-    .filter((w) => w.length >= 3);
+    .filter((w) => w.length >= 3 && !stopWords.has(w));
 }
 
-function findRelevantArticleIds(question, articles, activeArticleId) {
-  const terms = extractSearchTerms(question);
-  if (!terms.length || !Array.isArray(articles)) return [];
+function buildArticleSearchText(article) {
+  const hi = article?.translations?.hi;
+  return [
+    article?.id || '',
+    article?.date || '',
+    article?.tag || '',
+    article?.topic || '',
+    article?.title || '',
+    article?.summary || '',
+    ...(Array.isArray(article?.highlights) ? article.highlights : []),
+    hi?.title || '',
+    hi?.summary || '',
+    ...(Array.isArray(hi?.highlights) ? hi.highlights : []),
+  ]
+    .join(' ')
+    .toLowerCase();
+}
 
-  const scored = articles
+function rankArticlesForQuestion(question, allArticles, activeArticleId) {
+  const terms = extractSearchTerms(question);
+  const qLower = String(question || '').toLowerCase();
+
+  // Check if user asks about a specific date (e.g. "2026-12-24", "24 dec", "dec 24")
+  const dateHints = [];
+  const isoMatch = qLower.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+  if (isoMatch) dateHints.push(isoMatch[1]);
+
+  if (!terms.length && !dateHints.length) return [];
+
+  const scored = allArticles
     .filter((a) => a && a.id && a.id !== activeArticleId)
     .map((a) => {
-      const haystack = `${a.title || ''} ${a.tag || ''} ${a.summary || ''} ${(a.highlights || []).join(' ')}`.toLowerCase();
+      const titleLower = `${a.title || ''} ${a.translations?.hi?.title || ''}`.toLowerCase();
+      const haystack = buildArticleSearchText(a);
       let score = 0;
-      for (const term of terms) {
-        if (haystack.includes(term)) score += 1;
+
+      for (const d of dateHints) {
+        if (a.date === d) score += 6;
       }
-      return { id: a.id, score };
+      for (const term of terms) {
+        if (titleLower.includes(term)) score += 3;
+        else if (haystack.includes(term)) score += 1;
+      }
+      return { article: a, score };
     })
     .filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 2);
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return String(b.article.date || '').localeCompare(String(a.article.date || ''));
+    });
 
-  return scored.map((s) => s.id);
+  return scored;
+}
+
+function formatArticleExcerpt(article, maxChars) {
+  const bodyLines = Array.isArray(article?.body)
+    ? article.body.map((p) => String(p).trim()).filter(Boolean).join('\n')
+    : '';
+  const highlights = Array.isArray(article?.highlights) && article.highlights.length
+    ? `\nKey takeaways: ${article.highlights.join(' | ')}`
+    : '';
+  return [
+    `[${article.date || ''} · ${article.tag || 'Explainer'}] "${article.title}"`,
+    article.summary ? `Summary: ${article.summary}` : '',
+    highlights,
+    bodyLines.slice(0, maxChars),
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 export async function handleChatRequest(request, env) {
@@ -85,39 +147,41 @@ export async function handleChatRequest(request, env) {
   }
 
   const responseLang = detectResponseLanguage(userMessage);
-  const rawArticles = Array.isArray(body?.articles) ? body.articles : [];
-  const activeArticle = body?.activeArticle || null;
+  const activeArticleId = body?.activeArticleId || body?.activeArticle?.id || null;
+  const activeArticle = activeArticleId
+    ? ARTICLES.find((a) => a.id === activeArticleId) || body?.activeArticle || null
+    : body?.activeArticle || null;
 
-  const contextLines = rawArticles.slice(0, MAX_CONTEXT_ARTICLES).map((item, idx) => {
-    const title = String(item?.title || '').trim().slice(0, 140);
-    const tag = String(item?.tag || '').trim().slice(0, 30);
-    const summary = String(item?.summary || '').trim().slice(0, 160);
-    const highlights = Array.isArray(item?.highlights)
-      ? item.highlights.slice(0, 4).map((h) => String(h).trim().slice(0, 120)).join(' | ')
-      : '';
-    return `${idx + 1}. [${tag || 'Article'}] ${title} — ${summary}${highlights ? ` (Key facts: ${highlights})` : ''}`;
+  // Compact index of ALL published articles on Dainik Aayam (full archive awareness)
+  const archiveLines = ARTICLES.map((item, idx) => {
+    const title = String(item.title || '').trim().slice(0, 120);
+    const tag = String(item.tag || '').trim().slice(0, 32);
+    const date = String(item.date || '').trim();
+    const summary = String(item.summary || '').trim().slice(0, 140);
+    return `${idx + 1}. [${date} | ${tag}] ${title} — ${summary}`;
   });
 
-  // Only inject detailed body excerpts when relevant to the user's question or currently open article
-  let focusBlock = '';
+  // Full-text retrieval for active article + top matching archive articles
+  const rankedMatches = rankArticlesForQuestion(userMessage, ARTICLES, activeArticle?.id || null);
+  const contextBlocks = [];
+
   if (activeArticle && activeArticle.title) {
-    const focusBody = Array.isArray(activeArticle.body)
-      ? activeArticle.body.slice(0, 26).map((p) => String(p).trim()).join('\n')
-      : '';
-    focusBlock = [
-      '',
-      `The reader currently has this article open: "${activeArticle.title}"`,
-      focusBody.slice(0, 2800),
-    ].join('\n');
-  } else {
-    const matchedIds = findRelevantArticleIds(userMessage, rawArticles, null);
-    const topMatch = rawArticles.find((a) => a.id === matchedIds[0]);
-    if (topMatch && Array.isArray(topMatch.body) && topMatch.body.length > 0) {
-      focusBlock = [
-        '',
-        `Most relevant published article ("${topMatch.title}"):`,
-        topMatch.body.slice(0, 24).map((p) => String(p).trim()).join('\n').slice(0, 2600),
-      ].join('\n');
+    contextBlocks.push(
+      `CURRENTLY OPEN ARTICLE:\n${formatArticleExcerpt(activeArticle, MAX_FOCUS_BODY_CHARS)}`
+    );
+    if (rankedMatches[0]) {
+      contextBlocks.push(
+        `RELATED ARCHIVE ARTICLE:\n${formatArticleExcerpt(rankedMatches[0].article, MAX_SECONDARY_BODY_CHARS)}`
+      );
+    }
+  } else if (rankedMatches.length > 0) {
+    contextBlocks.push(
+      `MOST RELEVANT ARTICLE #1:\n${formatArticleExcerpt(rankedMatches[0].article, MAX_FOCUS_BODY_CHARS)}`
+    );
+    if (rankedMatches[1]) {
+      contextBlocks.push(
+        `MOST RELEVANT ARTICLE #2:\n${formatArticleExcerpt(rankedMatches[1].article, MAX_SECONDARY_BODY_CHARS)}`
+      );
     }
   }
 
@@ -127,16 +191,15 @@ export async function handleChatRequest(request, env) {
       : 'LANGUAGE RULE (STRICT): Reply ONLY in crisp, natural, fluent English. Do NOT use Hindi or Hinglish.';
 
   const systemPrompt = [
-    'You are Dainik Aayam AI, a sharp, knowledgeable, open-knowledge AI assistant built into Dainik Aayam (dainikaayam.com).',
+    'You are Dainik Aayam AI, a sharp, deeply knowledgeable, open-knowledge research & reading assistant built into Dainik Aayam (dainikaayam.com).',
     languageRule,
-    'You can answer ANY question clearly and intelligently — including general knowledge, Indian polity, history, economy, science, technology, exam prep, explanations, and everyday topics — even if Dainik Aayam has not published an article on it yet.',
-    'When a question relates to one of the Dainik Aayam articles listed below, weave in its exact facts, numbers, and years accurately.',
-    'Be concise, articulate, well-structured (use short bullets when helpful), and honest if something requires checking real-time breaking news.',
-    'Keep most answers under 200 words unless the user asks for a detailed explanation.',
+    `You have direct access to Dainik Aayam's full archive of ${ARTICLES.length} published bilingual explainers (listed below by date) AND you can answer ANY general-knowledge question accurately — Indian polity, Constitution, economy, geopolitics, history, science, technology, exam prep, or everyday topics — even when not covered in an article.`,
+    'When a question relates to one or more Dainik Aayam articles, cite exact facts, dates, laws, and numbers accurately. You can also compare multiple articles or list articles published on a specific date.',
+    'Write clearly with short headings or concise bullet points when helpful. Give thorough answers (up to ~400 words for complex/in-depth questions, shorter for simple ones). Never invent facts or fake sources.',
     '',
-    'Dainik Aayam published articles (for reference):',
-    contextLines.length ? contextLines.join('\n') : '(None)',
-    focusBlock,
+    `FULL DAINIK AAYAM ARCHIVE (${ARTICLES.length} articles, newest first):`,
+    archiveLines.join('\n'),
+    contextBlocks.length ? `\nDETAILED CONTEXT:\n${contextBlocks.join('\n\n')}` : '',
   ].join('\n');
 
   const rawHistory = Array.isArray(body?.history) ? body.history : [];
@@ -156,19 +219,14 @@ export async function handleChatRequest(request, env) {
     { role: 'user', content: userMessage },
   ];
 
-  // Only show suggested article links when the question actually overlaps strongly with an article
-  const suggestedIds = findRelevantArticleIds(
-    userMessage,
-    rawArticles,
-    activeArticle?.id || null
-  );
+  const suggestedIds = rankedMatches.slice(0, 3).map((m) => m.article.id);
 
   let lastError = null;
   for (const modelId of FALLBACK_MODELS) {
     try {
       const result = await env.AI.run(modelId, {
         messages,
-        max_tokens: 420,
+        max_tokens: 900,
         temperature: 0.35,
       });
 

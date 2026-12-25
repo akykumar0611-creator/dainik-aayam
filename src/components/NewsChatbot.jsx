@@ -15,12 +15,12 @@ function getWelcomeMessage(preferredLang, activeArticle) {
 function getQuickPrompts(preferredLang, activeArticle) {
   if (activeArticle) {
     return preferredLang === 'hi'
-      ? ['इस लेख का सार बताओ', 'मुख्य तथ्य और आँकड़े क्या हैं?', 'Explain this simply in English']
-      : ['Summarize this article', 'Key facts & numbers', 'Explain this in Hindi'];
+      ? ['इस लेख का विस्तृत सार बताओ', 'मुख्य तथ्य और आँकड़े क्या हैं?', 'Explain this simply in English']
+      : ['Detailed summary', 'Key facts & numbers', 'Explain this in Hindi'];
   }
   return preferredLang === 'hi'
-    ? ['मेकेदातु विवाद क्या है?', 'भारत के संघीय ढांचे को समझाएं', 'सभी लेखों का संक्षिप्त सार बताओ']
-    : ["What's the Mekedatu dispute?", 'Explain cooperative federalism', 'Summarize all latest articles'];
+    ? ['आज के प्रमुख लेखों का सार बताओ', 'होर्मुज संकट का भारत पर असर?', 'PSU बैंकों में 49% FDI बिल समझाओ']
+    : ["Summarize today's explainers", 'Hormuz crisis impact on India?', 'Explain the 49% PSU bank bill'];
 }
 
 export default function NewsChatbot({
@@ -84,34 +84,14 @@ export default function NewsChatbot({
     setLoading(true);
 
     try {
-      const richArticles = articles.slice(0, 8).map((a) => ({
-        id: a.id,
-        title: a.title,
-        tag: a.tag,
-        summary: a.summary || '',
-        highlights: Array.isArray(a.highlights) ? a.highlights : [],
-        body: Array.isArray(a.body) ? a.body.slice(0, 28) : [],
-      }));
-
-      const activePayload = activeArticle
-        ? {
-            id: activeArticle.id,
-            title: activeArticle.title,
-            tag: activeArticle.tag,
-            summary: activeArticle.summary || '',
-            body: Array.isArray(activeArticle.body) ? activeArticle.body.slice(0, 30) : [],
-          }
-        : null;
-
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: text,
           preferredLang,
-          articles: richArticles,
-          activeArticle: activePayload,
-          history: messages.slice(1).slice(-6).map((m) => ({
+          activeArticleId: activeArticle?.id || null,
+          history: messages.slice(1).slice(-12).map((m) => ({
             role: m.role,
             content: m.content,
           })),
@@ -163,8 +143,8 @@ export default function NewsChatbot({
                 <div className="chatbot-title">Dainik Aayam AI</div>
                 <div className="chatbot-subtitle">
                   {activeArticle
-                    ? `Reading: ${activeArticle.tag} · EN / HI`
-                    : 'Open-Knowledge AI · EN / HI'}
+                    ? `Reading: ${activeArticle.tag} · Full Archive (${articles.length})`
+                    : `Full Archive (${articles.length} Articles) · EN / HI`}
                 </div>
               </div>
             </div>
@@ -259,7 +239,7 @@ export default function NewsChatbot({
                   ? 'हिंदी या अंग्रेज़ी में पूछें...'
                   : 'Ask anything in English or Hindi...'
               }
-              maxLength={360}
+              maxLength={1200}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={loading}

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
+  Calendar,
   Link2,
   Moon,
   Search,
@@ -64,8 +65,23 @@ function getDisplayArticle(article, lang) {
   };
 }
 
+function formatShortDate(isoDate) {
+  if (!isoDate) return '';
+  try {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    return new Intl.DateTimeFormat('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(y, (m || 1) - 1, d || 1));
+  } catch {
+    return isoDate;
+  }
+}
+
 export default function App() {
   const [topic, setTopic] = useState('all');
+  const [dateFilter, setDateFilter] = useState('all');
   const [showSaved, setShowSaved] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeLegalPage, setActiveLegalPage] = useState(null);
@@ -169,11 +185,26 @@ export default function App() {
     }
   };
 
+  const availableDates = useMemo(() => {
+    const counts = new Map();
+    for (const art of ARTICLES) {
+      if (!art.date) continue;
+      counts.set(art.date, (counts.get(art.date) || 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[0].localeCompare(a[0]))
+      .map(([date, count]) => ({ date, count, label: formatShortDate(date) }));
+  }, []);
+
   const visibleArticles = useMemo(() => {
     let list = showSaved ? ARTICLES.filter((a) => savedSet.has(a.id)) : ARTICLES;
 
     if (!showSaved && topic !== 'all') {
       list = list.filter((a) => a.topic === topic);
+    }
+
+    if (dateFilter !== 'all') {
+      list = list.filter((a) => a.date === dateFilter);
     }
 
     const q = searchQuery.trim().toLowerCase();
@@ -191,12 +222,13 @@ export default function App() {
     }
 
     return list;
-  }, [showSaved, savedSet, topic, searchQuery]);
+  }, [showSaved, savedSet, topic, dateFilter, searchQuery]);
 
   const todayDate = useMemo(() => getFormattedDate(), []);
   const showHero =
     !showSaved &&
     topic === 'all' &&
+    dateFilter === 'all' &&
     !searchQuery.trim() &&
     visibleArticles.length >= 2;
 
@@ -208,11 +240,15 @@ export default function App() {
     ? langFilter === 'hi'
       ? 'सहेजे गए लेख'
       : 'Saved Articles'
-    : topic === 'all'
+    : dateFilter !== 'all'
       ? langFilter === 'hi'
-        ? 'ताज़ा लेख'
-        : 'Latest Articles'
-      : visibleArticles[0]?.tag || topic;
+        ? `संस्करण · ${formatShortDate(dateFilter)}`
+        : `Edition · ${formatShortDate(dateFilter)}`
+      : topic === 'all'
+        ? langFilter === 'hi'
+          ? 'ताज़ा लेख'
+          : 'Latest Articles'
+        : visibleArticles[0]?.tag || topic;
 
   return (
     <>
@@ -234,6 +270,7 @@ export default function App() {
                 e.preventDefault();
                 setShowSaved(false);
                 setTopic('all');
+                setDateFilter('all');
                 setSearchQuery('');
                 closeArticle();
               }}
@@ -265,16 +302,51 @@ export default function App() {
           </div>
 
           <div className="mag-utility-bar">
-            <div className="search-box">
-              <Search size={15} className="search-icon" />
-              <input
-                type="search"
-                className="search-input"
-                placeholder="Search articles..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search articles"
-              />
+            <div className="utility-left">
+              <div className="search-box">
+                <Search size={15} className="search-icon" />
+                <input
+                  type="search"
+                  className="search-input"
+                  placeholder={langFilter === 'hi' ? 'लेख खोजें...' : 'Search articles...'}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search articles"
+                />
+              </div>
+
+              <div className={`date-filter-box ${dateFilter !== 'all' ? 'active' : ''}`}>
+                <Calendar size={14} className="date-filter-icon" />
+                <select
+                  className="date-filter-select"
+                  value={dateFilter}
+                  onChange={(e) => {
+                    setShowSaved(false);
+                    setDateFilter(e.target.value);
+                  }}
+                  aria-label={langFilter === 'hi' ? 'तिथि से फ़िल्टर करें' : 'Filter by date'}
+                >
+                  <option value="all">
+                    {langFilter === 'hi' ? `सभी तिथियाँ (${ARTICLES.length})` : `All dates (${ARTICLES.length})`}
+                  </option>
+                  {availableDates.map((d) => (
+                    <option key={d.date} value={d.date}>
+                      {d.label} ({d.count})
+                    </option>
+                  ))}
+                </select>
+                {dateFilter !== 'all' && (
+                  <button
+                    type="button"
+                    className="date-filter-clear"
+                    onClick={() => setDateFilter('all')}
+                    aria-label="Clear date filter"
+                    title="Clear date filter"
+                  >
+                    <X size={11} />
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="header-actions">

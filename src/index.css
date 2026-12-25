@@ -1968,6 +1968,75 @@ body {
   padding: 10px 0;
 }
 
+.utility-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.date-filter-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.date-filter-box:focus-within,
+.date-filter-box.active {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.date-filter-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.date-filter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding-right: 4px;
+}
+
+.date-filter-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.date-filter-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--text);
+  cursor: pointer;
+  padding: 0;
+}
+
+.date-filter-clear:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
 /* Dramatic Magazine Hero & Editor's Picks */
 .hero-section {
   gap: 40px;
@@ -2133,9 +2202,14 @@ body {
     flex-wrap: wrap;
     gap: 8px;
   }
-  .mag-utility-bar .search-box {
+  .mag-utility-bar .utility-left {
     order: 2;
     width: 100%;
+    flex-wrap: wrap;
+  }
+  .mag-utility-bar .search-box {
+    flex: 1 1 180px;
+    width: auto;
   }
   .mag-utility-bar .header-actions {
     width: 100%;
