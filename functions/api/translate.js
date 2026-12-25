@@ -9,7 +9,7 @@ const SEP = '<<<DA_SEP>>>';
 
 const CORS_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': 'https://dainikaayam.com',
 };
 
 async function translateLines(env, lines, targetName) {

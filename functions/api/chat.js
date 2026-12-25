@@ -10,7 +10,7 @@ const MAX_HISTORY_MESSAGES = 6;
 
 const CORS_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': 'https://dainikaayam.com',
 };
 
 function detectResponseLanguage(message = '') {

@@ -5,11 +5,44 @@ import { ARTICLES } from '../src/data/articles.js';
 const SITE_URL = 'https://dainikaayam.com';
 const SITE_NAME = 'Dainik Aayam';
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+const ALLOWED_ORIGINS = new Set([
+  'https://dainikaayam.com',
+  'https://www.dainikaayam.com',
+]);
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
 };
+
+function getCorsHeaders(request) {
+  const origin = request.headers.get('Origin') || '';
+  const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : SITE_URL;
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  };
+}
+
+function withSecurityHeaders(response, extraHeaders = {}) {
+  const headers = new Headers(response.headers);
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(key, value);
+  }
+  for (const [key, value] of Object.entries(extraHeaders)) {
+    headers.set(key, value);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 
 function escapeHtml(value = '') {
   return String(value)
@@ -102,31 +135,34 @@ function buildArticleSeoHtml(html, article) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const corsHeaders = getCorsHeaders(request);
 
     if (url.pathname === '/api/chat') {
       if (request.method === 'OPTIONS') {
-        return new Response(null, { status: 204, headers: CORS_HEADERS });
+        return new Response(null, { status: 204, headers: { ...SECURITY_HEADERS, ...corsHeaders } });
       }
       if (request.method !== 'POST') {
         return new Response(JSON.stringify({ error: 'Method not allowed' }), {
           status: 405,
-          headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+          headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS, ...corsHeaders },
         });
       }
-      return handleChatRequest(request, env);
+      const res = await handleChatRequest(request, env);
+      return withSecurityHeaders(res, corsHeaders);
     }
 
     if (url.pathname === '/api/translate') {
       if (request.method === 'OPTIONS') {
-        return new Response(null, { status: 204, headers: CORS_HEADERS });
+        return new Response(null, { status: 204, headers: { ...SECURITY_HEADERS, ...corsHeaders } });
       }
       if (request.method !== 'POST') {
         return new Response(JSON.stringify({ error: 'Method not allowed' }), {
           status: 405,
-          headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+          headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS, ...corsHeaders },
         });
       }
-      return handleTranslateRequest(request, env);
+      const res = await handleTranslateRequest(request, env);
+      return withSecurityHeaders(res, corsHeaders);
     }
 
     // Dynamic per-article SEO tags & JSON-LD schema for /?article=<id>
@@ -146,6 +182,7 @@ export default {
               headers: {
                 'Content-Type': 'text/html; charset=utf-8',
                 'Cache-Control': 'public, max-age=300, s-maxage=3600',
+                ...SECURITY_HEADERS,
               },
             });
           }
@@ -153,6 +190,7 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    const assetRes = await env.ASSETS.fetch(request);
+    return withSecurityHeaders(assetRes);
   },
 };
