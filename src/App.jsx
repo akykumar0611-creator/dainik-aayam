@@ -272,9 +272,6 @@ export default function App() {
         <div className="mag-dateline">
           <div className="container mag-dateline-inner">
             <span>{todayDate || 'Independent Edition'}</span>
-            <span className="mag-dateline-center">
-              {langFilter === 'hi' ? 'स्वतंत्र एवं द्वैभाषिक विश्लेषण' : 'Independent Bilingual Journal'}
-            </span>
             <span>English &amp; Hindi · {SITE_CONFIG.domain}</span>
           </div>
         </div>
