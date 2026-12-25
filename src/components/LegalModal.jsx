@@ -356,6 +356,13 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   Journal (English &amp; Hindi)
                 </p>
                 <p>
+                  <strong>Owner &amp; Grievance Officer:</strong> {SITE_CONFIG.owner} (
+                  {SITE_CONFIG.ownerRole})
+                </p>
+                <p>
+                  <strong>Location:</strong> {SITE_CONFIG.location}
+                </p>
+                <p>
                   <strong>Editorial / Copyright / Grievance Email:</strong>{' '}
                   <a href={`mailto:${email}`}>{email}</a>
                 </p>

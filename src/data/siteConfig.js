@@ -5,6 +5,9 @@ export const SITE_CONFIG = {
   taglineHi: 'भारत, नीति और विश्व का गहन विश्लेषण।',
   domain: 'dainikaayam.com',
   contactEmail: 'contact@dainikaayam.com',
+  owner: 'Akhil Kumar',
+  ownerRole: 'Owner, Editor & Grievance Officer',
+  location: 'Rewari, Haryana, India',
 };
 
 export const LANGUAGES = [
