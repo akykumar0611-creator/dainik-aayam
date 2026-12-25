@@ -305,15 +305,13 @@ body {
 
 .topic-pill:hover {
   color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 
 .topic-pill.active {
   color: var(--accent);
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 
 /* Editorial Hero Lead Section */
@@ -336,14 +334,19 @@ body {
 
 .hero-kicker {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  font-size: 0.74rem;
+  gap: 3px 8px;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+}
+
+.hero-kicker > span {
+  white-space: nowrap;
 }
 
 .hero-kicker-muted {
@@ -2202,6 +2205,9 @@ body {
 }
 
 @media (max-width: 720px) {
+  .container {
+    padding: 0 16px;
+  }
   .mag-dateline-inner {
     justify-content: center;
     padding: 6px 16px;
@@ -2210,28 +2216,64 @@ body {
     display: none;
   }
   .mag-masthead {
-    padding: 18px 0 14px;
+    padding: 16px 0 12px;
+    gap: 6px;
+  }
+  .mag-brand-link {
+    gap: 9px;
+    max-width: 100%;
+    justify-content: center;
   }
   .mag-logo {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+  }
+  .mag-masthead-title {
+    font-size: clamp(1.16rem, 5.1vw, 1.85rem);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .mag-masthead-tagline {
+    font-size: 0.78rem;
+    line-height: 1.38;
+    max-width: 340px;
   }
   .mag-utility-bar {
     flex-wrap: wrap;
     gap: 8px;
+    padding: 8px 0;
   }
   .mag-utility-bar .utility-left {
     order: 2;
     width: 100%;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
   .mag-utility-bar .search-box {
-    flex: 1 1 180px;
+    flex: 1 1 auto;
+    min-width: 0;
     width: auto;
+  }
+  .mag-utility-bar .date-filter-box {
+    flex: 0 0 auto;
+    height: 36px;
+    padding: 0 9px;
+  }
+  .mag-utility-bar .date-filter-select {
+    font-size: 0.76rem;
+    max-width: 112px;
   }
   .mag-utility-bar .header-actions {
     width: 100%;
     justify-content: space-between;
+  }
+  .hero-headline {
+    font-size: clamp(1.42rem, 5.8vw, 2.05rem);
+    line-height: 1.24;
+  }
+  .chatbot-fab {
+    display: none;
   }
   .reader-progress-track {
     top: -20px;
