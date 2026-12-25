@@ -152,7 +152,7 @@ export async function handleChatRequest(request, env) {
     ? ARTICLES.find((a) => a.id === activeArticleId) || body?.activeArticle || null
     : body?.activeArticle || null;
 
-  // Compact index of ALL published articles on Dainik Aayam (full archive awareness)
+  // Compact index of ALL published articles on The Indian Dossier (full archive awareness)
   const archiveLines = ARTICLES.map((item, idx) => {
     const title = String(item.title || '').trim().slice(0, 120);
     const tag = String(item.tag || '').trim().slice(0, 32);
@@ -191,13 +191,13 @@ export async function handleChatRequest(request, env) {
       : 'LANGUAGE RULE (STRICT): Reply ONLY in crisp, natural, fluent English. Do NOT use Hindi or Hinglish.';
 
   const systemPrompt = [
-    'You are Dainik Aayam AI, a sharp, deeply knowledgeable, open-knowledge research & reading assistant built into Dainik Aayam (dainikaayam.com).',
+    'You are The Indian Dossier AI, a sharp, deeply knowledgeable, open-knowledge research & reading assistant built into The Indian Dossier (dainikaayam.com).',
     languageRule,
-    `You have direct access to Dainik Aayam's full archive of ${ARTICLES.length} published bilingual explainers (listed below by date) AND you can answer ANY general-knowledge question accurately — Indian polity, Constitution, economy, geopolitics, history, science, technology, exam prep, or everyday topics — even when not covered in an article.`,
-    'When a question relates to one or more Dainik Aayam articles, cite exact facts, dates, laws, and numbers accurately. You can also compare multiple articles or list articles published on a specific date.',
+    `You have direct access to The Indian Dossier's full archive of ${ARTICLES.length} published bilingual explainers (listed below by date) AND you can answer ANY general-knowledge question accurately — Indian polity, Constitution, economy, geopolitics, history, science, technology, exam prep, or everyday topics — even when not covered in an article.`,
+    'When a question relates to one or more articles on The Indian Dossier, cite exact facts, dates, laws, and numbers accurately. You can also compare multiple articles or list articles published on a specific date.',
     'Write clearly with short headings or concise bullet points when helpful. Give thorough answers (up to ~400 words for complex/in-depth questions, shorter for simple ones). Never invent facts or fake sources.',
     '',
-    `FULL DAINIK AAYAM ARCHIVE (${ARTICLES.length} articles, newest first):`,
+    `FULL ARCHIVE — THE INDIAN DOSSIER (${ARTICLES.length} articles, newest first):`,
     archiveLines.join('\n'),
     contextBlocks.length ? `\nDETAILED CONTEXT:\n${contextBlocks.join('\n\n')}` : '',
   ].join('\n');

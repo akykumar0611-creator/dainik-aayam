@@ -3,7 +3,7 @@ import { handleTranslateRequest } from '../functions/api/translate.js';
 import { ARTICLES } from '../src/data/articles.js';
 
 const SITE_URL = 'https://dainikaayam.com';
-const SITE_NAME = 'Dainik Aayam';
+const SITE_NAME = 'The Indian Dossier';
 
 const ALLOWED_ORIGINS = new Set([
   'https://dainikaayam.com',

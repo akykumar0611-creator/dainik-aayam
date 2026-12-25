@@ -256,7 +256,9 @@ export default function App() {
         <div className="mag-dateline">
           <div className="container mag-dateline-inner">
             <span>{todayDate || 'Independent Edition'}</span>
-            <span className="mag-dateline-center">{SITE_CONFIG.tagline}</span>
+            <span className="mag-dateline-center">
+              {langFilter === 'hi' ? 'स्वतंत्र एवं द्वैभाषिक विश्लेषण' : 'Independent Bilingual Journal'}
+            </span>
             <span>English &amp; Hindi · {SITE_CONFIG.domain}</span>
           </div>
         </div>
@@ -281,24 +283,35 @@ export default function App() {
                 fill="none"
                 aria-hidden="true"
               >
-                <rect width="64" height="64" rx="14" fill="var(--accent)" />
-                <path
-                  d="M18 19H31C39.284 19 46 24.82 46 32C46 39.18 39.284 45 31 45H18V19Z"
-                  stroke="#ffffff"
-                  strokeWidth="3.4"
-                  strokeLinejoin="round"
+                <rect width="64" height="64" rx="10" fill="#0F172A" />
+                <rect
+                  x="4"
+                  y="4"
+                  width="56"
+                  height="56"
+                  rx="7"
+                  stroke="#991B1B"
+                  strokeWidth="1.5"
+                  strokeOpacity="0.45"
                 />
-                <path
-                  d="M25.5 26H30.5C34.642 26 38 28.686 38 32C38 35.314 34.642 38 30.5 38H25.5V26Z"
-                  fill="#ffffff"
-                  fillOpacity="0.22"
-                />
-                <circle cx="48" cy="17" r="4.5" fill="#ffffff" />
+                <text
+                  x="32"
+                  y="42"
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontFamily="Georgia, 'Playfair Display', serif"
+                  fontSize="30"
+                  fontWeight="700"
+                  letterSpacing="1.5"
+                >
+                  ID
+                </text>
               </svg>
-              <span className="mag-masthead-title">
-                Dainik <span>Aayam</span>
-              </span>
+              <span className="mag-masthead-title">{SITE_CONFIG.wordmark}</span>
             </a>
+            <p className={`mag-masthead-tagline ${langFilter === 'hi' ? 'hindi-text' : ''}`}>
+              {langFilter === 'hi' ? SITE_CONFIG.taglineHi : SITE_CONFIG.tagline}
+            </p>
           </div>
 
           <div className="mag-utility-bar">
@@ -354,7 +367,7 @@ export default function App() {
                 type="button"
                 className={`header-ai-btn ${aiOpen ? 'active' : ''}`}
                 onClick={() => setAiOpen((prev) => !prev)}
-                aria-label="Open Dainik Aayam AI"
+                aria-label="Open The Indian Dossier AI"
               >
                 <Sparkles size={13} />
                 <span>Ask AI</span>
@@ -558,7 +571,7 @@ export default function App() {
                 {showHero
                   ? langFilter === 'hi'
                     ? 'अन्य लेख'
-                    : 'More from Dainik Aayam'
+                    : `More from ${SITE_CONFIG.name}`
                   : sectionTitle}
               </h2>
               <span className="meta-status">
@@ -702,7 +715,7 @@ export default function App() {
         <div className="container footer-inner">
           <div className="footer-links">
             <strong>
-              © {new Date().getFullYear()} {SITE_CONFIG.name}
+              © 2026 {SITE_CONFIG.name} · Published at {SITE_CONFIG.domain}
             </strong>
             {LEGAL_TABS.map((tab) => (
               <button

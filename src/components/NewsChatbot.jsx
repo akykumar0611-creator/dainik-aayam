@@ -8,7 +8,7 @@ function getWelcomeMessage(preferredLang, activeArticle) {
       : `I'm reading "${activeArticle.title}" with you. Ask me for key facts, a quick summary, or a Hindi explanation!`;
   }
   return preferredLang === 'hi'
-    ? 'नमस्ते! दैनिक आयाम के लेखों या किसी भी सामान्य विषय पर सवाल पूछें — हिंदी या अंग्रेज़ी में।'
+    ? 'नमस्ते! द इंडियन डोज़ियर (The Indian Dossier) के लेखों या किसी भी सामान्य विषय पर सवाल पूछें — हिंदी या अंग्रेज़ी में।'
     : 'Hi! Ask me anything — our published articles, Indian polity, economy, science, tech, or general knowledge. I reply in crisp English (or Hindi if you ask in Hindi).';
 }
 
@@ -140,7 +140,7 @@ export default function NewsChatbot({
                 <Sparkles size={14} />
               </span>
               <div>
-                <div className="chatbot-title">Dainik Aayam AI</div>
+                <div className="chatbot-title">The Indian Dossier AI</div>
                 <div className="chatbot-subtitle">
                   {activeArticle
                     ? `Reading: ${activeArticle.tag} · Full Archive (${articles.length})`

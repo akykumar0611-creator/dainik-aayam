@@ -1,4 +1,4 @@
-# Dainik Aayam (`dainikaayam.com`)
+# The Indian Dossier (`dainikaayam.com`)
 
 Hindi news aggregator with an English interface, designed for **$0/month hosting** on **Cloudflare Pages**.
 

@@ -1,18 +1,18 @@
 :root {
-  --bg: #f8f7f4;
+  --bg: #FAF9F6;
   --surface: #ffffff;
-  --surface-hover: #f2f0eb;
-  --border: #e6e3dc;
-  --border-strong: #d4d0c7;
-  --text: #141414;
-  --text-muted: #4b4b52;
-  --text-subtle: #787882;
-  --accent: #a61c1c;
-  --accent-soft: #fdf2f2;
+  --surface-hover: #f3f1ec;
+  --border: #e5e2db;
+  --border-strong: #d1cdc3;
+  --text: #0F172A;
+  --text-muted: #334155;
+  --text-subtle: #64748B;
+  --accent: #991B1B;
+  --accent-soft: #fef2f2;
   --wa: #15803d;
   --wa-soft: #f0fdf4;
   --badge-bg: #f1efe9;
-  --badge-text: #27272a;
+  --badge-text: #0F172A;
 }
 
 [data-theme='dark'] {
@@ -1928,10 +1928,13 @@ body {
 
 .mag-masthead {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 24px 0 18px;
   border-bottom: 3px double var(--border-strong);
+  text-align: center;
 }
 
 .mag-brand-link {
@@ -1945,19 +1948,34 @@ body {
 .mag-logo {
   width: 44px;
   height: 44px;
-  border-radius: 11px;
+  border-radius: 9px;
+  flex-shrink: 0;
 }
 
 .mag-masthead-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  font-family: 'Playfair Display', 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(1.55rem, 3.6vw, 2.65rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.08;
+  color: var(--text);
 }
 
-.mag-masthead-title span {
-  color: var(--accent);
+.mag-masthead-tagline {
+  font-family: 'Libre Baskerville', 'Noto Sans Devanagari', Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.015em;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.mag-masthead-tagline.hindi-text {
+  font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 500;
 }
 
 .mag-utility-bar {
@@ -2222,7 +2240,7 @@ body {
 }
 
 /* =====================================================================
-   Prominent & Smarter Dainik Aayam AI Assistant
+   Prominent & Smarter The Indian Dossier AI Assistant
    ===================================================================== */
 
 .header-ai-btn {
