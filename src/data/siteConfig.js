@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   tagline: 'Independent Journal on Policy, Geopolitics, India & Economy.',
   taglineHi: 'नीति, भू-राजनीति, भारत और अर्थव्यवस्था पर स्वतंत्र विश्लेषण।',
   domain: 'strategicfolio.com',
-  contactEmail: 'contact@dainikaayam.com',
+  contactEmail: 'contact@strategicfolio.com',
   owner: 'Akhil Kumar',
   ownerRole: 'Owner, Editor & Grievance Officer',
   location: 'Rewari, Haryana, India',
