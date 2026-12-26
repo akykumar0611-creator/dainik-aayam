@@ -5,7 +5,7 @@ import { ARTICLES } from '../src/data/articles.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = resolve(__dirname, '../public/sitemap.xml');
-const SITE_URL = 'https://dainikaayam.com';
+const SITE_URL = 'https://strategicfolio.com';
 
 function escapeXml(value = '') {
   return String(value)

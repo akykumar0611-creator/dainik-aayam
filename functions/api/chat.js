@@ -15,7 +15,7 @@ const MAX_SECONDARY_BODY_CHARS = 1800;
 
 const CORS_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
-  'Access-Control-Allow-Origin': 'https://dainikaayam.com',
+  'Access-Control-Allow-Origin': 'https://strategicfolio.com',
 };
 
 function detectResponseLanguage(message = '') {
@@ -191,7 +191,7 @@ export async function handleChatRequest(request, env) {
       : 'LANGUAGE RULE (STRICT): Reply ONLY in crisp, natural, fluent English. Do NOT use Hindi or Hinglish.';
 
   const systemPrompt = [
-    'You are The Strategic Folio AI, a sharp, deeply knowledgeable, open-knowledge research & reading assistant built into The Strategic Folio (dainikaayam.com).',
+    'You are The Strategic Folio AI, a sharp, deeply knowledgeable, open-knowledge research & reading assistant built into The Strategic Folio (strategicfolio.com).',
     languageRule,
     `You have direct access to The Strategic Folio's full archive of ${ARTICLES.length} published bilingual explainers (listed below by date) AND you can answer ANY general-knowledge question accurately — Indian polity, Constitution, economy, geopolitics, history, science, technology, exam prep, or everyday topics — even when not covered in an article.`,
     'When a question relates to one or more articles on The Strategic Folio, cite exact facts, dates, laws, and numbers accurately. You can also compare multiple articles or list articles published on a specific date.',

@@ -158,7 +158,7 @@ export default function ArticleReaderModal({ article, preferredLang = 'en', onCl
       setTranslated(normalized);
       writeCachedTranslation(targetArticle.id, targetLang, normalized);
     } catch {
-      setTrError('Translation runs on Cloudflare Workers AI once deployed to dainikaayam.com.');
+      setTrError('Translation runs on Cloudflare Workers AI once deployed to strategicfolio.com.');
       setViewLang(orig);
       setTranslated(null);
     } finally {

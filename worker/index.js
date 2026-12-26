@@ -2,10 +2,12 @@ import { handleChatRequest } from '../functions/api/chat.js';
 import { handleTranslateRequest } from '../functions/api/translate.js';
 import { ARTICLES } from '../src/data/articles.js';
 
-const SITE_URL = 'https://dainikaayam.com';
+const SITE_URL = 'https://strategicfolio.com';
 const SITE_NAME = 'The Strategic Folio';
 
 const ALLOWED_ORIGINS = new Set([
+  'https://strategicfolio.com',
+  'https://www.strategicfolio.com',
   'https://dainikaayam.com',
   'https://www.dainikaayam.com',
 ]);

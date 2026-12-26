@@ -1,4 +1,4 @@
-# The Strategic Folio (`dainikaayam.com`)
+# The Strategic Folio (`strategicfolio.com`)
 
 English-first independent digital journal (with instant Hindi reading view) publishing primary-source explainers on policy, geopolitics, India, and economy — designed for **$0/month hosting** on **Cloudflare Workers**.
 

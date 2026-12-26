@@ -2470,7 +2470,7 @@ export const ARTICLES = [
       },
     },
     sources: [
-      { label: 'The Strategic Folio Editorial Policy', url: 'https://dainikaayam.com' },
+      { label: 'The Strategic Folio Editorial Policy', url: 'https://strategicfolio.com' },
     ],
   },
   {

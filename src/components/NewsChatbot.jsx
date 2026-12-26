@@ -114,7 +114,7 @@ export default function NewsChatbot({
         {
           role: 'assistant',
           content:
-            'The free AI assistant runs on Cloudflare Workers AI once deployed to dainikaayam.com.',
+            'The free AI assistant runs on Cloudflare Workers AI once deployed to strategicfolio.com.',
           suggestedIds: [],
         },
       ]);

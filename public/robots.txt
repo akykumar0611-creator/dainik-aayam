@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dainikaayam.com/sitemap.xml
+Sitemap: https://strategicfolio.com/sitemap.xml
