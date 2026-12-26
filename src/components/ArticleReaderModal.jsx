@@ -62,6 +62,7 @@ const STORAGE_FONT_SIZE = 'tid_reader_font_size';
 
 export default function ArticleReaderModal({ article, preferredLang = 'en', onClose }) {
   const [copied, setCopied] = useState(false);
+  const [copiedSummary, setCopiedSummary] = useState(false);
   const [viewLang, setViewLang] = useState(preferredLang || article?.language || 'en');
   const [translated, setTranslated] = useState(null);
   const [translating, setTranslating] = useState(false);
