@@ -414,7 +414,9 @@ export default function App() {
                 aria-label="Saved articles"
               >
                 <Bookmark size={15} fill={showSaved ? 'currentColor' : 'none'} />
-                <span>Saved ({savedIds.length})</span>
+                <span>
+                  <span className="saved-label">Saved </span>({savedIds.length})
+                </span>
               </button>
 
               <button

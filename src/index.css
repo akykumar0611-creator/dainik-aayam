@@ -44,6 +44,7 @@ body {
   color: var(--text);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -2266,7 +2267,33 @@ body {
   }
   .mag-utility-bar .header-actions {
     width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: 6px;
+  }
+  .mag-utility-bar .header-actions .header-ai-btn {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 0.74rem;
+    gap: 4px;
+  }
+  .mag-utility-bar .header-actions .icon-btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 0.74rem;
+    gap: 4px;
+  }
+  .mag-utility-bar .header-actions .edition-switch {
+    padding: 2px;
+  }
+  .mag-utility-bar .header-actions .edition-btn {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+  .saved-label {
+    display: none;
   }
   .hero-headline {
     font-size: clamp(1.42rem, 5.8vw, 2.05rem);
