@@ -321,7 +321,7 @@ export default function ArticleReaderModal({ article, preferredLang = 'en', onCl
 
         {isAiTranslated && (
           <div className="reader-tr-note">
-            Translated into {viewLang === 'hi' ? 'Hindi' : 'English'} with The Indian Dossier AI.{' '}
+            Translated into {viewLang === 'hi' ? 'Hindi' : 'English'} with The Strategic Folio AI.{' '}
             <button
               type="button"
               className="reader-orig-btn"

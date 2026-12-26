@@ -1,7 +1,7 @@
 {
-  "name": "The Indian Dossier — In-Depth Explainers",
-  "short_name": "Indian Dossier",
-  "description": "Structured, multi-dimensional explainers on Indian polity, economy, governance, international relations, and society. Read in English or Hindi.",
+  "name": "The Strategic Folio — Policy, Geopolitics, India & Economy",
+  "short_name": "Strategic Folio",
+  "description": "In-depth, primary-source explainers on Indian policy, geopolitics, governance, and economy. Read in English or Hindi.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -1,4 +1,4 @@
-// The Indian Dossier — Original In-Depth Articles (₹0/month, stored right in GitHub).
+// The Strategic Folio — Original In-Depth Articles (₹0/month, stored right in GitHub).
 // Every article defaults to English ('en'). Include translations.hi for instant Hindi switching
 // (otherwise the Article Reader uses Cloudflare Workers AI /api/translate automatically).
 
@@ -11,12 +11,12 @@ export const ARTICLES = [
     title: 'Bilateral Investment Treaties Explained: Why India Revamped Its Model BIT',
     summary:
       'What protects a foreign company when it builds a factory in India—or an Indian company investing abroad? How Bilateral Investment Treaties balance investor rights, international arbitration and national sovereignty.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-26',
     readTime: '7 min read',
     featured: true,
     image: '/images/model-bit-2026.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'When a foreign company decides to invest billions in a factory, port or power plant inside another country, it asks one practical question before signing a single cheque: if government rules suddenly change—or a tax dispute erupts—who guarantees a fair outcome?',
       'That question is the exact reason Bilateral Investment Treaties (BITs) exist.',
@@ -100,12 +100,12 @@ export const ARTICLES = [
     title: 'How India’s Rural Job Guarantee Works During Droughts: From 125 to 175 Days Explained',
     summary:
       'When rains fail, farm wages vanish almost overnight. How India’s Viksit Bharat–G RAM G Act acts as a rural shock absorber, why drought-hit districts received 50 extra days of work, and the challenges ahead.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-26',
     readTime: '6 min read',
     featured: true,
     image: '/images/rural-work-drought-2026.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'In rural India, a weak monsoon does more than cut crop yields—it wipes out daily wage work for landless labourers and small farmers. That is why statutory rural employment programmes function as one of India’s most important economic safety nets.',
       '## Why Are We Explaining This Now?',
@@ -184,12 +184,12 @@ export const ARTICLES = [
     title: 'How Judges Are Appointed in India: The Collegium System, Criticism & Reform Debate',
     summary:
       'India is one of the few democracies where senior judges select their own peers. Tracing the constitutional roots, the Three Judges Cases, the struck-down NJAC and why transparency remains contested.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-26',
     readTime: '7 min read',
     featured: false,
     image: '/images/judicial-collegium-india.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Who should appoint the judges who sit in India’s Supreme Court and High Courts? If the government holds the sole power, critics fear a “committed judiciary.” If judges alone hold the power, critics warn of an opaque, closed circle. That constitutional tug-of-war defines India’s Collegium system.',
       '## Why Are We Explaining This Now?',
@@ -268,12 +268,12 @@ export const ARTICLES = [
     title: 'How India Plans to Regulate AI: Safety Tests, Autonomous Agents & Liability Explained',
     summary:
       'Should powerful AI models pass safety checks before launching in India? Breaking down MeitY’s December 2026 consultation paper on AI regulation, autonomous agents and lifecycle accountability.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-26',
     readTime: '6 min read',
     featured: false,
     image: '/images/india-ai-regulation-2026.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Artificial intelligence is no longer just a chatbot answering trivia—it is drafting legal notes, diagnosing scans, approving loans and even taking autonomous actions across software systems. That shift raises a pressing governance question for India: are existing IT and privacy laws enough, or does AI need dedicated rules?',
       '## Why Are We Explaining This Now?',
@@ -346,12 +346,12 @@ export const ARTICLES = [
     title: 'How India’s Repo Rate Works: The One Interest Rate Behind Your EMI, FD & Inflation',
     summary:
       'Every two months, financial headlines wait on a single number from the RBI. A clear, jargon-free guide to what the repo rate actually is, how the MPC sets it, and how it reaches your household budget.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-26',
     readTime: '6 min read',
     featured: false,
     image: '/images/how-repo-rate-works.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Few numbers shape everyday Indian household finances as quietly—and powerfully—as the repo rate. When the Reserve Bank of India raises or lowers it, home-loan borrowers watch their EMIs shift, senior citizens track fixed-deposit rates and businesses recalculate expansion plans.',
       '## What Is the Repo Rate in Plain English?',
@@ -430,12 +430,12 @@ export const ARTICLES = [
     title: 'How Safe Is Digital Banking in India? Understanding Cyber Threats, Safeguards & Your Rights',
     summary:
       'Why do banks sometimes freeze online transfers after a cyber scare? A clear guide to how India’s digital banking security works, how attacks happen, how regulators protect you, and what every account holder should know.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-25',
     readTime: '7 min read',
     featured: true,
     image: '/images/india-banking-cyberattacks.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Hundreds of millions of Indians now send money, pay bills and run businesses from a phone screen. When a major bank temporarily pauses online transfers after a suspected cyber incident, it naturally raises a bigger question: how safe is digital banking in India—and what actually happens behind the scenes to protect your money?',
       '## Why Are We Explaining This Now?',
@@ -548,12 +548,12 @@ export const ARTICLES = [
     title: 'Banking Corporate Governance Reforms Bill, 2026: Raising Foreign Investment in PSU Banks to 49%',
     summary:
       'Parliament is examining a landmark bill that raises the foreign investment ceiling in State-owned banks from 20% to 49%, tightens RBI vetting of large stakes, and overhauls bank boards—while keeping government ownership at 51% or more.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-25',
     readTime: '7 min read',
     featured: true,
     image: '/images/psu-banking-bill-2026.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Public sector banks (PSBs)—led by the State Bank of India—anchor India’s financial system, from rural branches and agricultural credit to infrastructure lending. Yet the laws governing them were written decades ago, long before global capital flows, digital banking and complex cyber risks reshaped modern finance.',
       'This week, the government placed one of the most consequential banking governance bills in years before Parliament.',
@@ -643,12 +643,12 @@ export const ARTICLES = [
     title: 'Sea Mines in the Strait of Hormuz: Why the World’s Energy Chokepoint Matters to India',
     summary:
       'Fresh claims of oil tankers hitting sea mines and a projectile strike off Oman have rattled Gulf shipping lanes. Inside the geopolitics of the Strait of Hormuz—and what every spike means for India.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-25',
     readTime: '7 min read',
     featured: true,
     image: '/images/strait-of-hormuz-2026.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A map of global energy shows a startling vulnerability: millions of barrels of crude oil and cargoes of liquefied natural gas (LNG) produced across the Gulf must squeeze through a narrow curve of water only about 33 kilometres wide at its tightest point. That passage is the Strait of Hormuz.',
       'Whenever security breaks down there, the shock does not stay in the Persian Gulf—it travels straight into fuel prices, shipping insurance, fertiliser costs and household inflation across Asia and the world.',
@@ -725,12 +725,12 @@ export const ARTICLES = [
     title: 'Catherine Pollard Becomes First Woman to Lead the UN — Why Only as Caretaker?',
     summary:
       'For the first time since 1961, the UN Security Council failed to agree on a permanent Secretary-General in time. What the historic two-month appointment of Catherine Pollard reveals about global gridlock.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-25',
     readTime: '5 min read',
     featured: false,
     image: '/images/catherine-pollard-un-2026.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'In 81 years of United Nations history, nine men have served as Secretary-General—and never a woman. That barrier finally broke this week, though not in the way advocates had hoped: not through a full five-year mandate, but through an emergency two-month stopgap born of great-power deadlock.',
       '## Why Is It in the News?',
@@ -799,12 +799,12 @@ export const ARTICLES = [
     title: 'The 48-Hour Christmas Ceasefire in Ukraine: Why Holiday Truces Are So Fragile',
     summary:
       'The first of three planned holiday ceasefires between Russia and Ukraine took effect on Christmas Eve—yet accusations of violations surfaced within hours. What separates a brief truce from real peace?',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-25',
     readTime: '6 min read',
     featured: false,
     image: '/images/ukraine-christmas-truce-2026.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Even in long, exhausting wars, leaders sometimes agree to quiet the guns for a holiday. Such pauses give civilians a rare breath and test whether diplomacy still has a pulse—but history shows they are also extraordinarily fragile.',
       '## Why Is It in the News?',
@@ -875,12 +875,12 @@ export const ARTICLES = [
     title: 'RBI Bulletin (Dec 2026): Why Inflation Crossed 6% Even as India’s Economy Stays Resilient',
     summary:
       'The Reserve Bank’s December Bulletin warns of entrenched, broad-based inflation after a 50-basis-point rate hike—even as growth momentum holds up. What it means for EMIs, savings and household budgets.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-25',
     readTime: '5 min read',
     featured: false,
     image: '/images/rbi-inflation-dec-2026.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A growing economy usually feels like pure good news. Yet when strong domestic demand collides with volatile global energy prices and sticky food costs, policymakers face a delicate balancing act: cooling inflation without choking growth.',
       'That tension sits squarely at the heart of the Reserve Bank of India’s latest assessment.',
@@ -956,12 +956,12 @@ export const ARTICLES = [
     title: 'Pakistan–Afghanistan Airstrikes: Why the Durand Line Is Heating Up — and What It Means for India',
     summary:
       'Deadly Pakistani airstrikes in eastern Afghanistan drew retaliatory Afghan strikes into North Waziristan, prompting a sharp condemnation from India. Inside the breakdown of a decades-old security equation.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-24',
     readTime: '7 min read',
     featured: true,
     image: '/images/pak-afghan-airstrikes.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'For decades, Pakistan’s security establishment viewed Afghanistan through the doctrine of “strategic depth”—the idea that a friendly government in Kabul would give Islamabad secure western flanks and leverage across the region. Today, that doctrine has effectively collapsed into open cross-border military confrontation.',
       '## Why Is It in the News?',
@@ -1046,12 +1046,12 @@ export const ARTICLES = [
     title: 'US and China Extend Their Trade Truce by Six Months: What It Means for Supply Chains and India',
     summary:
       'Washington and Beijing agreed to pause another round of tariff escalation and export curbs for six months. Behind the relief lies an intense race over rare earths, semiconductors and industrial self-reliance.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-24',
     readTime: '6 min read',
     featured: true,
     image: '/images/us-china-trade-truce.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'When the world’s two largest economies threaten each other with escalating tariffs and export bans, every port, factory floor and household budget across the globe feels the tremor. This week, Washington and Beijing hit pause once again—but neither side is pretending the deeper rivalry is over.',
       '## Why Is It in the News?',
@@ -1138,12 +1138,12 @@ export const ARTICLES = [
     title: 'The Eisenkot–Trump Summit: Could a New Leader in Israel Reshape West Asia?',
     summary:
       'Barely two weeks after replacing Benjamin Netanyahu, Israeli PM Gadi Eisenkot met Donald Trump in Florida and held reset talks with Britain. What signals came out on Iran, Gaza and India’s interests?',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-24',
     readTime: '6 min read',
     featured: false,
     image: '/images/eisenkot-trump-west-asia.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A change of leadership in Jerusalem rarely stays a domestic story. When Gadi Eisenkot, a former Israeli military chief leading a fragile minority coalition, took office on December 10, 2026 after ousting Benjamin Netanyahu, capitals from Washington and London to Tehran and New Delhi immediately began recalculating.',
       '## Why Is It in the News?',
@@ -1219,12 +1219,12 @@ export const ARTICLES = [
     title: '54 Lakh Posts Restricted in Six Months: Why India Summoned Meta Over Automated Takedowns',
     summary:
       'Meta’s content restrictions in India jumped more than 100-fold in early 2026 after the government cut takedown deadlines to three hours. Inside the clash between safe harbour, AI moderation and free speech.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-24',
     readTime: '6 min read',
     featured: false,
     image: '/images/meity-meta-takedowns.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'When a law gives social media platforms just three hours to take down flagged content—or risk losing legal immunity for everything posted by hundreds of millions of users—what happens? Platforms stop relying on slow human judgment and hand the keys to automated filters.',
       'That unintended chain reaction is now at the centre of a major clash between New Delhi and Meta.',
@@ -1303,12 +1303,12 @@ export const ARTICLES = [
     title: 'National Anti-Doping (Amendment) Bill, 2026: Jail Terms for Traffickers, Not Athletes',
     summary:
       'Rajya Sabha passed amendments proposing up to 10 years in jail for doping offences involving minors while keeping athletes out of criminal prosecution. Why India is overhauling sports integrity ahead of its 2036 Olympic bid.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-24',
     readTime: '5 min read',
     featured: false,
     image: '/images/anti-doping-bill-2026.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'When a young athlete fails a dope test, headlines almost always show the athlete’s name. Far less visible are the backroom suppliers, unscrupulous coaches and underground networks selling banned steroids and performance-enhancing drugs in gyms and hostels.',
       'This week, Parliament moved to flip that focus.',
@@ -1388,12 +1388,12 @@ export const ARTICLES = [
     title: 'GST Amendment Bills, 2026: No Arrest Power, Higher Thresholds — What Changes for Businesses?',
     summary:
       'Parliament is considering major amendments to India’s Goods and Services Tax laws that would remove tax officers’ power of arrest, raise prosecution limits, and curb routine notices for small disputes.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-23',
     readTime: '6 min read',
     featured: true,
     image: '/images/gst-amendment-bills.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'For nearly a decade, small traders, accountants and mid-sized manufacturers have raised the same complaint about India’s Goods and Services Tax (GST): compliance was meant to be simple, yet the threat of harsh notices, highway detentions and arrest hung heavily over routine disputes.',
       'In December 2026, the government introduced three major bills aimed at shifting GST administration from fear-based enforcement toward trust-based compliance.',
@@ -1480,12 +1480,12 @@ export const ARTICLES = [
     title: 'Supplementary Demands for Grants: Why Parliament Approved ₹1.1 Lakh Crore Extra',
     summary:
       'Lok Sabha cleared additional mid-year spending of ₹1.10 lakh crore for FY 2026–27. How do supplementary grants work under the Constitution, and where is the money going?',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-23',
     readTime: '5 min read',
     featured: true,
     image: '/images/supplementary-grants.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A national budget is prepared months before the financial year begins, using assumptions about global oil prices, monsoon strength, gas costs and tax collections. When reality shifts mid-year, the government cannot simply withdraw extra money from the treasury on its own.',
       'It must return to Parliament for permission. That process—known as Supplementary Demands for Grants—took centre stage this week.',
@@ -1564,12 +1564,12 @@ export const ARTICLES = [
     title: 'Foreigners and OCI Cardholders Barred From Protests: What the New 2026 Rules Say',
     summary:
       'A new Home Ministry order under the Immigration and Foreigners Act, 2025 explicitly restricts foreign nationals and OCI holders from protests and imposes a ₹50,000 fee for employing illegal migrants.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-23',
     readTime: '6 min read',
     featured: false,
     image: '/images/oci-protest-rules.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Who has the right to protest in India, and where does the legal line sit between Indian citizens, Overseas Citizens of India (OCIs) and foreign nationals? A new notification from the Union Home Ministry has brought that constitutional question back into sharp focus.',
       '## Why Is It in the News?',
@@ -1648,12 +1648,12 @@ export const ARTICLES = [
     title: 'Should Agriculture Move to the Concurrent List? Understanding India’s Federal Debate',
     summary:
       'Climate shocks, food security and global trade pressures have revived a sensitive constitutional question: should Parliament share direct law-making power over farming with the States?',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-23',
     readTime: '6 min read',
     featured: false,
     image: '/images/agriculture-concurrent-list.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Agriculture employs roughly 43 per cent of India’s workforce and feeds 1.4 billion people. Yet whenever India debates a nationwide farm reform—from procurement rules to climate resilience—one constitutional fact shapes the entire conversation: agriculture is primarily a State subject.',
       '## Why Is It in the News?',
@@ -1742,12 +1742,12 @@ export const ARTICLES = [
     title: 'The Aravalli Hills Debate: Why Experts Rejected the 100-Metre Rule',
     summary:
       'A Supreme Court-appointed committee found that defining the Aravallis by a rigid 100-metre height threshold would strip protection from 94.4% of mapped landforms, threatening groundwater and ecological balance.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-23',
     readTime: '6 min read',
     featured: false,
     image: '/images/aravalli-hills.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Stretching across northern and western India, the Aravalli range is one of the world’s oldest mountain systems. It acts as a natural shield against desertification from the Thar, recharges aquifers beneath arid districts, and regulates heat and dust around the National Capital Region.',
       'Yet for years, one seemingly technical question has determined whether mining and construction are allowed there: how tall must a ridge be to legally count as an “Aravalli hill”?',
@@ -1832,12 +1832,12 @@ export const ARTICLES = [
     title: 'Paid the Premium, Lost the Claim: What Every Family Should Know',
     summary:
       'Health insurance promises support in a crisis. The real test comes when the hospital bill arrives.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-22',
     readTime: '5 min read',
     featured: true,
     image: '/images/health-insurance-claim.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A family member is in hospital. You have paid your premiums on time and expect the insurer to take care of the bill. Then comes a message: claim rejected.',
       'For many families, that moment turns a medical worry into a financial one.',
@@ -1930,12 +1930,12 @@ export const ARTICLES = [
     title: "India's New Trade Bet: Big Markets, Tougher Competition",
     summary:
       'Agreements with Britain and Europe can widen the road for Indian exports. Whether businesses can travel it is another matter.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-22',
     readTime: '6 min read',
     featured: true,
     image: '/images/india-trade-bet.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'For an exporter, a few percentage points of import tax can decide who wins an order. A buyer in London or Berlin compares prices from several countries, and the supplier facing a higher tariff starts at a disadvantage.',
       "India's recent trade agreements aim to remove much of that handicap. Yet they also ask Indian businesses to compete in some of the world's most demanding markets, and to face stronger competition at home.",
@@ -2044,12 +2044,12 @@ export const ARTICLES = [
     title: "Core Sector Slowdown: What Does It Mean for India's Economy?",
     summary:
       'Before a road, factory or house can be built, a country needs power, fuel, steel and cement. That is why economists watch the "core sector" closely.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-22',
     readTime: '5 min read',
     featured: true,
     image: '/images/core-sector.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       '## Why Is It in the News?',
       'Core sector growth slowed to 4.5 per cent in November, from 11.6 per cent in October. Output was still higher than a year earlier, but it grew much more slowly.',
@@ -2180,12 +2180,12 @@ export const ARTICLES = [
     title: 'Coal Mine Safety in India: Why Do Disasters Keep Happening?',
     summary:
       'Coal powers much of India, but the people who dig it underground can face serious danger. The blast at Chinakuri in West Bengal has put mine safety back in focus.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-22',
     readTime: '5 min read',
     featured: true,
     image: '/images/coal-mine-safety.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       '## Why Is It in the News?',
       'An explosion tore through the Chinakuri No. 3 underground mine near Asansol, run under Eastern Coalfields Limited with a private operator. At least 42 workers have died and others remain missing. A methane blast is suspected, but the official cause is yet to be established.',
@@ -2288,12 +2288,12 @@ export const ARTICLES = [
     title: 'Inter-State River Disputes: Why Does Mekedatu Remain Unresolved?',
     summary:
       'Mekedatu is a proposed dam, but the fight is really about a bigger question: who controls the water of a shared river?',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-22',
     readTime: '6 min read',
     featured: true,
     image: '/images/mekedatu.jpg',
-    imageCredit: 'Editorial Photo: The Indian Dossier',
+    imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       '## Why Is It in the News?',
       'The National Board for Wildlife has recommended conditional clearance for survey and boring work at the site, inside the Cauvery Wildlife Sanctuary. This allows investigation only, not construction. Tamil Nadu has objected strongly and asked the Prime Minister to cancel it.',
@@ -2436,20 +2436,20 @@ export const ARTICLES = [
     title: 'Why Slow, In-Depth Reading Beats Endless Breaking News Alerts',
     summary:
       'In an internet built for constant outrage and ten-second headlines, spending ten calm minutes on one well-structured explainer changes how clearly you understand the world.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-22',
     readTime: '4 min read',
     featured: true,
     image: '/images/slow-journalism.jpg',
-    imageCredit: 'Illustration: The Indian Dossier Editorial',
+    imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Most modern news websites compete on speed rather than clarity. Push notifications fire every few minutes, identical stories are rewritten across dozens of portals, and the reader is left with plenty of noise but very little context.',
       'In-depth reading flips that equation. Instead of chasing fifty disconnected fragments, one carefully structured article explains what happened, why it matters, what the background is, and which primary sources verify the facts.',
-      'That is the idea behind The Indian Dossier: fewer pieces, more depth, zero pop-up clutter, and honest citations on every story. Whether you read in English or Hindi, the goal is simple — you should leave smarter and calmer than when you opened the page.',
+      'That is the idea behind The Strategic Folio: fewer pieces, more depth, zero pop-up clutter, and honest citations on every story. Whether you read in English or Hindi, the goal is simple — you should leave smarter and calmer than when you opened the page.',
     ],
     highlights: [
       'Depth and context outlast breaking-news noise.',
-      'Every The Indian Dossier article cites verifiable, public references.',
+      'Every The Strategic Folio article cites verifiable, public references.',
       'Reading one strong explainer a day builds clearer judgment than skimming 50 alerts.',
     ],
     translations: {
@@ -2460,17 +2460,17 @@ export const ARTICLES = [
         body: [
           'आज की अधिकांश न्यूज़ वेबसाइटें स्पष्टता के बजाय रफ्तार की होड़ में लगी हैं। हर कुछ मिनट में नोटिफिकेशन आते हैं, एक ही खबर दर्जनों पोर्टल पर दोहराई जाती है, और पाठक के पास शोर तो बहुत होता है पर संदर्भ बहुत कम।',
           'गहराई से पढ़ना इस स्थिति को बदल देता है। पचास बिखरे हुए टुकड़ों के पीछे भागने के बजाय, एक सुव्यवस्थित लेख बताता है कि क्या हुआ, क्यों मायने रखता है, इसकी पृष्ठभूमि क्या है, और किन स्रोतों से तथ्य प्रमाणित होते हैं।',
-          'द इंडियन डोज़ियर का यही विचार है: कम लेख, अधिक गहराई, बिना पॉप-अप शोर के, और हर कहानी पर ईमानदार संदर्भ। चाहे आप अंग्रेज़ी में पढ़ें या हिंदी में, लक्ष्य सरल है — पेज बंद करते समय आप पहले से अधिक स्पष्ट और शांत महसूस करें।',
+          'द स्ट्रैटेजिक फोलियो का यही विचार है: कम लेख, अधिक गहराई, बिना पॉप-अप शोर के, और हर कहानी पर ईमानदार संदर्भ। चाहे आप अंग्रेज़ी में पढ़ें या हिंदी में, लक्ष्य सरल है — पेज बंद करते समय आप पहले से अधिक स्पष्ट और शांत महसूस करें।',
         ],
         highlights: [
           'गहराई और संदर्भ हमेशा ब्रेकिंग न्यूज़ के शोर से ज्यादा टिकते हैं।',
-          'द इंडियन डोज़ियर का हर लेख सार्वजनिक और सत्यापित स्रोतों का हवाला देता है।',
+          'द स्ट्रैटेजिक फोलियो का हर लेख सार्वजनिक और सत्यापित स्रोतों का हवाला देता है।',
           '50 अलर्ट स्किम करने से बेहतर है रोज़ एक अच्छा एक्सप्लेनर पढ़ना।',
         ],
       },
     },
     sources: [
-      { label: 'The Indian Dossier Editorial Policy', url: 'https://dainikaayam.com' },
+      { label: 'The Strategic Folio Editorial Policy', url: 'https://dainikaayam.com' },
     ],
   },
   {
@@ -2481,11 +2481,11 @@ export const ARTICLES = [
     title: 'How UPI and Digital Payments Transformed Everyday Transactions in India',
     summary:
       'From neighborhood vegetable stalls to online services, a clear look at how India built a simple, real-time digital payment habit.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-21',
     readTime: '5 min read',
     image: '/images/upi-india.jpg',
-    imageCredit: 'Illustration: The Indian Dossier Editorial',
+    imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Until just a few years ago, sending money instantly required bank account numbers, IFSC codes, or carrying cash. Today, scanning a simple QR code or entering a mobile number completes a secure payment in seconds.',
       'The biggest strength of the Unified Payments Interface (UPI) is its simplicity and low cost. Multiple bank accounts can be linked inside a single app, making digital acceptance easy even for the smallest street vendor.',
@@ -2526,11 +2526,11 @@ export const ARTICLES = [
     title: 'How Inflation Quietly Affects Your Monthly Budget — and What You Can Track',
     summary:
       'A practical, jargon-free guide to understanding CPI inflation, interest rates, and why grocery bills often feel different from headline economic numbers.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-20',
     readTime: '5 min read',
     image: '/images/inflation.jpg',
-    imageCredit: 'Illustration: The Indian Dossier Editorial',
+    imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Inflation simply measures how quickly average prices rise over time. When headline inflation is reported at a certain percentage, it reflects a weighted basket of goods and services — including food, housing, fuel, healthcare, and education.',
       'That is why your personal experience can differ sharply from the national average. A household spending heavily on fresh vegetables or school fees may feel price changes far more strongly than someone whose biggest expense is a fixed-rate loan.',
@@ -2571,11 +2571,11 @@ export const ARTICLES = [
     title: 'What Is Artificial Intelligence — and How Everyday People Are Actually Using It',
     summary:
       'Without heavy technical jargon: how modern AI learns patterns, where it genuinely helps, and why human verification still matters.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-19',
     readTime: '4 min read',
     image: '/images/ai-basics.jpg',
-    imageCredit: 'Illustration: The Indian Dossier Editorial',
+    imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Artificial intelligence (AI) is everywhere in the news today. In plain terms, AI refers to computer systems trained on large amounts of data to recognize patterns and help with writing, translation, summarizing information, and answering questions.',
       'Its practical use is growing quickly across education, healthcare, agriculture, and small businesses — helping people understand tough topics in simple language, summarize documents, or communicate across languages.',
@@ -2615,11 +2615,11 @@ export const ARTICLES = [
     title: 'Five Quick Checks to Spot Misinformation Before You Share Anything Online',
     summary:
       'Old photos, cropped videos, and emotional captions spread faster than corrections. Here is a 60-second checklist anyone can use.',
-    author: 'The Indian Dossier Editorial',
+    author: 'The Strategic Folio Editorial',
     date: '2026-12-18',
     readTime: '3 min read',
     image: '/images/misinformation.jpg',
-    imageCredit: 'Illustration: The Indian Dossier Editorial',
+    imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Most false claims shared online are not sophisticated fakes — they are often old images given a new caption, short video clips taken out of context, or exaggerated headlines designed to trigger anger or fear.',
       'Before forwarding a viral message, pausing for sixty seconds usually reveals the truth. Check who originally published it, look for a date stamp, search the exact claim to see if independent outlets confirm it, and verify whether an official source has issued a statement.',

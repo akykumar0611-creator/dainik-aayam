@@ -1,6 +1,6 @@
-# The Indian Dossier (`dainikaayam.com`)
+# The Strategic Folio (`dainikaayam.com`)
 
-Hindi news aggregator with an English interface, designed for **$0/month hosting** on **Cloudflare Pages**.
+English-first independent digital journal (with instant Hindi reading view) publishing primary-source explainers on policy, geopolitics, India, and economy — designed for **$0/month hosting** on **Cloudflare Workers**.
 
 ## Project Structure
 - `src/App.jsx` — Main UI (English navigation, category tabs, search, saved bookmarks, dark/light mode)

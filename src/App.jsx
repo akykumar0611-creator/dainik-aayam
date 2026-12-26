@@ -296,29 +296,20 @@ export default function App() {
                 fill="none"
                 aria-hidden="true"
               >
-                <rect width="64" height="64" rx="10" fill="#0F172A" />
-                <rect
-                  x="4"
-                  y="4"
-                  width="56"
-                  height="56"
-                  rx="7"
-                  stroke="#991B1B"
-                  strokeWidth="1.5"
-                  strokeOpacity="0.45"
-                />
+                <rect width="64" height="64" fill="#0F172A" />
                 <text
                   x="32"
-                  y="42"
+                  y="39"
                   textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontFamily="Georgia, 'Playfair Display', serif"
+                  fill="#FAF9F6"
+                  fontFamily="'Playfair Display', 'Libre Baskerville', Georgia, serif"
                   fontSize="30"
                   fontWeight="700"
-                  letterSpacing="1.5"
+                  letterSpacing="1"
                 >
-                  ID
+                  SF
                 </text>
+                <rect x="18" y="46" width="28" height="3" fill="#991B1B" />
               </svg>
               <span className="mag-masthead-title">{SITE_CONFIG.wordmark}</span>
             </a>
@@ -380,7 +371,7 @@ export default function App() {
                 type="button"
                 className={`header-ai-btn ${aiOpen ? 'active' : ''}`}
                 onClick={() => setAiOpen((prev) => !prev)}
-                aria-label="Open The Indian Dossier AI"
+                aria-label="Open The Strategic Folio AI"
               >
                 <Sparkles size={13} />
                 <span>Ask AI</span>
@@ -770,9 +761,10 @@ export default function App() {
             ))}
           </div>
           <p className="footer-disclaimer">
-            {SITE_CONFIG.name} ({SITE_CONFIG.domain}) is an independent Hindi &amp;
-            English digital journal publishing original explainers, guides, and analysis
-            with cited public references. Contact{' '}
+            {SITE_CONFIG.name} ({SITE_CONFIG.domain}) is an English-first independent
+            digital journal (with an instant Hindi reading view) publishing
+            primary-source, sensation-free explainers on policy, geopolitics, India, and
+            economy. Contact{' '}
             <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>{' '}
             for feedback or corrections.
           </p>

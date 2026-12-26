@@ -66,22 +66,23 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
             <>
               <h3>About {name}</h3>
               <p>
-                <strong>{name}</strong> ({domain}) is an independent bilingual digital
-                journal dedicated to calm, structured, and multi-dimensional explainers on
-                India, public policy, the economy, international relations, law, science,
-                technology, and the environment.
+                <strong>{name}</strong> ({domain}) is an English-first independent digital
+                journal with an instant Hindi reading view, dedicated to calm,
+                primary-source, sensation-free explainers on policy, geopolitics, India,
+                and the economy.
               </p>
               <p>
-                We are <strong>not</strong> a breaking-news wire service or a news
-                aggregator that copies third-party articles. Every explainer published on{' '}
-                {domain} is written originally in clear, accessible language so students,
-                working professionals, and curious citizens can understand the full context
-                behind major issues—without noisy headlines or clickbait.
+                Every explainer published on {domain} is written originally from official
+                public documents—such as Press Information Bureau (PIB) releases, United
+                Nations reports, parliamentary records, judicial filings, and official
+                notifications—so students, working professionals, and curious citizens can
+                understand the full context without noisy headlines or clickbait.
               </p>
               <ul>
                 <li>
-                  <strong>Bilingual Access:</strong> Every article defaults to English (EN)
-                  and can be switched instantly to Hindi (HI) inside the reader.
+                  <strong>English-First with Hindi Reading View:</strong> Every article
+                  defaults to English (EN) and can be switched instantly to Hindi (HI)
+                  inside the reader.
                 </li>
                 <li>
                   <strong>Editorial Independence:</strong> {name} is not affiliated with,
@@ -90,7 +91,8 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 </li>
                 <li>
                   <strong>Format:</strong> Original background explainers, timelines, key
-                  takeaways, discussion questions, and official public references.
+                  takeaways, discussion questions, and official public references (PIB,
+                  UN, and official notifications).
                 </li>
                 <li>
                   <strong>Reader Experience:</strong> Clean, distraction-free layout with
@@ -352,8 +354,8 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   <strong>Publication:</strong> {name} ({domain})
                 </p>
                 <p>
-                  <strong>Nature of Publication:</strong> Independent Bilingual Digital
-                  Journal (English &amp; Hindi)
+                  <strong>Nature of Publication:</strong> English-First Independent Digital
+                  Journal (with Hindi Reading View)
                 </p>
                 <p>
                   <strong>Owner &amp; Grievance Officer:</strong> {SITE_CONFIG.owner} (

@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
-  name: 'The Indian Dossier',
-  wordmark: 'THE INDIAN DOSSIER',
-  tagline: 'Deep Context on India, Policy & the World.',
-  taglineHi: 'भारत, नीति और विश्व का गहन विश्लेषण।',
+  name: 'The Strategic Folio',
+  wordmark: 'THE STRATEGIC FOLIO',
+  tagline: 'Independent Journal on Policy, Geopolitics, India & Economy.',
+  taglineHi: 'नीति, भू-राजनीति, भारत और अर्थव्यवस्था पर स्वतंत्र विश्लेषण।',
   domain: 'dainikaayam.com',
   contactEmail: 'contact@dainikaayam.com',
   owner: 'Akhil Kumar',
