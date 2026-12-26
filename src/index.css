@@ -2542,3 +2542,107 @@ body {
   font-size: 1.19rem;
   line-height: 1.88;
 }
+
+/* =====================================================================
+   End-of-Article Share Summary Strip
+   ===================================================================== */
+
+.reader-share-strip {
+  margin: 26px 0 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reader-share-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.reader-share-sub {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.reader-share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.reader-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.reader-share-btn:hover {
+  border-color: var(--text);
+  background: var(--surface-hover);
+}
+
+.reader-share-btn.wa:hover {
+  border-color: #15803d;
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.reader-share-btn.tg:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+  background: #f0f9ff;
+}
+
+.reader-share-btn.x:hover {
+  border-color: #0F172A;
+  color: #0F172A;
+  background: #f1f5f9;
+}
+
+[data-theme='dark'] .reader-share-btn.wa:hover {
+  background: #102619;
+  color: #4ade80;
+  border-color: #4ade80;
+}
+
+[data-theme='dark'] .reader-share-btn.tg:hover {
+  background: #0c2233;
+  color: #38bdf8;
+  border-color: #38bdf8;
+}
+
+[data-theme='dark'] .reader-share-btn.x:hover {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.reader-share-btn.copied {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}

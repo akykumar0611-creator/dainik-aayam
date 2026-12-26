@@ -8,10 +8,32 @@ function getArticleUrl(article) {
   return `https://${SITE_CONFIG.domain}/?article=${encodeURIComponent(article.id)}`;
 }
 
-function buildShareUrl(article, titleOverride) {
+function buildShareSummaryText(article, titleOverride, summaryOverride) {
   const url = getArticleUrl(article);
-  const text = `${titleOverride || article.title}\n\nRead on ${SITE_CONFIG.name}: ${url}`;
+  const title = titleOverride || article.title;
+  const summary = summaryOverride || article.summary || '';
+  return summary
+    ? `${title}\n\n${summary}\n\nRead on ${SITE_CONFIG.name}: ${url}`
+    : `${title}\n\nRead on ${SITE_CONFIG.name}: ${url}`;
+}
+
+function buildShareUrl(article, titleOverride, summaryOverride) {
+  const text = buildShareSummaryText(article, titleOverride, summaryOverride);
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+function buildTelegramShareUrl(article, titleOverride, summaryOverride) {
+  const url = getArticleUrl(article);
+  const title = titleOverride || article.title;
+  const summary = summaryOverride || article.summary || '';
+  const text = summary ? `${title}\n\n${summary}` : title;
+  return `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+}
+
+function buildXShareUrl(article, titleOverride) {
+  const url = getArticleUrl(article);
+  const title = titleOverride || article.title;
+  return `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
 }
 
 function readCachedTranslation(articleId, targetLang) {
@@ -181,6 +203,17 @@ export default function ArticleReaderModal({ article, preferredLang = 'en', onCl
       await navigator.clipboard.writeText(getArticleUrl(article));
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const copySummary = async () => {
+    try {
+      const text = buildShareSummaryText(article, displayContent.title, displayContent.summary);
+      await navigator.clipboard.writeText(text);
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 1800);
     } catch {
       // ignore clipboard errors
     }
@@ -381,6 +414,66 @@ export default function ArticleReaderModal({ article, preferredLang = 'en', onCl
             </div>
           </>
         )}
+
+        <section
+          className="reader-share-strip"
+          aria-label={viewLang === 'hi' ? 'यह लेख साझा करें' : 'Share this explainer'}
+        >
+          <div>
+            <span className="reader-share-label">
+              {viewLang === 'hi' ? 'यह लेख उपयोगी लगा? साझा करें' : 'Found this useful? Share it'}
+            </span>
+            <span className="reader-share-sub">
+              {viewLang === 'hi'
+                ? 'दोस्तों या अध्ययन समूहों के साथ संक्षिप्त सार भेजें'
+                : 'Send the summary and link to friends or study groups'}
+            </span>
+          </div>
+          <div className="reader-share-buttons">
+            <a
+              href={buildShareUrl(article, displayContent.title, displayContent.summary)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="reader-share-btn wa"
+            >
+              <Share2 size={13} />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href={buildTelegramShareUrl(article, displayContent.title, displayContent.summary)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="reader-share-btn tg"
+            >
+              <Share2 size={13} />
+              <span>Telegram</span>
+            </a>
+            <a
+              href={buildXShareUrl(article, displayContent.title)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="reader-share-btn x"
+            >
+              <span>𝕏 Post</span>
+            </a>
+            <button
+              type="button"
+              className={`reader-share-btn ${copiedSummary ? 'copied' : ''}`}
+              onClick={copySummary}
+            >
+              {copiedSummary ? <Check size={13} /> : <Link2 size={13} />}
+              <span>
+                {copiedSummary
+                  ? viewLang === 'hi'
+                    ? 'कॉपी हुआ'
+                    : 'Copied'
+                  : viewLang === 'hi'
+                    ? 'सार कॉपी करें'
+                    : 'Copy Summary'}
+              </span>
+            </button>
+          </div>
+        </section>
 
         {Array.isArray(article.sources) && article.sources.length > 0 && (
           <footer className="reader-sources">
