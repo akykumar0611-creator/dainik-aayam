@@ -155,8 +155,8 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 </li>
                 <li>
                   <strong>Original Writing:</strong> All analysis is researched and
-                  drafted independently in our own words. We do not aggregate, rewrite,
-                  or reproduce news-agency dispatches or third-party reporting.
+                  drafted independently in our own words rather than reproducing
+                  third-party news reporting.
                 </li>
                 <li>
                   <strong>Proposals vs. Enacted Law:</strong> Draft bills, policy
@@ -173,10 +173,9 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   so readers can form independent conclusions.
                 </li>
                 <li>
-                  <strong>Editorial Imagery:</strong> Visuals marked{' '}
-                  <em>Editorial Photo</em> or <em>Illustration</em> are created strictly
-                  for conceptual context and are never represented as eyewitness press
-                  photographs of specific events.
+                  <strong>Editorial Imagery:</strong> Cover visuals are illustrative
+                  editorial images created strictly for conceptual context and are not
+                  presented as eyewitness press photographs of specific events.
                 </li>
                 <li>
                   <strong>AI Assistant Disclosure:</strong> The optional <em>Ask AI</em>{' '}
@@ -350,7 +349,7 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   and data points across geopolitics, economics, policy, trade,
                   technology, security, and energy are published solely for general
                   awareness and educational understanding. Nothing on this site
-                  constitutes legal, tax, financial, investment, medical, or professional
+                  constitutes legal, tax, financial, investment, or professional
                   advice.
                 </li>
                 <li>
@@ -411,8 +410,8 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   Economy (English)
                 </p>
                 <p>
-                  <strong>Owner &amp; Grievance Officer:</strong> {SITE_CONFIG.owner} (
-                  {SITE_CONFIG.ownerRole})
+                  <strong>Grievance Officer:</strong> {SITE_CONFIG.owner} · Owner &amp;
+                  Editor
                 </p>
                 <p>
                   <strong>Location:</strong> {SITE_CONFIG.location}
