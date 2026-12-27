@@ -1,8 +1,7 @@
 export const SITE_CONFIG = {
   name: 'The Strategic Folio',
   wordmark: 'THE STRATEGIC FOLIO',
-  tagline: 'Independent Journal on Policy, Geopolitics, India & Economy.',
-  taglineHi: 'नीति, भू-राजनीति, भारत और अर्थव्यवस्था पर स्वतंत्र विश्लेषण।',
+  tagline: 'Independent Journal on Policy, Geopolitics & Economy.',
   domain: 'strategicfolio.com',
   contactEmail: 'contact@strategicfolio.com',
   owner: 'Akhil Kumar',
@@ -10,19 +9,21 @@ export const SITE_CONFIG = {
   location: 'Rewari, Haryana, India',
 };
 
-export const LANGUAGES = [
-  { id: 'en', label: 'EN' },
-  { id: 'hi', label: 'HI' },
+export const GLOBAL_TOPICS = [
+  { id: 'geopolitics', label: 'Geopolitics & International Relations', shortLabel: 'Geopolitics & IR' },
+  { id: 'economy', label: 'Global Economy & Finance', shortLabel: 'Global Economy' },
+  { id: 'policy', label: 'Policy & Governance', shortLabel: 'Policy & Governance' },
+  { id: 'trade', label: 'Trade & Investment', shortLabel: 'Trade & Investment' },
+  { id: 'technology', label: 'Technology & Strategic Industries', shortLabel: 'Tech & Industry' },
+  { id: 'security', label: 'Security & Energy', shortLabel: 'Security & Energy' },
 ];
 
 export const TOPIC_LABELS = {
-  all: { en: 'All', hi: 'सभी' },
-  geopolitics: { en: 'Geopolitics', hi: 'भू-राजनीति' },
-  economy: { en: 'Economy', hi: 'अर्थव्यवस्था' },
-  policy: { en: 'Policy & Law', hi: 'नीति और कानून' },
-  india: { en: 'India', hi: 'भारत' },
-  tech: { en: 'Tech', hi: 'तकनीक' },
-  environment: { en: 'Environment', hi: 'पर्यावरण' },
-  world: { en: 'World', hi: 'विश्व' },
-  explainers: { en: 'Explainers', hi: 'विश्लेषण' },
+  all: 'All',
+  geopolitics: 'Geopolitics & International Relations',
+  economy: 'Global Economy & Finance',
+  policy: 'Policy & Governance',
+  trade: 'Trade & Investment',
+  technology: 'Technology & Strategic Industries',
+  security: 'Security & Energy',
 };

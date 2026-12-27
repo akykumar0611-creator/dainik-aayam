@@ -66,37 +66,38 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
             <>
               <h3>About {name}</h3>
               <p>
-                <strong>{name}</strong> ({domain}) is an English-first independent digital
-                journal with an instant Hindi reading view, dedicated to calm,
-                primary-source, sensation-free explainers on policy, geopolitics, India,
-                and the economy.
+                <strong>{name}</strong> ({domain}) is an independent, English-language
+                global strategic explainer journal publishing research-based,
+                non-partisan analysis across geopolitics, international relations, global
+                economics, public policy, trade, technology, security and energy.
               </p>
               <p>
-                Every explainer published on {domain} is written originally from official
-                public documents—such as Press Information Bureau (PIB) releases, United
-                Nations reports, parliamentary records, judicial filings, and official
-                notifications—so students, working professionals, and curious citizens can
-                understand the full context without noisy headlines or clickbait.
+                Our coverage examines strategic developments worldwide—including the United
+                States, China, the European Union, the United Kingdom, Russia, the Middle
+                East, the Asia-Pacific, Africa, Latin America and India—grounded in
+                official primary sources, multilateral institutions and factual research
+                rather than breaking-news noise.
               </p>
               <ul>
                 <li>
-                  <strong>English-First with Hindi Reading View:</strong> Every article
-                  defaults to English (EN) and can be switched instantly to Hindi (HI)
-                  inside the reader.
+                  <strong>Six Core Categories:</strong> Geopolitics &amp; International
+                  Relations, Global Economy &amp; Finance, Policy &amp; Governance, Trade
+                  &amp; Investment, Technology &amp; Strategic Industries, and Security
+                  &amp; Energy.
                 </li>
                 <li>
                   <strong>Editorial Independence:</strong> {name} is not affiliated with,
-                  endorsed by, or run on behalf of any government ministry, political
-                  party, regulatory body, or examination commission.
+                  endorsed by, or run on behalf of any government, political party,
+                  regulatory body or multilateral institution.
                 </li>
                 <li>
-                  <strong>Format:</strong> Original background explainers, timelines, key
-                  takeaways, discussion questions, and official public references (PIB,
-                  UN, and official notifications).
+                  <strong>Format:</strong> Structured explainers covering background,
+                  institutional mechanics, economic and geopolitical implications, key
+                  takeaways, discussion questions and verifiable public references.
                 </li>
                 <li>
-                  <strong>Reader Experience:</strong> Clean, distraction-free layout with
-                  no mandatory login or reader account required.
+                  <strong>Reader Experience:</strong> Clean, distraction-free English
+                  reading experience with no mandatory login or reader account required.
                 </li>
               </ul>
             </>
@@ -137,11 +138,9 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   presented as eyewitness press photographs of specific news events.
                 </li>
                 <li>
-                  <strong>English / Hindi Reading Option:</strong> Built-in Hindi
-                  translations are provided for major articles. Where a manual translation
-                  is not yet available, our optional AI translator creates a reading
-                  version on demand. Please refer to the original article text for exact
-                  wording, legal terms, and figures.
+                  <strong>Language &amp; Standards:</strong> All articles and interface
+                  elements are published in clear, internationally accessible English with
+                  consistent factual and editorial standards.
                 </li>
                 <li>
                   <strong>Corrections Policy:</strong> If you notice a factual error,
@@ -234,9 +233,8 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 </li>
                 <li>
                   <strong>Browser Local Storage:</strong> Saved bookmarks, theme
-                  (light/dark), reading text size (A-/A+), language preference (EN/HI),
-                  and cached translations are stored locally in your own browser. We do
-                  not store this data in a central user database.
+                  (light/dark) and reading text size (A-/A+) are stored locally in your
+                  own browser. We do not store this data in a central user database.
                 </li>
                 <li>
                   <strong>Advertising &amp; Cookies:</strong> To support free, independent
@@ -270,10 +268,10 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 </li>
                 <li>
                   <strong>Optional AI Features:</strong> If you voluntarily use{' '}
-                  <em>Ask AI</em> or the on-demand <em>EN / HI</em> translator, your
-                  question and relevant article text are processed by Cloudflare Workers AI
-                  to generate a response. Please do not enter sensitive personal,
-                  financial, legal, or confidential information into the chat.
+                  <em>Ask AI</em>, your question and relevant article text are processed
+                  by Cloudflare Workers AI to generate a response. Please do not enter
+                  sensitive personal, financial, legal, or confidential information into
+                  the chat.
                 </li>
                 <li>
                   <strong>Communications &amp; Data Rights:</strong> If you email us for
@@ -354,8 +352,8 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   <strong>Publication:</strong> {name} ({domain})
                 </p>
                 <p>
-                  <strong>Nature of Publication:</strong> English-First Independent Digital
-                  Journal (with Hindi Reading View)
+                  <strong>Nature of Publication:</strong> Independent Global Strategic
+                  Explainer Journal (English)
                 </p>
                 <p>
                   <strong>Owner &amp; Grievance Officer:</strong> {SITE_CONFIG.owner} (

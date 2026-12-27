@@ -10,7 +10,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { LANGUAGES, SITE_CONFIG, TOPIC_LABELS } from './data/siteConfig.js';
+import { GLOBAL_TOPICS, SITE_CONFIG, TOPIC_LABELS } from './data/siteConfig.js';
 import { ARTICLES } from './data/articles.js';
 import LegalModal, { LEGAL_TABS } from './components/LegalModal.jsx';
 import ArticleReaderModal from './components/ArticleReaderModal.jsx';
@@ -18,7 +18,6 @@ import NewsChatbot from './components/NewsChatbot.jsx';
 
 const STORAGE_BOOKMARKS = 'dainik_aayam_saved_articles';
 const STORAGE_THEME = 'dainik_aayam_theme';
-const STORAGE_LANG = 'dainik_aayam_lang_filter';
 
 function readStorage(key, fallback) {
   if (typeof window === 'undefined') return fallback;
@@ -32,7 +31,7 @@ function readStorage(key, fallback) {
 
 function getFormattedDate() {
   try {
-    return new Intl.DateTimeFormat('en-IN', {
+    return new Intl.DateTimeFormat('en-GB', {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
@@ -52,24 +51,11 @@ function buildWhatsAppUrl(article) {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
-function getDisplayArticle(article, lang) {
-  if (lang === 'hi' && article.translations?.hi) {
-    return {
-      title: article.translations.hi.title || article.title,
-      summary: article.translations.hi.summary || article.summary,
-    };
-  }
-  return {
-    title: article.title,
-    summary: article.summary,
-  };
-}
-
 function formatShortDate(isoDate) {
   if (!isoDate) return '';
   try {
     const [y, m, d] = isoDate.split('-').map(Number);
-    return new Intl.DateTimeFormat('en-IN', {
+    return new Intl.DateTimeFormat('en-GB', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -95,12 +81,6 @@ export default function App() {
   const [copiedId, setCopiedId] = useState(null);
   const [aiOpen, setAiOpen] = useState(false);
 
-  const [langFilter, setLangFilter] = useState(() => {
-    if (typeof window === 'undefined') return 'en';
-    const saved = localStorage.getItem(STORAGE_LANG);
-    return saved === 'hi' ? 'hi' : 'en';
-  });
-
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'light';
     return localStorage.getItem(STORAGE_THEME) || 'light';
@@ -112,10 +92,6 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem(STORAGE_THEME, theme);
   }, [theme]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_LANG, langFilter);
-  }, [langFilter]);
 
   useEffect(() => {
     try {
@@ -202,14 +178,12 @@ export default function App() {
       if (!art.topic) continue;
       counts.set(art.topic, (counts.get(art.topic) || 0) + 1);
     }
-    return Array.from(counts.entries())
-      .sort((a, b) => b[1] - a[1])
-      .map(([id, count]) => ({
-        id,
-        count,
-        labelEn: TOPIC_LABELS[id]?.en || id,
-        labelHi: TOPIC_LABELS[id]?.hi || id,
-      }));
+    return GLOBAL_TOPICS.map((t) => ({
+      id: t.id,
+      label: t.label,
+      shortLabel: t.shortLabel,
+      count: counts.get(t.id) || 0,
+    })).filter((t) => t.count > 0);
   }, []);
 
   const visibleArticles = useMemo(() => {
@@ -226,13 +200,12 @@ export default function App() {
     const q = searchQuery.trim().toLowerCase();
     if (q) {
       list = list.filter((a) => {
-        const hi = a.translations?.hi;
+        const topicLabel = (TOPIC_LABELS[a.topic] || '').toLowerCase();
         return (
           a.title.toLowerCase().includes(q) ||
           a.summary.toLowerCase().includes(q) ||
           a.tag.toLowerCase().includes(q) ||
-          (hi?.title && hi.title.toLowerCase().includes(q)) ||
-          (hi?.summary && hi.summary.toLowerCase().includes(q))
+          topicLabel.includes(q)
         );
       });
     }
@@ -253,26 +226,20 @@ export default function App() {
   const gridArticles = showHero ? visibleArticles.slice(4) : visibleArticles;
 
   const sectionTitle = showSaved
-    ? langFilter === 'hi'
-      ? 'सहेजे गए लेख'
-      : 'Saved Articles'
+    ? 'Saved Articles'
     : dateFilter !== 'all'
-      ? langFilter === 'hi'
-        ? `संस्करण · ${formatShortDate(dateFilter)}`
-        : `Edition · ${formatShortDate(dateFilter)}`
+      ? `Edition · ${formatShortDate(dateFilter)}`
       : topic === 'all'
-        ? langFilter === 'hi'
-          ? 'ताज़ा लेख'
-          : 'Latest Articles'
-        : visibleArticles[0]?.tag || topic;
+        ? 'Latest Explainers'
+        : TOPIC_LABELS[topic] || topic;
 
   return (
     <>
       <header className="site-header">
         <div className="mag-dateline">
           <div className="container mag-dateline-inner">
-            <span>{todayDate || 'Independent Edition'}</span>
-            <span>English &amp; Hindi · {SITE_CONFIG.domain}</span>
+            <span>{todayDate || 'Global Edition'}</span>
+            <span>Global Edition · {SITE_CONFIG.domain}</span>
           </div>
         </div>
 
@@ -313,9 +280,7 @@ export default function App() {
               </svg>
               <span className="mag-masthead-title">{SITE_CONFIG.wordmark}</span>
             </a>
-            <p className={`mag-masthead-tagline ${langFilter === 'hi' ? 'hindi-text' : ''}`}>
-              {langFilter === 'hi' ? SITE_CONFIG.taglineHi : SITE_CONFIG.tagline}
-            </p>
+            <p className="mag-masthead-tagline">{SITE_CONFIG.tagline}</p>
           </div>
 
           <div className="mag-utility-bar">
@@ -325,7 +290,7 @@ export default function App() {
                 <input
                   type="search"
                   className="search-input"
-                  placeholder={langFilter === 'hi' ? 'लेख खोजें...' : 'Search articles...'}
+                  placeholder="Search articles..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   aria-label="Search articles"
@@ -341,11 +306,9 @@ export default function App() {
                     setShowSaved(false);
                     setDateFilter(e.target.value);
                   }}
-                  aria-label={langFilter === 'hi' ? 'तिथि से फ़िल्टर करें' : 'Filter by date'}
+                  aria-label="Filter by date"
                 >
-                  <option value="all">
-                    {langFilter === 'hi' ? `सभी तिथियाँ (${ARTICLES.length})` : `All dates (${ARTICLES.length})`}
-                  </option>
+                  <option value="all">All dates ({ARTICLES.length})</option>
                   {availableDates.map((d) => (
                     <option key={d.date} value={d.date}>
                       {d.label} ({d.count})
@@ -391,22 +354,6 @@ export default function App() {
                 </button>
               )}
 
-              <div className="edition-switch" role="group" aria-label="Language filter">
-                {LANGUAGES.map((lang) => (
-                  <button
-                    key={lang.id}
-                    type="button"
-                    className={`edition-btn ${langFilter === lang.id ? 'active' : ''}`}
-                    onClick={() => {
-                      setShowSaved(false);
-                      setLangFilter(lang.id);
-                    }}
-                  >
-                    {lang.label}
-                  </button>
-                ))}
-              </div>
-
               <button
                 type="button"
                 className={`icon-btn ${showSaved ? 'active' : ''}`}
@@ -431,7 +378,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="topic-bar" aria-label={langFilter === 'hi' ? 'विषय चुनें' : 'Browse topics'}>
+          <nav className="topic-bar" aria-label="Editorial categories">
             <button
               type="button"
               className={`topic-pill ${!showSaved && topic === 'all' ? 'active' : ''}`}
@@ -440,7 +387,7 @@ export default function App() {
                 setTopic('all');
               }}
             >
-              <span>{langFilter === 'hi' ? TOPIC_LABELS.all.hi : TOPIC_LABELS.all.en}</span>
+              <span>All</span>
               <span className="topic-pill-count">{ARTICLES.length}</span>
             </button>
             {availableTopics.map((t) => (
@@ -448,12 +395,13 @@ export default function App() {
                 key={t.id}
                 type="button"
                 className={`topic-pill ${!showSaved && topic === t.id ? 'active' : ''}`}
+                title={t.label}
                 onClick={() => {
                   setShowSaved(false);
                   setTopic(t.id);
                 }}
               >
-                <span>{langFilter === 'hi' ? t.labelHi : t.labelEn}</span>
+                <span>{t.shortLabel}</span>
                 <span className="topic-pill-count">{t.count}</span>
               </button>
             ))}
@@ -462,10 +410,8 @@ export default function App() {
       </header>
 
       <main className="container main-content">
-        {/* Hero Feature Article + Featured Reads */}
-        {showHero && leadArticle && (() => {
-          const leadView = getDisplayArticle(leadArticle, langFilter);
-          return (
+        {/* Hero Feature Article + Editor's Picks */}
+        {showHero && leadArticle && (
           <section className="hero-section" aria-label="Featured article">
             <article className="hero-lead">
               <div>
@@ -474,35 +420,32 @@ export default function App() {
                     type="button"
                     className="media-btn"
                     onClick={() => openArticle(leadArticle)}
-                    aria-label={leadView.title}
+                    aria-label={leadArticle.title}
                   >
                     <img
                       src={leadArticle.image}
-                      alt={leadView.title}
+                      alt={leadArticle.title}
                       className="hero-img"
                       loading="eager"
                     />
                   </button>
                 )}
                 <div className="hero-kicker">
-                  <span>{leadArticle.tag}</span>
-                  <span className="hero-kicker-muted">
-                    · {langFilter === 'hi' ? 'हिंदी' : 'English'} ·{' '}
-                    {leadArticle.readTime}
-                  </span>
+                  <span>{TOPIC_LABELS[leadArticle.topic] || leadArticle.tag}</span>
+                  <span className="hero-kicker-muted">· {leadArticle.readTime}</span>
                 </div>
 
-                <h1 className="hero-headline hindi-text">
+                <h1 className="hero-headline">
                   <button
                     type="button"
                     className="original-title-btn"
                     onClick={() => openArticle(leadArticle)}
                   >
-                    {leadView.title}
+                    {leadArticle.title}
                   </button>
                 </h1>
 
-                <p className="hero-summary hindi-text">{leadView.summary}</p>
+                <p className="hero-summary">{leadArticle.summary}</p>
               </div>
 
               <div className="card-footer">
@@ -511,7 +454,7 @@ export default function App() {
                   className="read-link original-read-btn"
                   onClick={() => openArticle(leadArticle)}
                 >
-                  {langFilter === 'hi' ? 'पूरा लेख पढ़ें →' : 'Read full article →'}
+                  Read full explainer →
                 </button>
 
                 <div className="card-actions">
@@ -549,27 +492,23 @@ export default function App() {
 
             {sidePicks.length > 0 && (
               <aside className="hero-side" aria-label="Editor's picks">
-                <div className="hero-side-label">
-                  {langFilter === 'hi' ? 'प्रमुख लेख' : "Editor's Picks"}
-                </div>
-                {sidePicks.map((item, idx) => {
-                  const itemView = getDisplayArticle(item, langFilter);
-                  return (
+                <div className="hero-side-label">Editor&apos;s Picks</div>
+                {sidePicks.map((item, idx) => (
                   <article key={item.id} className="hero-side-item mag-side-row">
                     <div className="mag-side-text">
                       <div className="hero-side-meta">
                         <span className="mag-side-num">0{idx + 1}</span>
-                        <span>{item.tag}</span>
+                        <span>{TOPIC_LABELS[item.topic] || item.tag}</span>
                         <span>·</span>
                         <span>{item.readTime}</span>
                       </div>
-                      <h2 className="hero-side-title hindi-text">
+                      <h2 className="hero-side-title">
                         <button
                           type="button"
                           className="original-title-btn"
                           onClick={() => openArticle(item)}
                         >
-                          {itemView.title}
+                          {item.title}
                         </button>
                       </h2>
                     </div>
@@ -578,35 +517,29 @@ export default function App() {
                         type="button"
                         className="mag-side-thumb-btn"
                         onClick={() => openArticle(item)}
-                        aria-label={itemView.title}
+                        aria-label={item.title}
                       >
                         <img
                           src={item.image}
-                          alt={itemView.title}
+                          alt={item.title}
                           className="mag-side-thumb"
                           loading="eager"
                         />
                       </button>
                     )}
                   </article>
-                  );
-                })}
+                ))}
               </aside>
             )}
           </section>
-          );
-        })()}
+        )}
 
         {/* Section Header */}
         {(gridArticles.length > 0 || !showHero) && (
           <div className="meta-bar">
             <div className="meta-left">
               <h2 className="meta-title">
-                {showHero
-                  ? langFilter === 'hi'
-                    ? 'अन्य लेख'
-                    : `More from ${SITE_CONFIG.name}`
-                  : sectionTitle}
+                {showHero ? `More from ${SITE_CONFIG.name}` : sectionTitle}
               </h2>
               <span className="meta-status">
                 {(showHero ? gridArticles : visibleArticles).length}{' '}
@@ -615,13 +548,14 @@ export default function App() {
                   : 'articles'}
               </span>
             </div>
-            {(searchQuery || topic !== 'all') && !showSaved && (
+            {(searchQuery || topic !== 'all' || dateFilter !== 'all') && !showSaved && (
               <button
                 type="button"
                 className="clear-filter-btn"
                 onClick={() => {
                   setSearchQuery('');
                   setTopic('all');
+                  setDateFilter('all');
                 }}
               >
                 Reset filters ×
@@ -637,14 +571,13 @@ export default function App() {
             <p>
               {showSaved
                 ? 'Click the bookmark icon on any article to save it for later reading.'
-                : 'Try clearing your search or switching back to English.'}
+                : 'Try clearing your search or selecting a different category.'}
             </p>
           </div>
         ) : (
           <section className="news-grid" aria-label="Published articles">
             {gridArticles.map((article) => {
               const isSaved = savedSet.has(article.id);
-              const artView = getDisplayArticle(article, langFilter);
               return (
                 <article key={article.id} className="news-card">
                   <div>
@@ -653,11 +586,11 @@ export default function App() {
                         type="button"
                         className="media-btn"
                         onClick={() => openArticle(article)}
-                        aria-label={artView.title}
+                        aria-label={article.title}
                       >
                         <img
                           src={article.image}
-                          alt={artView.title}
+                          alt={article.title}
                           className="article-card-img"
                           loading="lazy"
                         />
@@ -665,25 +598,24 @@ export default function App() {
                     )}
                     <div className="card-top">
                       <div className="card-badges">
-                        <span className="source-badge">{article.tag}</span>
-                        <span className="coverage-badge">
-                          · {langFilter === 'hi' ? 'हिंदी' : 'EN / HI'}
+                        <span className="source-badge">
+                          {TOPIC_LABELS[article.topic] || article.tag}
                         </span>
                       </div>
                       <span className="time-label">{article.readTime}</span>
                     </div>
 
-                    <h3 className="card-headline hindi-text">
+                    <h3 className="card-headline">
                       <button
                         type="button"
                         className="original-title-btn"
                         onClick={() => openArticle(article)}
                       >
-                        {artView.title}
+                        {article.title}
                       </button>
                     </h3>
 
-                    <p className="card-summary hindi-text">{artView.summary}</p>
+                    <p className="card-summary">{article.summary}</p>
                   </div>
 
                   <div className="card-footer">
@@ -692,7 +624,7 @@ export default function App() {
                       className="read-link original-read-btn"
                       onClick={() => openArticle(article)}
                     >
-                      {langFilter === 'hi' ? 'लेख पढ़ें →' : 'Read article →'}
+                      Read article →
                     </button>
 
                     <div className="card-actions">
@@ -739,8 +671,9 @@ export default function App() {
             &ldquo;Fewer stories, deeper clarity.&rdquo;
           </p>
           <p className="mag-manifesto-sub">
-            Every article on {SITE_CONFIG.name} is independent, cites primary public
-            references, and can be read in both English and Hindi.
+            {SITE_CONFIG.name} is an independent global journal publishing research-based
+            explainers on geopolitics, economics, public policy, trade, technology,
+            security and energy—citing verifiable public sources.
           </p>
         </div>
       </section>
@@ -763,10 +696,9 @@ export default function App() {
             ))}
           </div>
           <p className="footer-disclaimer">
-            {SITE_CONFIG.name} ({SITE_CONFIG.domain}) is an English-first independent
-            digital journal (with an instant Hindi reading view) publishing
-            primary-source, sensation-free explainers on policy, geopolitics, India, and
-            economy. Contact{' '}
+            {SITE_CONFIG.name} ({SITE_CONFIG.domain}) is an independent, English-language
+            global journal publishing research-based explainers on policy, geopolitics,
+            economy, trade, technology, security and energy. Contact{' '}
             <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>{' '}
             for feedback or corrections.
           </p>
@@ -781,14 +713,12 @@ export default function App() {
 
       <ArticleReaderModal
         article={activeArticle}
-        preferredLang={langFilter}
         onClose={closeArticle}
       />
 
       <NewsChatbot
         articles={ARTICLES}
         activeArticle={activeArticle}
-        preferredLang={langFilter}
         isOpen={aiOpen}
         onToggle={setAiOpen}
         onOpenArticle={openArticle}

@@ -1,43 +1,37 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, RotateCcw, Send, Sparkles, X } from 'lucide-react';
+import { TOPIC_LABELS } from '../data/siteConfig.js';
 
-function getWelcomeMessage(preferredLang, activeArticle) {
+function getWelcomeMessage(activeArticle) {
   if (activeArticle) {
-    return preferredLang === 'hi'
-      ? `मैं अभी "${activeArticle.translations?.hi?.title || activeArticle.title}" पढ़ रहा हूँ। इससे जुड़ा कोई भी सवाल पूछें!`
-      : `I'm reading "${activeArticle.title}" with you. Ask me for key facts, a quick summary, or a Hindi explanation!`;
+    return `I'm reading "${activeArticle.title}" with you. Ask me for key takeaways, policy context, historical background, or global implications.`;
   }
-  return preferredLang === 'hi'
-    ? 'नमस्ते! द स्ट्रैटेजिक फोलियो (The Strategic Folio) के लेखों या किसी भी सामान्य विषय पर सवाल पूछें — हिंदी या अंग्रेज़ी में।'
-    : 'Hi! Ask me anything — our published articles, Indian polity, economy, science, tech, or general knowledge. I reply in crisp English (or Hindi if you ask in Hindi).';
+  return 'Welcome! Ask me anything about our published explainers, geopolitics, international relations, global economics, trade, policy, technology, security, or energy.';
 }
 
-function getQuickPrompts(preferredLang, activeArticle) {
+function getQuickPrompts(activeArticle) {
   if (activeArticle) {
-    return preferredLang === 'hi'
-      ? ['इस लेख का विस्तृत सार बताओ', 'मुख्य तथ्य और आँकड़े क्या हैं?', 'Explain this simply in English']
-      : ['Detailed summary', 'Key facts & numbers', 'Explain this in Hindi'];
+    return ['Detailed summary', 'Key facts & figures', 'Global implications'];
   }
-  return preferredLang === 'hi'
-    ? ['आज के प्रमुख लेखों का सार बताओ', 'होर्मुज संकट का भारत पर असर?', 'PSU बैंकों में 49% FDI बिल समझाओ']
-    : ["Summarize today's explainers", 'Hormuz crisis impact on India?', 'Explain the 49% PSU bank bill'];
+  return [
+    "Summarize today's explainers",
+    'India–EU FTA key takeaways?',
+    'Explain UN peacekeeping mandates',
+  ];
 }
 
 export default function NewsChatbot({
   articles = [],
   activeArticle = null,
-  preferredLang = 'en',
   isOpen,
   onToggle,
   onOpenArticle,
 }) {
   const [internalOpen, setInternalOpen] = useState(false);
-  const [hasOpenedOnce, setHasOpenedOnce] = useState(false);
   const open = typeof isOpen === 'boolean' ? isOpen : internalOpen;
 
   const setOpen = (next) => {
     const value = typeof next === 'function' ? next(open) : next;
-    if (value) setHasOpenedOnce(true);
     if (typeof onToggle === 'function') {
       onToggle(value);
     } else {
@@ -50,7 +44,7 @@ export default function NewsChatbot({
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: getWelcomeMessage(preferredLang, activeArticle),
+      content: getWelcomeMessage(activeArticle),
       suggestedIds: [],
     },
   ]);
@@ -67,7 +61,7 @@ export default function NewsChatbot({
     setMessages([
       {
         role: 'assistant',
-        content: getWelcomeMessage(preferredLang, activeArticle),
+        content: getWelcomeMessage(activeArticle),
         suggestedIds: [],
       },
     ]);
@@ -89,7 +83,7 @@ export default function NewsChatbot({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: text,
-          preferredLang,
+          preferredLang: 'en',
           activeArticleId: activeArticle?.id || null,
           history: messages.slice(1).slice(-12).map((m) => ({
             role: m.role,
@@ -128,12 +122,12 @@ export default function NewsChatbot({
     sendMessage(input);
   };
 
-  const prompts = getQuickPrompts(preferredLang, activeArticle);
+  const prompts = getQuickPrompts(activeArticle);
 
   return (
     <div className="chatbot-root">
       {open && (
-        <section className="chatbot-panel" aria-label="Ask AI reading assistant">
+        <section className="chatbot-panel" aria-label="Ask AI research assistant">
           <div className="chatbot-header">
             <div className="chatbot-title-wrap">
               <span className="chatbot-badge-icon">
@@ -143,8 +137,8 @@ export default function NewsChatbot({
                 <div className="chatbot-title">The Strategic Folio AI</div>
                 <div className="chatbot-subtitle">
                   {activeArticle
-                    ? `Reading: ${activeArticle.tag} · Full Archive (${articles.length})`
-                    : `Full Archive (${articles.length} Articles) · EN / HI`}
+                    ? `Reading: ${TOPIC_LABELS[activeArticle.topic] || activeArticle.tag}`
+                    : `Global Archive (${articles.length} Explainers)`}
                 </div>
               </div>
             </div>
@@ -179,78 +173,66 @@ export default function NewsChatbot({
                 : [];
               return (
                 <div key={idx} className={`chat-turn ${msg.role}`}>
-                  <div className={`chat-bubble hindi-text ${msg.role}`}>
-                    {msg.content}
-                  </div>
+                  <div className={`chat-bubble ${msg.role}`}>{msg.content}</div>
                   {msg.role === 'assistant' && suggestedArticles.length > 0 && onOpenArticle && (
                     <div className="chat-suggestions">
-                      {suggestedArticles.map((art) => {
-                        const displayTitle =
-                          preferredLang === 'hi' && art.translations?.hi?.title
-                            ? art.translations.hi.title
-                            : art.title;
-                        return (
-                          <button
-                            key={art.id}
-                            type="button"
-                            className="chat-suggest-link hindi-text"
-                            onClick={() => onOpenArticle(art)}
-                          >
-                            <span>{displayTitle}</span>
-                            <ArrowRight size={12} />
-                          </button>
-                        );
-                      })}
+                      {suggestedArticles.map((art) => (
+                        <button
+                          key={art.id}
+                          type="button"
+                          className="chat-suggest-link"
+                          onClick={() => onOpenArticle(art)}
+                        >
+                          <span>{art.title}</span>
+                          <ArrowRight size={12} />
+                        </button>
+                      ))}
                     </div>
                   )}
                 </div>
               );
             })}
             {loading && (
-              <div className="chat-bubble assistant typing">
-                <span className="typing-dots">Thinking</span>
+              <div className="chat-turn assistant">
+                <div className="chat-bubble assistant typing">Thinking…</div>
               </div>
             )}
             <div ref={endRef} />
           </div>
 
-          {messages.length <= 2 && (
-            <div className="chatbot-prompts">
-              {prompts.map((prompt) => (
+          {messages.length <= 2 && !loading && (
+            <div className="chatbot-quick-prompts">
+              {prompts.map((p) => (
                 <button
-                  key={prompt}
+                  key={p}
                   type="button"
-                  className="chat-prompt-chip hindi-text"
-                  onClick={() => sendMessage(prompt)}
-                  disabled={loading}
+                  className="chat-prompt-chip"
+                  onClick={() => sendMessage(p)}
                 >
-                  {prompt}
+                  {p}
                 </button>
               ))}
             </div>
           )}
 
-          <form className="chatbot-form" onSubmit={handleSubmit}>
+          <form className="chatbot-input-row" onSubmit={handleSubmit}>
             <input
               type="text"
-              className="chatbot-input hindi-text"
-              placeholder={
-                preferredLang === 'hi'
-                  ? 'हिंदी या अंग्रेज़ी में पूछें...'
-                  : 'Ask anything in English or Hindi...'
-              }
-              maxLength={1200}
+              className="chatbot-input"
+              placeholder="Ask about geopolitics, policy, or an article..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              maxLength={1200}
               disabled={loading}
+              aria-label="Ask AI question"
             />
             <button
               type="submit"
               className="chatbot-send"
-              disabled={loading || !input.trim()}
+              disabled={!input.trim() || loading}
               aria-label="Send message"
             >
-              <Send size={15} />
+              <Send size={14} />
             </button>
           </form>
         </section>
@@ -258,11 +240,11 @@ export default function NewsChatbot({
 
       <button
         type="button"
-        className={`chatbot-fab ${!open && !hasOpenedOnce ? 'pulse-ring' : ''}`}
+        className={`chatbot-fab ${open ? 'open' : ''}`}
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? 'Close Ask AI assistant' : 'Open Ask AI assistant'}
       >
-        {open ? <X size={17} /> : <Sparkles size={17} />}
+        {open ? <X size={18} /> : <Sparkles size={18} />}
         <span>{open ? 'Close' : 'Ask AI'}</span>
       </button>
     </div>

@@ -1,11 +1,10 @@
 // The Strategic Folio — Original In-Depth Articles (₹0/month, stored right in GitHub).
-// Every article defaults to English ('en'). Include translations.hi for instant Hindi switching
-// (otherwise the Article Reader uses Cloudflare Workers AI /api/translate automatically).
+// English-only global strategic explainer journal covering policy, geopolitics, economy, trade, tech, security & energy.
 
 export const ARTICLES = [
   {
     "id": "india-eu-fta-2026-explainer",
-    "topic": "geopolitics",
+    "topic": "trade",
     "language": "en",
     "tag": "Explainer · Trade & IR",
     "title": "India–EU Free Trade Agreement Explained: How Tariffs, Carbon Rules and Standards Work",
@@ -393,7 +392,7 @@ export const ARTICLES = [
   },
   {
     "id": "indian-railways-kavach-safety-explained",
-    "topic": "india",
+    "topic": "technology",
     "language": "en",
     "tag": "Explainer · Infrastructure",
     "title": "How Railway Safety Systems Work in India: Kavach, Signalling and Track Modernisation",
@@ -506,7 +505,7 @@ export const ARTICLES = [
   },
   {
     "id": "india-neighbourhood-first-nepal-security-explained",
-    "topic": "policy",
+    "topic": "geopolitics",
     "language": "en",
     "tag": "Explainer · Foreign Policy",
     "title": "India’s Open Border Diplomacy: How India and Nepal Manage Security, Trade and Water",
@@ -609,7 +608,7 @@ export const ARTICLES = [
   },
   {
     id: 'india-model-bit-2026-explainer',
-    topic: 'geopolitics',
+    topic: 'trade',
     language: 'en',
     tag: 'Explainer · Trade & IR',
     title: 'Bilateral Investment Treaties Explained: Why India Revamped Its Model BIT',
@@ -866,7 +865,7 @@ export const ARTICLES = [
   },
   {
     id: 'india-ai-regulatory-framework-2026',
-    topic: 'tech',
+    topic: 'technology',
     language: 'en',
     tag: 'Explainer · Tech & AI',
     title: 'How India Plans to Regulate AI: Safety Tests, Autonomous Agents & Liability Explained',
@@ -944,7 +943,7 @@ export const ARTICLES = [
   },
   {
     id: 'how-india-repo-rate-works',
-    topic: 'explainers',
+    topic: 'economy',
     language: 'en',
     tag: 'Evergreen · Personal Finance',
     title: 'How India’s Repo Rate Works: The One Interest Rate Behind Your EMI, FD & Inflation',
@@ -1028,7 +1027,7 @@ export const ARTICLES = [
 
   {
     id: 'india-banking-cyberattacks-boi-2026',
-    topic: 'tech',
+    topic: 'security',
     language: 'en',
     tag: 'Explainer · Banking & Cyber',
     title: 'How Safe Is Digital Banking in India? Understanding Cyber Threats, Safeguards & Your Rights',
@@ -1241,7 +1240,7 @@ export const ARTICLES = [
   },
   {
     id: 'strait-of-hormuz-tanker-crisis-2026',
-    topic: 'geopolitics',
+    topic: 'security',
     language: 'en',
     tag: 'Geopolitics · Energy',
     title: 'Sea Mines in the Strait of Hormuz: Why the World’s Energy Chokepoint Matters to India',
@@ -1554,7 +1553,7 @@ export const ARTICLES = [
 
   {
     id: 'pak-afghan-airstrikes-2026',
-    topic: 'geopolitics',
+    topic: 'security',
     language: 'en',
     tag: 'Geopolitics · South Asia',
     title: 'Pakistan–Afghanistan Airstrikes: Why the Durand Line Is Heating Up — and What It Means for India',
@@ -1644,7 +1643,7 @@ export const ARTICLES = [
   },
   {
     id: 'us-china-trade-truce-dec-2026',
-    topic: 'geopolitics',
+    topic: 'trade',
     language: 'en',
     tag: 'Geopolitics · Trade',
     title: 'US and China Extend Their Trade Truce by Six Months: What It Means for Supply Chains and India',
@@ -1817,7 +1816,7 @@ export const ARTICLES = [
   },
   {
     id: 'meity-meta-takedowns-it-rules-2026',
-    topic: 'tech',
+    topic: 'technology',
     language: 'en',
     tag: 'Tech & Free Speech',
     title: '54 Lakh Posts Restricted in Six Months: Why India Summoned Meta Over Automated Takedowns',
@@ -2340,7 +2339,7 @@ export const ARTICLES = [
   },
   {
     id: 'aravalli-hills-100-metre-rule',
-    topic: 'environment',
+    topic: 'policy',
     language: 'en',
     tag: 'Environment & Law',
     title: 'The Aravalli Hills Debate: Why Experts Rejected the 100-Metre Rule',
@@ -2528,7 +2527,7 @@ export const ARTICLES = [
   },
   {
     id: 'india-new-trade-bet',
-    topic: 'economy',
+    topic: 'trade',
     language: 'en',
     tag: 'Trade & Economy',
     title: "India's New Trade Bet: Big Markets, Tougher Competition",
@@ -2778,7 +2777,7 @@ export const ARTICLES = [
   },
   {
     id: 'coal-mine-safety-india',
-    topic: 'india',
+    topic: 'security',
     language: 'en',
     tag: 'India',
     title: 'Coal Mine Safety in India: Why Do Disasters Keep Happening?',
@@ -2886,7 +2885,7 @@ export const ARTICLES = [
   },
   {
     id: 'inter-state-river-disputes-mekedatu',
-    topic: 'india',
+    topic: 'policy',
     language: 'en',
     tag: 'India',
     title: 'Inter-State River Disputes: Why Does Mekedatu Remain Unresolved?',
@@ -3034,7 +3033,7 @@ export const ARTICLES = [
   },
   {
     id: 'quiet-journalism-in-noisy-internet',
-    topic: 'explainers',
+    topic: 'policy',
     language: 'en',
     tag: 'Editorial',
     title: 'Why Slow, In-Depth Reading Beats Endless Breaking News Alerts',
@@ -3079,7 +3078,7 @@ export const ARTICLES = [
   },
   {
     id: 'how-digital-india-payments-work',
-    topic: 'india',
+    topic: 'technology',
     language: 'en',
     tag: 'India',
     title: 'How UPI and Digital Payments Transformed Everyday Transactions in India',
@@ -3169,7 +3168,7 @@ export const ARTICLES = [
   },
   {
     id: 'ai-basics-hindi-guide',
-    topic: 'tech',
+    topic: 'technology',
     language: 'en',
     tag: 'Tech & AI',
     title: 'What Is Artificial Intelligence — and How Everyday People Are Actually Using It',
@@ -3213,7 +3212,7 @@ export const ARTICLES = [
   },
   {
     id: 'spotting-misinformation-online',
-    topic: 'world',
+    topic: 'technology',
     language: 'en',
     tag: 'World',
     title: 'Five Quick Checks to Spot Misinformation Before You Share Anything Online',
