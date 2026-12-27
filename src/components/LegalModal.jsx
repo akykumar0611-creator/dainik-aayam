@@ -26,6 +26,7 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
   const email = SITE_CONFIG.contactEmail;
   const domain = SITE_CONFIG.domain;
   const name = SITE_CONFIG.name;
+  const parentOrg = SITE_CONFIG.parentOrg;
 
   return (
     <div
@@ -33,11 +34,16 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Site information and legal policies"
+      aria-label="Publication information and policies"
     >
       <div className="modal-panel legal-modal-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h2>{name} — Publication Info &amp; Policies</h2>
+        <div className="modal-header legal-modal-header">
+          <div>
+            <p className="legal-brand-kicker">
+              {parentOrg} · Institutional Information
+            </p>
+            <h2>{name}</h2>
+          </div>
           <button
             type="button"
             className="icon-btn"
@@ -65,154 +71,188 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
           {activePage === 'about' && (
             <>
               <h3>About {name}</h3>
-              <p>
+              <p className="legal-lead">
                 <strong>{name}</strong> ({domain}) is an independent, English-language
-                global strategic explainer journal published by{' '}
-                <strong>{SITE_CONFIG.parentOrg}</strong>, offering research-based,
-                non-partisan analysis across geopolitics, international relations, global
-                economics, public policy, trade, technology, security and energy.
+                journal of policy, geopolitics, and global economics—published under{' '}
+                <strong>{parentOrg}</strong>.
               </p>
               <p>
-                Our coverage examines strategic developments worldwide—including the United
-                States, China, the European Union, the United Kingdom, Russia, the Middle
-                East, the Asia-Pacific, Africa, Latin America and India—grounded in
-                official primary sources, multilateral institutions and factual research
-                rather than breaking-news noise.
+                Built for readers who value clarity over breaking-news noise, we publish
+                structured, research-led explainers that unpack how global institutions,
+                markets, treaties, and public policies actually work. Every piece is
+                written to stand on primary evidence, clear context, and a calm,
+                non-partisan editorial voice.
               </p>
-              <ul>
-                <li>
-                  <strong>Six Core Categories:</strong> Geopolitics &amp; International
-                  Relations, Global Economy &amp; Finance, Policy &amp; Governance, Trade
-                  &amp; Investment, Technology &amp; Strategic Industries, and Security
-                  &amp; Energy.
-                </li>
-                <li>
-                  <strong>Editorial Independence:</strong> {name} is not affiliated with,
-                  endorsed by, or run on behalf of any government, political party,
-                  regulatory body or multilateral institution.
-                </li>
-                <li>
-                  <strong>Format:</strong> Structured explainers covering background,
-                  institutional mechanics, economic and geopolitical implications, key
-                  takeaways, discussion questions and verifiable public references.
-                </li>
-                <li>
-                  <strong>Reader Experience:</strong> Clean, distraction-free English
-                  reading experience with no mandatory login or reader account required.
-                </li>
-              </ul>
+
+              <h4>Editorial Mandate</h4>
+              <div className="legal-grid">
+                <div className="legal-card">
+                  <strong>Global Scope</strong>
+                  <p>
+                    Coverage spans the United States, China, the European Union, the
+                    United Kingdom, Russia, the Middle East, the Asia-Pacific, Africa,
+                    Latin America, and India.
+                  </p>
+                </div>
+                <div className="legal-card">
+                  <strong>Primary-Source Discipline</strong>
+                  <p>
+                    Explainers draw on official public records, legislation, central bank
+                    reports, multilateral bodies, and verifiable institutional data.
+                  </p>
+                </div>
+                <div className="legal-card">
+                  <strong>Six Core Desks</strong>
+                  <p>
+                    Geopolitics &amp; IR, Global Economy &amp; Finance, Policy &amp;
+                    Governance, Trade &amp; Investment, Tech &amp; Strategic Industries,
+                    and Security &amp; Energy.
+                  </p>
+                </div>
+                <div className="legal-card">
+                  <strong>Independent Governance</strong>
+                  <p>
+                    Published independently with no affiliation to, endorsement from, or
+                    funding by any government, political party, or regulatory authority.
+                  </p>
+                </div>
+              </div>
+
+              <h4>Published Under {parentOrg}</h4>
+              <p>
+                <strong>{parentOrg}</strong> serves as the independent parent organisation
+                and publishing house behind {name}, providing long-term editorial and
+                operational stewardship across its digital publications and future
+                ventures.
+              </p>
+
+              <div className="legal-meta-bar">
+                <span><strong>Format:</strong> Long-form Explainers</span>
+                <span><strong>Language:</strong> English</span>
+                <span><strong>Access:</strong> Open &amp; Account-Free</span>
+              </div>
             </>
           )}
 
           {activePage === 'editorial' && (
             <>
               <h3>Editorial Policy, Sourcing &amp; Corrections</h3>
-              <p className="legal-updated">Last updated: December 2026</p>
-              <p>
-                Every article on {name} is researched from publicly available information
-                and drafted originally in our own words with a commitment to accuracy,
-                neutrality, and balance.
+              <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
+              <p className="legal-lead">
+                Our editorial charter rests on three commitments: primary-source
+                accuracy, analytical neutrality, and transparent correction when facts
+                evolve.
               </p>
+
+              <h4>1. Sourcing &amp; Verification</h4>
               <ul>
                 <li>
-                  <strong>Primary Public Sources:</strong> Whenever possible, we cite
-                  official government portals, parliamentary records, judicial documents,
-                  central bank publications, regulatory bodies, and international
-                  institutions (such as the UN or WTO) in each article&apos;s{' '}
+                  <strong>Official Primary Records:</strong> Every explainer prioritizes
+                  publicly verifiable documents—government ministries, legislative
+                  records, courts, central banks, regulators, and international bodies
+                  (such as the UN, WTO, and IMF)—listed in each article&apos;s{' '}
                   <em>Sources &amp; References</em> section.
                 </li>
                 <li>
-                  <strong>Neutrality &amp; Multiple Perspectives:</strong> On policy,
-                  economic, legal, and geopolitical issues, we present supporting
-                  arguments alongside valid criticisms or concerns so readers can form
-                  their own informed views.
+                  <strong>Original Writing:</strong> All analysis is researched and
+                  drafted independently in our own words. We do not aggregate, rewrite,
+                  or reproduce news-agency dispatches or third-party reporting.
                 </li>
                 <li>
-                  <strong>Bills vs. Laws &amp; Evolving Data:</strong> Proposed bills,
-                  policy drafts, and preliminary estimates are clearly distinguished from
-                  enacted laws or final official figures.
-                </li>
-                <li>
-                  <strong>Editorial Imagery:</strong> Cover visuals labelled{' '}
-                  <em>Editorial Photo</em> or <em>Illustration</em> are illustrative
-                  editorial graphics created for contextual storytelling and are not
-                  presented as eyewitness press photographs of specific news events.
-                </li>
-                <li>
-                  <strong>Language &amp; Standards:</strong> All articles and interface
-                  elements are published in clear, internationally accessible English with
-                  consistent factual and editorial standards.
-                </li>
-                <li>
-                  <strong>Corrections Policy:</strong> If you notice a factual error,
-                  typographical mistake, or outdated statistic, please email{' '}
-                  <a href={`mailto:${email}`}>{email}</a> with the article URL and an
-                  official reference so we can verify and update the piece promptly.
-                </li>
-                <li>
-                  <strong>AI Assistant Notice:</strong> The optional <em>Ask AI</em>{' '}
-                  assistant helps readers explore {name}&apos;s published archive and
-                  general-knowledge topics. AI responses are generated automatically and
-                  may occasionally contain inaccuracies—always verify critical facts with
-                  primary official sources.
+                  <strong>Proposals vs. Enacted Law:</strong> Draft bills, policy
+                  consultations, and preliminary estimates are clearly distinguished from
+                  enacted statutes and final audited figures.
                 </li>
               </ul>
+
+              <h4>2. Balance &amp; Non-Partisan Charter</h4>
+              <ul>
+                <li>
+                  <strong>Multiple Perspectives:</strong> On contested economic, legal,
+                  and geopolitical issues, we lay out the strongest arguments on each side
+                  so readers can form independent conclusions.
+                </li>
+                <li>
+                  <strong>Editorial Imagery:</strong> Visuals marked{' '}
+                  <em>Editorial Photo</em> or <em>Illustration</em> are created strictly
+                  for conceptual context and are never represented as eyewitness press
+                  photographs of specific events.
+                </li>
+                <li>
+                  <strong>AI Assistant Disclosure:</strong> The optional <em>Ask AI</em>{' '}
+                  feature assists readers in navigating {name}&apos;s published archive
+                  and background concepts. Automated responses may occasionally contain
+                  omissions; readers should verify consequential details against primary
+                  sources.
+                </li>
+              </ul>
+
+              <h4>3. Corrections &amp; Updates</h4>
+              <p>
+                When a factual error, typographical mistake, or outdated figure is
+                identified, we verify it against official records and update the article
+                promptly. To report an issue, write to{' '}
+                <a href={`mailto:${email}`}>{email}</a> with the article URL and a
+                supporting reference.
+              </p>
             </>
           )}
 
           {activePage === 'copyright' && (
             <>
               <h3>Copyright, Fair Dealing &amp; Takedown Policy</h3>
-              <p className="legal-updated">Last updated: December 2026</p>
-              <p>
-                {name} respects the intellectual property rights of creators, publishers,
-                and institutions under the <strong>Indian Copyright Act, 1957</strong> and
-                applicable international copyright principles.
+              <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
+              <p className="legal-lead">
+                {name} and {parentOrg} respect intellectual property rights under the{' '}
+                <strong>Indian Copyright Act, 1957</strong> and applicable international
+                copyright frameworks.
               </p>
+
+              <h4>Ownership &amp; Permitted Use</h4>
               <ul>
                 <li>
-                  <strong>No Reproduction of Third-Party Articles:</strong> We do not copy,
-                  scrape, or republish copyrighted news reports, opinion columns, or
-                  paywalled text from newspapers, agencies, or other websites.
+                  <strong>Original Content:</strong> All original explainers, analytical
+                  frameworks, summaries, editorial layouts, and brand assets published on{' '}
+                  {domain} are owned by {parentOrg} ({name}).
                 </li>
                 <li>
-                  <strong>Facts, Ideas &amp; Fair Dealing:</strong> Underlying news facts,
-                  public laws, parliamentary proceedings, court rulings, and official
-                  statistics are not protected by copyright as facts. Our explainers
-                  present independent analysis and educational commentary consistent with
-                  fair-dealing principles (Section 52 of the Indian Copyright Act, 1957).
+                  <strong>Sharing &amp; Citation:</strong> Readers, educators, and
+                  researchers may freely share links to {domain} and quote brief
+                  excerpts with clear attribution and a link back to the original page.
+                  Full-article reproduction, automated scraping, or commercial
+                  republishing requires prior written permission.
                 </li>
                 <li>
-                  <strong>Rights in Our Original Content:</strong> Original articles,
-                  summaries, translations, and layouts published on {domain} belong to{' '}
-                  {name}. Readers are welcome to share article links freely with proper
-                  attribution. Copying full articles or bulk republishing without prior
-                  written permission is not permitted.
+                  <strong>Respect for Third-Party Rights:</strong> We do not copy or
+                  republish copyrighted articles, paywalled columns, or press photographs
+                  from external publishers. References to public laws, rulings, and
+                  official statistics reflect non-copyrightable facts and fair-dealing
+                  commentary under Section 52 of the Indian Copyright Act, 1957.
                 </li>
                 <li>
-                  <strong>Trademarks &amp; Official Names:</strong> Names of ministries,
-                  laws, companies, regulators, and international bodies appear solely for
-                  factual, informational, and educational identification. All trademarks
-                  belong to their respective owners.
+                  <strong>Trademarks:</strong> Names of institutions, governments,
+                  regulators, and companies appear solely for informational
+                  identification and remain the property of their respective owners.
                 </li>
               </ul>
+
+              <h4>Notice &amp; Takedown Procedure</h4>
               <p>
-                <strong>Copyright Notice &amp; Takedown Procedure:</strong> If you believe
-                any text, image, or link on {domain} infringes your copyright or other
-                legal rights, please email <a href={`mailto:${email}`}>{email}</a> with:
+                If you believe any text, visual, or reference on {domain} infringes your
+                rights, please submit a written notice to{' '}
+                <a href={`mailto:${email}`}>{email}</a> including:
               </p>
               <ul>
-                <li>The exact URL of the article or page on {domain}.</li>
+                <li>The exact URL of the content on {domain}.</li>
                 <li>
-                  A clear description of the copyrighted work and proof of ownership or
-                  authority to act on behalf of the rights holder.
+                  A description of the protected work and proof of ownership or
+                  authority to act for the rights holder.
                 </li>
-                <li>Your full name, organisation (if any), and contact information.</li>
+                <li>Your full name, organisation (if applicable), and contact details.</li>
               </ul>
-              <p>
-                All good-faith complaints are acknowledged within <strong>24 hours</strong>{' '}
-                and reviewed promptly for correction, attribution, modification, or
-                removal.
+              <p className="legal-note">
+                Good-faith notices are acknowledged within <strong>24 hours</strong> and
+                reviewed promptly for attribution, revision, or removal.
               </p>
             </>
           )}
@@ -220,30 +260,45 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
           {activePage === 'privacy' && (
             <>
               <h3>Privacy Policy</h3>
-              <p className="legal-updated">Last updated: December 2026</p>
-              <p>
-                {name} ({domain}) is committed to protecting reader privacy in line with
-                India&apos;s <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>{' '}
-                principles and international best practices.
+              <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
+              <p className="legal-lead">
+                {name} ({domain}), operated by {parentOrg}, is designed to respect reader
+                privacy in alignment with India&apos;s{' '}
+                <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong> and
+                international privacy standards.
               </p>
+
+              <h4>Information We Handle</h4>
               <ul>
                 <li>
-                  <strong>No Mandatory Accounts:</strong> You can browse and read all
-                  articles without creating an account, signing in, or providing your name
-                  or phone number.
+                  <strong>No Mandatory Accounts:</strong> Every article on {domain} is
+                  accessible without registration, login credentials, or collecting your
+                  name or phone number.
                 </li>
                 <li>
-                  <strong>Browser Local Storage:</strong> Saved bookmarks, theme
-                  (light/dark) and reading text size (A-/A+) are stored locally in your
-                  own browser. We do not store this data in a central user database.
+                  <strong>Local Browser Storage:</strong> Reader preferences—such as
+                  bookmarked articles, reading text size (A-/A+), and light/dark theme—
+                  are stored strictly in your own browser&apos;s local storage and are
+                  not synced to a central user database.
                 </li>
                 <li>
-                  <strong>Advertising &amp; Cookies:</strong> To support free, independent
-                  publishing, {name} may display third-party advertisements (such as
-                  Google AdSense) once approved. Third-party vendors, including Google,
-                  may use cookies or similar technologies to serve ads based on prior
-                  visits to this or other websites. You can manage or opt out of
-                  personalised advertising at{' '}
+                  <strong>Infrastructure &amp; Security:</strong> {domain} is delivered
+                  via Cloudflare Workers, which processes standard technical request
+                  metadata (such as IP address and browser headers) strictly for routing,
+                  caching, DDoS mitigation, and platform security.
+                </li>
+                <li>
+                  <strong>Optional AI Assistant:</strong> When you voluntarily use{' '}
+                  <em>Ask AI</em>, your query and relevant article context are processed
+                  by Cloudflare Workers AI to generate a reply. Please avoid submitting
+                  sensitive personal, legal, financial, or confidential data.
+                </li>
+                <li>
+                  <strong>Advertising &amp; Cookies:</strong> To sustain free,
+                  independent publishing, {name} may serve third-party advertising (such
+                  as Google AdSense) once approved. Third-party vendors may use cookies
+                  to display ads based on prior visits. You may adjust or opt out of
+                  personalised ads through{' '}
                   <a
                     href="https://adssettings.google.com"
                     target="_blank"
@@ -261,80 +316,70 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   </a>
                   .
                 </li>
-                <li>
-                  <strong>Hosting &amp; Security:</strong> This website is delivered via
-                  Cloudflare Workers, which processes standard technical request data (such
-                  as IP address and browser headers) strictly for security, DDoS
-                  protection, caching, and reliable delivery.
-                </li>
-                <li>
-                  <strong>Optional AI Features:</strong> If you voluntarily use{' '}
-                  <em>Ask AI</em>, your question and relevant article text are processed
-                  by Cloudflare Workers AI to generate a response. Please do not enter
-                  sensitive personal, financial, legal, or confidential information into
-                  the chat.
-                </li>
-                <li>
-                  <strong>Communications &amp; Data Rights:</strong> If you email us for
-                  feedback, corrections, or grievances, we use your email solely to respond
-                  and resolve your request. You may request correction or deletion of your
-                  emailed contact details anytime by writing to{' '}
-                  <a href={`mailto:${email}`}>{email}</a>.
-                </li>
-                <li>
-                  <strong>Policy Updates:</strong> We may update this Privacy Policy as
-                  features (such as analytics or advertising) evolve. Changes will always
-                  be reflected on this page with an updated date.
-                </li>
               </ul>
+
+              <h4>Your Rights &amp; Inquiries</h4>
+              <p>
+                If you email us regarding editorial feedback, corrections, or a
+                grievance, your contact details are used solely to respond to and resolve
+                your inquiry. You may request access, correction, or deletion of emailed
+                correspondence at any time by writing to{' '}
+                <a href={`mailto:${email}`}>{email}</a>.
+              </p>
+              <p className="legal-note">
+                This policy may be updated periodically as site features evolve; the
+                effective date above always reflects the latest published version.
+              </p>
             </>
           )}
 
           {activePage === 'terms' && (
             <>
               <h3>Terms of Use &amp; Legal Disclaimer</h3>
-              <p className="legal-updated">Last updated: December 2026</p>
-              <p>
-                By accessing or reading {domain}, you agree to use {name} in accordance
-                with these terms.
+              <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
+              <p className="legal-lead">
+                By accessing or using {domain}, you agree to be bound by the terms set
+                out below governing {name}, a publication of {parentOrg}.
               </p>
+
               <ul>
                 <li>
-                  <strong>Informational &amp; Educational Purpose Only:</strong> All
-                  content—including articles covering economy, taxation, banking,
-                  insurance, law, geopolitics, public policy, environment, and
-                  technology—is provided strictly for general awareness and educational
-                  understanding. Nothing on this site constitutes legal, financial, tax,
-                  investment, medical, or professional advice.
+                  <strong>Informational Purpose Only:</strong> All explainers, briefings,
+                  and data points across geopolitics, economics, policy, trade,
+                  technology, security, and energy are published solely for general
+                  awareness and educational understanding. Nothing on this site
+                  constitutes legal, tax, financial, investment, medical, or professional
+                  advice.
                 </li>
                 <li>
-                  <strong>Accuracy &amp; Changes Over Time:</strong> While we make every
-                  effort to verify facts from public primary sources at publication,
-                  laws, bills, tariffs, court rulings, and official statistics can change
-                  afterward. Readers should verify current status with the relevant
-                  official authority before making decisions.
+                  <strong>Evolving Information:</strong> While every effort is made to
+                  verify facts against primary public sources at publication, statutes,
+                  treaties, tariffs, court rulings, and macroeconomic data change over
+                  time. Always verify current status with the relevant official
+                  authority.
                 </li>
                 <li>
-                  <strong>No Warranties &amp; Limitation of Liability:</strong> This site
-                  and its optional AI tools are provided on an &ldquo;as is&rdquo; basis
-                  without warranties of any kind. {name} is not liable for any direct or
-                  indirect loss resulting from reliance on informational content,
-                  AI-generated summaries/translations, or third-party links.
+                  <strong>No Warranties &amp; Limitation of Liability:</strong> {domain}{' '}
+                  and its optional AI features are provided on an &ldquo;as is&rdquo;
+                  basis without warranties of any kind. Neither {name} nor {parentOrg}{' '}
+                  is liable for any direct or indirect loss arising from reliance on
+                  published content, AI-generated summaries, or external links.
                 </li>
                 <li>
-                  <strong>External Links:</strong> Outbound links to official portals and
-                  public institutions are provided for reference convenience only; we do
-                  not control external websites or their privacy/content policies.
+                  <strong>External References:</strong> Links to official government
+                  portals, regulators, and international institutions are provided for
+                  verification and reference only. We are not responsible for external
+                  sites or their policies.
                 </li>
                 <li>
-                  <strong>Acceptable Use:</strong> Automated scraping, attempts to disrupt
-                  site security, or abusive use of our AI and translation endpoints are
-                  prohibited.
+                  <strong>Acceptable Use:</strong> Automated scraping, attempts to
+                  interfere with site infrastructure, or abusive traffic targeting our AI
+                  assistant endpoints are strictly prohibited.
                 </li>
                 <li>
-                  <strong>Governing Law:</strong> These terms are governed by the laws of
-                  India, and any dispute arising in connection with this publication shall
-                  be subject to the jurisdiction of competent courts in India.
+                  <strong>Governing Law:</strong> These terms are governed by the laws
+                  of India, and any dispute arising in connection with {domain} shall be
+                  subject to the jurisdiction of competent courts in India.
                 </li>
               </ul>
             </>
@@ -343,21 +388,22 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
           {activePage === 'contact' && (
             <>
               <h3>Contact &amp; Grievance Redressal</h3>
-              <p>
-                {name} welcomes reader feedback, topic suggestions, factual corrections,
-                copyright notices, and formal grievances in line with applicable Indian
-                digital publishing guidelines.
+              <p className="legal-lead">
+                We welcome reader correspondence, editorial corrections, rights notices,
+                and formal grievances in accordance with applicable Indian digital
+                publishing guidelines.
               </p>
+
               <div className="legal-contact-box">
                 <p>
                   <strong>Publication:</strong> {name} ({domain})
                 </p>
                 <p>
-                  <strong>Parent Organisation:</strong> {SITE_CONFIG.parentOrg}
+                  <strong>Parent Organisation:</strong> {parentOrg}
                 </p>
                 <p>
-                  <strong>Nature of Publication:</strong> Independent Global Strategic
-                  Explainer Journal (English)
+                  <strong>Editorial Desk:</strong> Global Policy, Geopolitics &amp;
+                  Economy (English)
                 </p>
                 <p>
                   <strong>Owner &amp; Grievance Officer:</strong> {SITE_CONFIG.owner} (
@@ -367,22 +413,29 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   <strong>Location:</strong> {SITE_CONFIG.location}
                 </p>
                 <p>
-                  <strong>Editorial / Copyright / Grievance Email:</strong>{' '}
+                  <strong>Official Email:</strong>{' '}
                   <a href={`mailto:${email}`}>{email}</a>
                 </p>
-                <p>
-                  <strong>Acknowledgment Timeline:</strong> Within 24 hours of receipt.
-                </p>
-                <p>
-                  <strong>Resolution Timeline:</strong> Within 15 days for grievance,
-                  correction, or takedown requests.
-                </p>
               </div>
-              <p>
-                To help us respond quickly, please include the relevant article URL, a
-                brief description of your request, and any supporting official source or
-                ownership document.
-              </p>
+
+              <h4>Desks &amp; Response Standards</h4>
+              <div className="legal-grid">
+                <div className="legal-card">
+                  <strong>Editorial &amp; Corrections</strong>
+                  <p>
+                    Topic suggestions, factual corrections, and source updates. Include
+                    the article URL and an official reference link.
+                  </p>
+                </div>
+                <div className="legal-card">
+                  <strong>Copyright &amp; Grievances</strong>
+                  <p>
+                    Formal complaints and takedown notices are acknowledged within{' '}
+                    <strong>24 hours</strong> and resolved within{' '}
+                    <strong>15 days</strong>.
+                  </p>
+                </div>
+              </div>
             </>
           )}
         </div>
