@@ -682,7 +682,7 @@ export default function App() {
         <div className="container footer-inner">
           <div className="footer-links">
             <strong>
-              © 2026 {SITE_CONFIG.name} · Published at {SITE_CONFIG.domain}
+              © 2026 {SITE_CONFIG.name} · A publication of {SITE_CONFIG.parentOrg}
             </strong>
             {LEGAL_TABS.map((tab) => (
               <button

@@ -67,7 +67,8 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               <h3>About {name}</h3>
               <p>
                 <strong>{name}</strong> ({domain}) is an independent, English-language
-                global strategic explainer journal publishing research-based,
+                global strategic explainer journal published by{' '}
+                <strong>{SITE_CONFIG.parentOrg}</strong>, offering research-based,
                 non-partisan analysis across geopolitics, international relations, global
                 economics, public policy, trade, technology, security and energy.
               </p>
@@ -350,6 +351,9 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               <div className="legal-contact-box">
                 <p>
                   <strong>Publication:</strong> {name} ({domain})
+                </p>
+                <p>
+                  <strong>Parent Organisation:</strong> {SITE_CONFIG.parentOrg}
                 </p>
                 <p>
                   <strong>Nature of Publication:</strong> Independent Global Strategic
