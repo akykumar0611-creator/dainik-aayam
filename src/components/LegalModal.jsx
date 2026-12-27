@@ -139,9 +139,9 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               <h3>Editorial Policy, Sourcing &amp; Corrections</h3>
               <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
               <p className="legal-lead">
-                Our editorial charter rests on three commitments: primary-source
-                accuracy, analytical neutrality, and transparent correction when facts
-                evolve.
+                Our editorial charter reflects internationally recognized journalism
+                principles: primary-source accuracy, impartial balance, right of reply,
+                and transparent correction when facts evolve.
               </p>
 
               <h4>1. Sourcing &amp; Verification</h4>
@@ -203,9 +203,10 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               <h3>Copyright, Fair Dealing &amp; Takedown Policy</h3>
               <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
               <p className="legal-lead">
-                {name} and {parentOrg} respect intellectual property rights under the{' '}
-                <strong>Indian Copyright Act, 1957</strong> and applicable international
-                copyright frameworks.
+                {name} and {parentOrg} respect intellectual property rights worldwide
+                under the <strong>Berne Convention</strong>, applicable international
+                frameworks (including U.S. <strong>DMCA</strong> notice-and-takedown
+                principles), and the <strong>Indian Copyright Act, 1957</strong>.
               </p>
 
               <h4>Ownership &amp; Permitted Use</h4>
@@ -262,10 +263,10 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               <h3>Privacy Policy</h3>
               <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
               <p className="legal-lead">
-                {name} ({domain}), operated by {parentOrg}, is designed to respect reader
-                privacy in alignment with India&apos;s{' '}
-                <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong> and
-                international privacy standards.
+                {name} ({domain}), operated by {parentOrg}, respects reader privacy
+                worldwide in alignment with the <strong>EU/UK GDPR</strong>,{' '}
+                <strong>California CCPA/CPRA</strong> principles, and India&apos;s{' '}
+                <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>.
               </p>
 
               <h4>Information We Handle</h4>
@@ -320,11 +321,12 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
 
               <h4>Your Rights &amp; Inquiries</h4>
               <p>
-                If you email us regarding editorial feedback, corrections, or a
-                grievance, your contact details are used solely to respond to and resolve
-                your inquiry. You may request access, correction, or deletion of emailed
-                correspondence at any time by writing to{' '}
-                <a href={`mailto:${email}`}>{email}</a>.
+                We do <strong>not</strong> sell or rent readers&apos; personal
+                information. If you email us regarding editorial feedback, corrections,
+                or a grievance, your contact details are used solely to respond to and
+                resolve your inquiry. Regardless of location, you may request access,
+                correction, erasure, or restriction of emailed correspondence at any time
+                by writing to <a href={`mailto:${email}`}>{email}</a>.
               </p>
               <p className="legal-note">
                 This policy may be updated periodically as site features evolve; the
@@ -377,9 +379,11 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   assistant endpoints are strictly prohibited.
                 </li>
                 <li>
-                  <strong>Governing Law:</strong> These terms are governed by the laws
-                  of India, and any dispute arising in connection with {domain} shall be
-                  subject to the jurisdiction of competent courts in India.
+                  <strong>Governing Law &amp; Global Access:</strong> These terms are
+                  governed by the laws of India, where the publisher is based, and
+                  disputes are subject to the jurisdiction of competent courts in India.
+                  Readers accessing {domain} from other countries remain responsible for
+                  complying with applicable local laws.
                 </li>
               </ul>
             </>
@@ -389,9 +393,10 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
             <>
               <h3>Contact &amp; Grievance Redressal</h3>
               <p className="legal-lead">
-                We welcome reader correspondence, editorial corrections, rights notices,
-                and formal grievances in accordance with applicable Indian digital
-                publishing guidelines.
+                We welcome correspondence from readers worldwide—including editorial
+                corrections, right-of-reply requests, copyright/DMCA notices, and formal
+                grievances—handled under international notice-and-takedown norms and
+                applicable Indian digital publishing rules.
               </p>
 
               <div className="legal-contact-box">
