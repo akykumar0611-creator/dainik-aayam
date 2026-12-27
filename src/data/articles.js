@@ -3,6 +3,164 @@
 
 export const ARTICLES = [
   {
+    "id": "fed-ecb-december-2026-rate-hikes-explained",
+    "topic": "economy",
+    "language": "en",
+    "tag": "Explainer · Global Economy",
+    "title": "Why the Federal Reserve and ECB Both Raised Rates in December 2026: How Global Monetary Tightening Works",
+    "summary": "A deep, plain-language guide to the December 2026 interest-rate hikes by the U.S. Federal Reserve and the European Central Bank—how policy corridors operate, why energy shocks and AI-era investment complicate inflation control, and what tighter money means for global debt, currencies and emerging markets.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-27",
+    "readTime": "10 min read",
+    "featured": true,
+    "image": "/images/fed-ecb-rates-2026.jpg",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "Within a single eight-day window in December 2026, two of the world's most influential central banks moved in the same direction. First, on 9 December 2026, the U.S. Federal Reserve's Federal Open Market Committee (FOMC) voted unanimously (12–0) to raise its benchmark federal funds target range by 25 basis points to 4.00%–4.25%. Eight days later, on 17 December 2026, the European Central Bank's (ECB) Governing Council lifted its three key policy rates by 25 basis points, taking effect on 23 December 2026.",
+      "Whenever Washington and Frankfurt tighten policy at the same time, the consequences extend far beyond American mortgages or European factory loans. Global bond yields shift, currencies reprice, sovereign borrowing becomes more expensive, and emerging economies face tighter capital conditions. Understanding why these institutions acted—and how their tools actually function—explains much of the global economic landscape heading into 2027.",
+      "## Why Are We Explaining This Now?",
+      "According to the Federal Reserve's official FOMC statement of 9 December 2026, U.S. economic activity is expanding at a strong pace, supported by resilient domestic spending, strong productivity growth and robust capital investment, while inflation remains elevated relative to the Committee's 2% objective. Alongside the rate increase, the Federal Reserve Board raised the interest rate paid on reserve balances to 4.15% and the primary credit rate to 4.25%, effective 10 December 2026.",
+      "Across the Atlantic, the ECB's official monetary policy decision of 17 December 2026 increased the deposit facility rate to 2.75%, the main refinancing operations rate to 2.90% and the marginal lending facility rate to 3.15%. Unlike the United States, the euro area faces a sharper growth-versus-inflation trade-off: ECB staff project real GDP growth of 1.1% in 2026 and 1.4% annually from 2027 through 2029, while persistently higher energy prices have lifted the projected inflation path above the 2% medium-term target.",
+      "## How Central Bank Interest Rates Actually Work",
+      "A central bank does not directly dictate the interest rate on a household mortgage or a corporate bond. Instead, it controls the short-term price of money between commercial banks—and relies on financial markets to transmit that signal through the wider economy.",
+      "• The Federal Reserve's corridor: The FOMC sets a target range (now 4.00%–4.25%) for the federal funds rate, the overnight rate at which banks lend reserves to one another. To keep market rates inside that band, the Fed uses administered rates: Interest on Reserve Balances (IORB, now 4.15%) sets a floor for banks, while the standing overnight repurchase agreement rate and primary credit rate (both 4.25%) act as a ceiling against funding spikes.",
+      "• The ECB's three-rate system: The deposit facility (2.75%) is the interest rate banks earn on overnight deposits parked at the Eurosystem and currently anchors short-term money-market rates. The main refinancing operations rate (2.90%) is the cost of weekly bank borrowing from the central bank, and the marginal lending facility (3.15%) is the emergency overnight borrowing ceiling.",
+      "• Balance-sheet tightening (QT): Alongside higher policy rates, the ECB confirmed that its Asset Purchase Programme (APP) and Pandemic Emergency Purchase Programme (PEPP) portfolios continue declining at a measured, predictable pace because maturing securities are no longer reinvested. When central banks shrink their bond holdings, longer-term borrowing costs tend to stay firmer as private investors absorb more government debt.",
+      "• Transmission lags: Rate hikes do not cool prices overnight. Higher funding costs first move bond yields and exchange rates within minutes; bank loan rates and mortgage resets adjust over months; household consumption, hiring and corporate investment typically respond over 12 to 18 months.",
+      "## Background: Two Economies, Different Pressures",
+      "Although both central banks delivered identical 25-basis-point moves, their official statements reveal distinct underlying dynamics:",
+      "• United States (Demand and Investment Strength): The Fed's December 2026 Summary of Economic Projections places median 2026 unemployment at 4.1% and headline PCE inflation at 3.7%, with participants' federal funds rate projections spanning 3.6%–4.9% for 2027. Strong capital investment—including major spending on artificial intelligence infrastructure—and resilient consumer demand allow the U.S. economy to absorb tighter policy more easily, even as geopolitical uncertainty remains elevated.",
+      "• Euro Area (Energy Costs and Uneven Growth): The ECB's December 2026 policy explanation explicitly notes a split economy. Sectors tied to rapid AI expansion and public spending on defence and infrastructure are growing, while energy-sensitive industries and consumer-facing areas such as tourism are weaker. Consumer sentiment remains cautious, hiring has cooled even as employment stays high, and energy costs remain the primary driver pushing inflation higher for longer.",
+      "## Why Global Debt Makes Tighter Money Matter More",
+      "Higher benchmark rates arrive at a moment of heavy global borrowing. According to the OECD Global Debt Report 2026, governments and corporations worldwide are expected to borrow USD 29 trillion from markets in 2026—roughly USD 4 trillion, or 17%, more than in 2024. Sovereign borrowing costs remain elevated, while large technology companies are increasingly issuing debt alongside internal cash flows to finance capital-intensive AI data-centre and energy expansions.",
+      "The OECD also highlights a structural shift in who holds this debt: a growing share sits with more price-sensitive and leveraged non-bank investors. When policy rates rise unexpectedly, leveraged buyers can unwind positions quickly, amplifying swings in government bond yields across regions.",
+      "## Global Spillovers: What It Means Beyond the U.S. and Europe",
+      "• Exchange rates and imported inflation: When U.S. short-term rates sit well above euro area rates (4.00%–4.25% versus the 2.75% deposit rate), yield differentials tend to support the U.S. dollar. A firmer dollar raises the local-currency cost of oil, gas, fertiliser and dollar-invoiced goods for importing nations across Asia, Africa and Latin America.",
+      "• Emerging-market policy constraints: Central banks in developing economies often hesitate to cut domestic rates aggressively while the Fed and ECB are tightening, because narrower rate differentials can trigger portfolio outflows and currency volatility.",
+      "• Sovereign refinancing pressure: Countries with large foreign-currency debt or high fiscal deficits face steeper interest bills when maturing bonds must be rolled over at 2026 market yields rather than the ultra-low rates of the previous decade.",
+      "• Financial stability tools: To prevent disorderly spikes in government bond spreads among euro area member states, the ECB reaffirmed that its Transmission Protection Instrument (TPI) remains available if market fragmentation threatens policy transmission.",
+      "## Weighing the Arguments: Necessary Anchor or Risk of Over-Tightening?",
+      "Arguments supporting the hikes:",
+      "• Anchoring inflation expectations: If households and businesses begin expecting inflation to stay permanently above 2%, wage demands and price increases can reinforce one another. Acting decisively protects central bank credibility.",
+      "• Limiting second-round effects: In the euro area, the ECB explicitly warned that persistent energy shocks can spill into core goods and services prices unless monetary policy keeps overall demand balanced.",
+      "• Preserving future policy room: Bringing inflation back toward 2% without abandoning discipline allows central banks to cut rates effectively if a sharper slowdown arrives later.",
+      "Concerns and risks:",
+      "• Limited effect on supply shocks: Critics note that higher interest rates cannot drill more gas, clear disrupted shipping lanes or rebuild damaged power grids; they restrain energy-driven inflation mainly by slowing broader economic activity.",
+      "• Uneven pain across households and smaller firms: Large cash-rich corporations lock in fixed-rate bonds for years, whereas small businesses, renters and highly indebted borrowers feel floating-rate increases far more quickly.",
+      "• Fiscal crowding out: With public debt elevated across advanced economies, higher debt-service costs can squeeze budgets meant for education, healthcare, climate transition and infrastructure.",
+      "## What to Watch in Early 2027",
+      "Both institutions avoided pre-committing to a fixed rate path, stressing a data-dependent, meeting-by-meeting approach. Three indicators will shape their next moves: whether global energy prices ease or stay elevated through winter; whether corporate AI and defence investment sustains labour-market tightness; and whether core services inflation decelerates convincingly toward 2%. The ECB Governing Council's next monetary policy meeting begins on 3 February 2027 in Frankfurt.",
+      "## Conclusion",
+      "The coordinated December 2026 rate increases by the Federal Reserve and the ECB underscore a defining reality of the mid-2020s economy: cheap money is no longer the default assumption. In a world of elevated public borrowing, geopolitical energy risk and heavy capital spending on technology and defence, central banks are still walking a narrow line between defending price stability and avoiding an unnecessary downturn.",
+      "## Question to Think About",
+      "\"When inflation is driven heavily by energy prices and geopolitical shocks rather than excessive consumer spending alone, how should central banks balance defending their 2% inflation target against the risk of slowing growth and raising debt-service burdens?\" Discuss."
+    ],
+    "highlights": [
+      "On 9 December 2026, the U.S. Federal Reserve raised the federal funds target range by 25 bps to 4.00%–4.25% in a unanimous 12–0 vote.",
+      "On 17 December 2026, the ECB lifted its deposit facility to 2.75%, main refinancing rate to 2.90% and marginal lending rate to 3.15% (effective 23 December 2026).",
+      "The OECD Global Debt Report 2026 estimates global sovereign and corporate market borrowing at USD 29 trillion in 2026, up 17% from 2024.",
+      "Both central banks cited elevated inflation risks—robust U.S. demand/investment and persistent euro area energy costs—while keeping future decisions data-dependent."
+    ],
+    "sources": [
+      {
+        "label": "Federal Reserve — FOMC Statement (9 December 2026)",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+        "label": "Federal Reserve — Summary of Economic Projections (9 December 2026)",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+      },
+      {
+        "label": "European Central Bank — Monetary Policy Decisions (17 December 2026)",
+        "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+      },
+      {
+        "label": "OECD — Global Debt Report 2026: Sovereign Borrowing Outlook",
+        "url": "https://www.oecd.org/en/publications/global-debt-report-2026_e9d80efd-en/full-report/sovereign-borrowing-outlook_4470147b.html"
+      }
+    ]
+  },
+  {
+    "id": "us-ai-chip-export-controls-remote-access-2026-explained",
+    "topic": "technology",
+    "language": "en",
+    "tag": "Explainer · Tech & Security",
+    "title": "AI Chip Export Controls Explained: How the U.S. Regulates Semiconductors, Foundries and Remote Cloud Access",
+    "summary": "An in-depth guide to the new architecture of global semiconductor regulation—covering the U.S. Export Controls Modernization Act of 2026 (S. 6088), the BIS Remote Access Rule for cloud data centres, diversion safeguards across third countries, domestic fab investments and strategic implications worldwide.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-27",
+    "readTime": "11 min read",
+    "featured": false,
+    "image": "/images/ai-chip-controls-2026.jpg",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "For decades, export controls were mostly about physical objects crossing borders: fighter jets, missile guidance parts, nuclear centrifuges or encrypted hardware sealed in crates. Artificial intelligence broke that assumption. Even if a cutting-edge chip never lands in a restricted country, a developer sitting abroad can rent thousands of those chips over the internet through a cloud data centre and train the same advanced model remotely.",
+      "In late 2026, U.S. lawmakers and regulators moved sharply to close that gap—reshaping how semiconductors, manufacturing equipment and cloud computing power are bought, sold and accessed across the entire globe.",
+      "## Why Are We Explaining This Now?",
+      "Two major official milestones converged in late 2026. First, on 19 November 2026, the U.S. Bureau of Industry and Security (BIS)—part of the Department of Commerce—implemented its interim final rule titled \"Addressing Remote Access to Advanced Semiconductors\" (RIN 0694-AK50), followed by detailed compliance FAQs updated on 1 December 2026. Second, in December 2026, the 119th U.S. Congress moved on S. 6088, the Export Controls Modernization Act of 2026, reinforcing statutory oversight over advanced integrated circuits, export licensing and semiconductor technology transfers.",
+      "Taken together with major industrial-policy announcements—including the U.S. Department of Commerce reporting an incremental USD 96 billion Samsung U.S. manufacturing investment (bringing its total to USD 133 billion) on 16 December 2026, alongside USD 265 billion in cumulative TSMC commitments—these actions show how trade controls, national security and domestic manufacturing strategy have fused into a single policy framework.",
+      "## How U.S. Semiconductor Export Controls Work",
+      "The backbone of U.S. dual-use export control law is the Export Administration Regulations (EAR), administered by BIS. Rather than banning all chips outright, the system relies on layered legal thresholds:",
+      "• Technical performance parameters: Chips are evaluated against computing power and performance-density thresholds designed to capture high-end AI accelerators and supercomputing processors while leaving everyday consumer electronics unrestricted. BIS periodically updates these metrics to prevent firms from designing around a single numeric limit.",
+      "• Manufacturing equipment and U.S. persons rules: Restrictions extend beyond finished chips to the specialized lithography, etching and deposition machines needed to manufacture them—as well as restrictions on U.S. persons supporting advanced fabrication in restricted destinations.",
+      "• Extra-territorial reach (foreign-made items): Even products built outside the United States can fall under EAR jurisdiction if they rely on U.S. design software, tools or core technology. This is why foundries and equipment suppliers in Europe and East Asia closely track Washington's rulemaking.",
+      "• License review policies: Certain destinations face a presumption of denial, while others undergo case-by-case review. Earlier in 2026 (13 January 2026), BIS revised its license review policy for specific advanced chips exported to China, highlighting how licensing posture can tighten or calibrate rapidly as security assessments evolve.",
+      "## The New Frontier: Regulating Remote Cloud Access",
+      "The BIS Remote Access Rule (RIN 0694-AK50), clarified in BIS's 1 December 2026 FAQs under EAR §§ 744.23 and 744.24, marks a structural shift from regulating only boxes on cargo ships to regulating computing capacity as a service.",
+      "• Computing-power threshold: Under the rule, BIS authorization is generally required when a data centre—or a network of \"linked data centers\"—provides access exceeding 12,000,000 \"aggregate TPP\" (total processing performance) to restricted (Country Group D:5) entities.",
+      "• Narrow exemptions with reporting: Where computing access above that threshold is used solely for a \"commercial recommender system\" (such as consumer content ranking) and the provider completes mandatory reporting under § 744.24(b)(2), an exemption may apply. Training frontier AI systems does not qualify for that carve-out.",
+      "• Closing physical transshipment loopholes: BIS guidance notes that the 90-day transition grace period cited in the preamble applies strictly to certain remote-access authorizations and does not allow unapproved physical shipments, reexports or in-country transfers. Separately, BIS has expanded red-flag due-diligence rules and license requirements across more than 40 additional countries judged to pose heightened diversion risks.",
+      "## Historical Context: From Hardware Curbs to Compute Governance",
+      "• October 2022: Washington introduced sweeping controls limiting advanced AI chip exports and cutting-edge semiconductor manufacturing equipment to China.",
+      "• 2023–2024: BIS tightened chip-density loopholes, updated equipment parameters and began seeking public comment on Infrastructure-as-a-Service (IaaS) cloud providers and foundry due diligence.",
+      "• 2025–2026: Amid rising concern over third-country transshipment, cloud-rented compute and global supply-chain leverage, policy expanded simultaneously along three tracks—legislation (S. 6088), remote-access regulation (RIN 0694-AK50) and large-scale domestic fab investment deals with leading Asian manufacturers.",
+      "## Geopolitical and Economic Implications Worldwide",
+      "• Europe and East Asia: Allied economies that anchor the chip supply chain—including the Netherlands (lithography tools), Japan (materials and equipment), South Korea (memory and logic fabs) and Taiwan (advanced foundry capacity)—must balance commercial revenues from global sales against aligned security controls and deepening U.S. manufacturing commitments.",
+      "• Emerging Cloud Hubs (Middle East & Asia-Pacific): Countries investing heavily in sovereign AI data centres now face complex compliance obligations. Hosting global cloud customers requires rigorous \"know-your-customer\" checks to verify who accesses high-performance clusters and whether linked facilities trigger EAR authorization.",
+      "• China's domestic ecosystem: Export restrictions aim to slow access to frontier foreign hardware, yet they also create powerful commercial incentives for domestic chip designers, equipment makers and open-weight model developers to build independent supply chains.",
+      "• Global South & Research Access: Universities, startups and public agencies across Africa, Latin America, South Asia and Southeast Asia increasingly worry that broad compliance burdens or higher hardware costs could concentrate cutting-edge AI research within a small circle of wealthy countries.",
+      "## Strategic Debate: Security Shield or Innovation Drag?",
+      "Arguments supporting stricter controls:",
+      "• National security protection: Frontier AI hardware accelerates cyber capabilities, autonomous systems, surveillance and advanced scientific modeling. Supporters argue democracies should maintain a decisive technological lead over strategic rivals.",
+      "• Closing enforcement gaps: Without rules covering third-country diversion and remote cloud access, hardware-only restrictions become porous.",
+      "• Domestic industrial resilience: Pairing export curbs with multi-billion-dollar fab commitments reduces dependence on geographically concentrated supply chains.",
+      "Concerns and criticisms:",
+      "• Revenue and R&D feedback loop: Semiconductor firms argue that lost overseas revenue shrinks funds available for next-generation research and development, potentially slowing innovation at home.",
+      "• Fragmented global internet: Extending export law to cloud access raises legal friction over data sovereignty, extraterritorial enforcement and compliance costs for non-U.S. cloud operators.",
+      "• Accelerating self-reliance: Skeptics contend that broad restrictions unite foreign competitors around building alternative ecosystems free from U.S. inputs, reducing Washington's long-term leverage.",
+      "## Way Forward: Key Questions for 2027",
+      "As S. 6088 and the Remote Access Rule move into full operational enforcement, governments and businesses face three practical tests: establishing clear, predictable verification standards so legitimate scientific and commercial cloud users are not delayed; strengthening multilateral coordination among allied chip-producing nations to avoid uneven rules; and ensuring that smaller developing economies retain fair access to safe, compliant AI computing infrastructure.",
+      "## Conclusion",
+      "Semiconductor policy has become one of the central pillars of twenty-first-century geopolitics. By regulating not just physical wafers and fabrication machines but the remote computing power delivered through global data centres, the rules finalized in late 2026 mark a lasting shift in how nations govern strategic technology.",
+      "## Question to Think About",
+      "\"When governments extend national-security export controls from physical hardware to remote cloud computing access, how can they protect legitimate security interests without fragmenting global scientific research and digital trade?\" Discuss."
+    ],
+    "highlights": [
+      "The U.S. BIS Remote Access Rule (RIN 0694-AK50, effective 19 November 2026; FAQs updated 1 December 2026) extends export scrutiny to remote cloud access above 12 million aggregate TPP for restricted entities.",
+      "In December 2026, the U.S. Congress advanced S. 6088 (Export Controls Modernization Act of 2026) to strengthen statutory oversight over advanced integrated circuits and technology transfers.",
+      "Export curbs are paired with massive reshoring commitments reported by the U.S. Department of Commerce, including USD 133B from Samsung and USD 265B from TSMC.",
+      "The rules reshape global cloud hubs, allied supply chains across Europe and East Asia, and AI compute access for developing economies."
+    ],
+    "sources": [
+      {
+        "label": "U.S. Congress — S. 6088, Export Controls Modernization Act of 2026",
+        "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088es.htm"
+      },
+      {
+        "label": "U.S. Bureau of Industry and Security — Remote Access Rule FAQs (1 December 2026)",
+        "url": "https://www.bis.gov/media/documents/faq-12.1.2026.pdf"
+      },
+      {
+        "label": "U.S. Bureau of Industry and Security — Advanced Computing & Semiconductor Controls",
+        "url": "https://www.bis.gov/press-release/bis-updated-public-information-page-export-controls-imposed-advanced-computing-semiconductor"
+      },
+      {
+        "label": "U.S. Department of Commerce — Semiconductor Industry Releases",
+        "url": "https://www.commerce.gov/issues/semiconductor-industry"
+      }
+    ]
+  },
+  {
     "id": "india-eu-fta-2026-explainer",
     "topic": "trade",
     "language": "en",
