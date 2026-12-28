@@ -3,6 +3,80 @@
 
 export const ARTICLES = [
   {
+    "id": "bank-of-japan-1-5-percent-rate-asia-capital-2026",
+    "topic": "economy",
+    "language": "en",
+    "tag": "Analysis · Global Economy",
+    "title": "Bank of Japan at 1.5%: What Tokyo's Monetary Shift Means for Asia, the Yen and Global Capital",
+    "summary": "An assessment of the Bank of Japan's December 2026 policy tightening—following the Summary of Opinions released on 28 December 2026—examining why Japan raised short-term rates to around 1.5%, how Tokyo's exit from ultra-loose money reshapes carry trades, and the risks ahead for 2027.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-28",
+    "readTime": "9 min read",
+    "featured": true,
+    "image": "/images/boj-rates-japan-2026.jpg",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "For nearly three decades, Japan stood apart from the global financial cycle as the world's anchor of ultra-low—and later negative—interest rates. Cheap yen funding quietly financed investments from Wall Street equities to emerging-market bonds across Asia and Latin America. That era is steadily receding. Following its December 2026 monetary policy decision raising the short-term policy rate to around 1.5%, the Bank of Japan (BoJ) published its Summary of Opinions on 28 December 2026, underscoring a decisive debate over how far Tokyo must go to keep inflation anchored near 2% without stalling a moderate economic recovery.",
+      "## Why This Matters Right Now",
+      "On 18 December 2026, the Bank of Japan adjusted its guideline for money market operations, lifting the uncollateralized overnight call rate target from \"around 1.25%\" to \"around 1.5%\" and raising the interest rate applied to the complementary deposit facility to 1.5% (with the basic loan rate at 1.75%). Just ten days later, on 28 December 2026, the release of the meeting's Summary of Opinions offered the first granular window into how policymakers weigh domestic wage-price momentum against external shocks.",
+      "Crucially, Japan did not act in isolation. The BoJ's tightening capped an extraordinary December 2026 round of major central-bank moves: the U.S. Federal Reserve raised its target range to 4.00%–4.25% on 9 December, and the European Central Bank lifted its deposit facility to 2.75% on 17 December. Across all three institutions, officials pointed to a shared trio of risks—Middle East energy disruptions, rapid AI-related investment demand, and exchange-rate volatility.",
+      "## What the Bank of Japan Actually Decided",
+      "According to the BoJ's official policy statements of 18 December 2026, Japan's economy has recovered moderately despite headwinds from the situation in the Middle East, supported by rising global demand for artificial-intelligence hardware and equipment alongside domestic policy measures:",
+      "• Policy rate adjustment: Raising the uncollateralized overnight call rate to \"around 1.5%\" gradually trims monetary accommodation while leaving overall financial conditions accommodative because real (inflation-adjusted) interest rates remain low.",
+      "• Price dynamics: The BoJ noted elevated year-on-year producer price (PPI) increases spreading more clearly into consumer prices (CPI), alongside a tight labour market sustaining a moderate cycle of rising wages and prices.",
+      "• Forward inflation risk: Policymakers explicitly flagged the risk that medium- to long-term inflation expectations could overshoot, pushing underlying CPI inflation above the 2% price stability target.",
+      "• Balance-sheet management: Alongside rate adjustments, the Bank released its January–March 2027 quarterly schedule of outright Japanese Government Bond (JGB) purchases on 25 December 2026, keeping bond-market liquidity closely monitored.",
+      "## Historical Context: Japan's Long Exit From Deflation",
+      "• 1999–2013 (Zero Rates & QE): Grappling with post-bubble stagnation, Japan pioneered zero interest rates and quantitative easing years before Western central banks adopted them after 2008.",
+      "• 2016–2023 (Negative Rates & Yield Curve Control): The BoJ pushed short-term rates to -0.1% and capped 10-year JGB yields to break deflationary psychology—diverging sharply when global inflation surged after 2021.",
+      "• 2024–2026 (Gradual Normalization): With sustained corporate wage negotiations, shifting firm price-setting behaviour and higher imported energy costs, Tokyo dismantled negative rates and stepped progressively upward—reaching around 1.5% by December 2026.",
+      "## How Japan's Rate Shift Ripples Through Global Markets",
+      "• Unwinding the yen carry trade: For years, global investors borrowed cheaply in yen to invest in higher-yielding U.S. Treasuries, equities or emerging-market currencies. As Japanese yields rise and policy differentials narrow unpredictably, sudden yen strength can force leveraged funds to sell global assets quickly to repay yen loans.",
+      "• Repatriation of Japanese savings: Japanese insurers, pension funds and banks are among the largest foreign holders of U.S. and European government bonds. Higher domestic JGB yields make keeping capital inside Japan more attractive, subtly lifting borrowing costs for Western governments already issuing record debt.",
+      "• Asian supply-chain and currency effects: A firmer or more volatile yen reshapes export competitiveness for South Korean, Taiwanese and Southeast Asian manufacturers competing directly with Japanese industrial firms—while easing imported energy and food costs for Japanese households.",
+      "• Global AI investment cycle: Both the BoJ's December policy statement and Governor Kazuo Ueda's 24 December 2026 remarks on AI and Japan's economy emphasized that surging global semiconductor, robotics and data-centre demand is simultaneously supporting industrial exports and complicating labour-market tightness.",
+      "## Strategic Trade-Offs Inside Tokyo",
+      "Arguments supporting further normalization:",
+      "• Protecting price stability: Acting early before inflation expectations break higher avoids forcing far steeper, recession-inducing hikes later.",
+      "• Supporting household purchasing power: Reducing excessive yen weakness softens imported fuel, food and raw-material costs for consumers and small domestic retailers.",
+      "• Restoring policy tools: Holding rates meaningfully above zero gives the BoJ genuine room to cut if a global downturn strikes later in the decade.",
+      "Concerns and risks:",
+      "• Sovereign debt-service burden: Japan carries the highest public debt-to-GDP ratio among major advanced economies. Gradually rising JGB yields increase future interest costs for the national budget, tightening fiscal space for defence, social security and green-transition spending.",
+      "• Fragile real consumption: If wages lag behind energy- and food-driven inflation, higher borrowing costs on floating-rate mortgages and small-business loans could dampen domestic spending.",
+      "• External shock sensitivity: As the OECD's December 2026 Economic Outlook notes, while global GDP growth is projected at 3.2% in 2026 and 3.3% in 2027–2028 on buoyant AI investment, policy buffers are wearing thin amid higher energy prices and elevated borrowing costs.",
+      "## What to Watch in Early 2027",
+      "The Bank of Japan's next Monetary Policy Meeting convenes on 21–22 January 2027. Three indicators will shape Tokyo's next move: early corporate signals ahead of Japan's spring wage negotiations, the trajectory of crude oil and Middle East shipping risks, and whether domestic bond yields rise smoothly without triggering abrupt yen or global equity volatility.",
+      "## Conclusion",
+      "At 1.5%, Japanese interest rates remain modest by Western standards—yet symbolically and structurally, the shift is profound. As the world's last major anchor of ultra-cheap liquidity steadily normalizes, global bond markets, Asian currencies and sovereign borrowers must adjust to a financial environment where capital carries a real price everywhere.",
+      "## Question to Think About",
+      "\"As the Bank of Japan normalizes interest rates after decades near zero, how does Tokyo balance controlling inflation and yen volatility against the fiscal cost of servicing one of the world's largest public debt stocks?\" Discuss."
+    ],
+    "highlights": [
+      "On 28 December 2026, the Bank of Japan released the Summary of Opinions from its 17–18 December meeting, which raised the overnight call rate to around 1.5% (from around 1.25%).",
+      "Officials cited persistent producer-to-consumer price pass-through, tight labour markets, Middle East energy risks and rising global AI-related demand.",
+      "Higher Japanese yields reshape global yen carry trades and give domestic institutions stronger incentives to keep capital in JGBs rather than foreign bonds.",
+      "The next BoJ Monetary Policy Meeting takes place on 21–22 January 2027, with spring wage negotiations and energy prices in focus."
+    ],
+    "sources": [
+      {
+        "label": "Bank of Japan — Summary of Opinions (28 December 2026) & Official Releases",
+        "url": "https://www.boj.or.jp/en/"
+      },
+      {
+        "label": "Bank of Japan — Change in the Guideline for Money Market Operations (18 December 2026)",
+        "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+      },
+      {
+        "label": "Bank of Japan — Semiannual Report on Currency and Monetary Control",
+        "url": "https://www.boj.or.jp/en/mopo/diet/d_state/dst261119a.htm"
+      },
+      {
+        "label": "OECD — Economic Outlook, Volume 2026 Issue 2 (December 2026)",
+        "url": "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en.html"
+      }
+    ]
+  },
+  {
     "id": "unifil-mandate-end-december-2026-lebanon-israel",
     "topic": "geopolitics",
     "language": "en",
