@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dainik-aayam-shell-v1';
+const CACHE_NAME = 'strategic-folio-shell-v1';
 const APP_SHELL = ['/', '/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

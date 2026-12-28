@@ -8,8 +8,6 @@ const SITE_NAME = 'The Strategic Folio';
 const ALLOWED_ORIGINS = new Set([
   'https://strategicfolio.com',
   'https://www.strategicfolio.com',
-  'https://dainikaayam.com',
-  'https://www.dainikaayam.com',
 ]);
 
 const SECURITY_HEADERS = {

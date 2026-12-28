@@ -3,10 +3,14 @@
 Independent, English-language global strategic explainer journal covering geopolitics, international relations, global economy, policy, trade, technology, security and energy — hosted at **$0/month** on **Cloudflare Workers**.
 
 ## Project Structure
-- `src/App.jsx` — Main UI (English navigation, category tabs, search, saved bookmarks, dark/light mode)
-- `src/index.css` — Responsive editorial styling with `Noto Sans Devanagari` for Hindi headlines
-- `src/data/feeds.js` — Single config file for site details, categories, and public Hindi RSS feeds
-- `functions/api/news.js` — Cloudflare Pages Function that fetches, parses, and caches RSS feeds for 15 minutes
+- `src/App.jsx` — Main UI (English navigation, 6 global categories, search, date filters, saved bookmarks, dark/light mode)
+- `src/data/siteConfig.js` — Publication identity, editorial categories, and contact configuration
+- `src/data/articles.js` — Original, primary-source deep explainers and references
+- `src/components/ArticleReaderModal.jsx` — Long-form reader modal with progress bar, font sizing, and share controls
+- `src/components/LegalModal.jsx` — Institutional & policy pages (About, Editorial Policy, Copyright, Privacy, Terms, Contact & Grievance)
+- `src/components/NewsChatbot.jsx` — Optional *Ask AI* assistant powered by Cloudflare Workers AI
+- `worker/index.js` — Cloudflare Worker entry point (static assets, API routing, CORS, and security headers)
+- `scripts/generate-sitemap.mjs` — Generates `public/sitemap.xml` during build
 
 ## Local Development
 ```bash
@@ -14,11 +18,8 @@ npm install
 npm run dev
 ```
 
-## Deploy to Cloudflare Pages ($0/month)
-1. Push this folder to a GitHub repository.
-2. Open **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
-3. Select your repository and use:
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-4. Click **Save and Deploy**. Cloudflare automatically detects `functions/api/news.js` and serves live Hindi RSS feeds at `/api/news`.
-5. In your Pages project → **Custom domains**, add `dainikaayam.com` and `www.dainikaayam.com`.
+## Build & Deployment ($0/month)
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Custom domains:** `strategicfolio.com` and `www.strategicfolio.com`
+- Deployed automatically via **Cloudflare Workers** from `main`.
