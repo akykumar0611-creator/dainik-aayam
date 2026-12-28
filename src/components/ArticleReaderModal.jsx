@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, ExternalLink, Link2, Share2, X } from 'lucide-react';
 import { SITE_CONFIG, TOPIC_LABELS } from '../data/siteConfig.js';
 
@@ -34,7 +34,13 @@ function buildXShareUrl(article) {
 const FONT_SIZES = ['sm', 'md', 'lg'];
 const STORAGE_FONT_SIZE = 'tid_reader_font_size';
 
-export default function ArticleReaderModal({ article, onClose }) {
+export default function ArticleReaderModal({
+  article,
+  allArticles = [],
+  onSelectArticle,
+  onClose,
+}) {
+  const panelRef = useRef(null);
   const [copied, setCopied] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
@@ -56,7 +62,21 @@ export default function ArticleReaderModal({ article, onClose }) {
   useEffect(() => {
     if (!article) return;
     setReadProgress(0);
+    if (panelRef.current) {
+      panelRef.current.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }, [article]);
+
+  const relatedArticles = useMemo(() => {
+    if (!article || !Array.isArray(allArticles) || allArticles.length === 0) return [];
+    const sameTopic = allArticles.filter(
+      (a) => a.id !== article.id && a.topic === article.topic
+    );
+    const others = allArticles.filter(
+      (a) => a.id !== article.id && a.topic !== article.topic
+    );
+    return [...sameTopic, ...others].slice(0, 3);
+  }, [article, allArticles]);
 
   const stepFontSize = (delta) => {
     setFontSize((prev) => {
@@ -113,6 +133,7 @@ export default function ArticleReaderModal({ article, onClose }) {
       aria-label={article.title}
     >
       <article
+        ref={panelRef}
         className={`modal-panel reader-modal-panel reader-font-${fontSize}`}
         onClick={(e) => e.stopPropagation()}
         onScroll={handleScroll}
@@ -313,6 +334,39 @@ export default function ArticleReaderModal({ article, onClose }) {
               ))}
             </ul>
           </footer>
+        )}
+
+        {relatedArticles.length > 0 && onSelectArticle && (
+          <section className="reader-related" aria-label="Read next">
+            <h4 className="reader-related-heading">Read Next</h4>
+            <div className="reader-related-grid">
+              {relatedArticles.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="reader-related-card"
+                  onClick={() => onSelectArticle(item)}
+                >
+                  {item.image && (
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="reader-related-img"
+                      width="1024"
+                      height="576"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <span className="reader-related-kicker">
+                    {TOPIC_LABELS[item.topic] || item.tag}
+                  </span>
+                  <span className="reader-related-title">{item.title}</span>
+                  <span className="reader-related-meta">{item.readTime}</span>
+                </button>
+              ))}
+            </div>
+          </section>
         )}
       </article>
     </div>

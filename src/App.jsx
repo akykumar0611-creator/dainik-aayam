@@ -65,11 +65,14 @@ function formatShortDate(isoDate) {
   }
 }
 
+const PAGE_SIZE = 12;
+
 export default function App() {
   const [topic, setTopic] = useState('all');
   const [dateFilter, setDateFilter] = useState('all');
   const [showSaved, setShowSaved] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeLegalPage, setActiveLegalPage] = useState(null);
   const [activeArticle, setActiveArticle] = useState(() => {
     if (typeof window === 'undefined') return null;
@@ -80,6 +83,10 @@ export default function App() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
   const [aiOpen, setAiOpen] = useState(false);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [topic, dateFilter, showSaved, searchQuery]);
 
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'light';
@@ -574,7 +581,7 @@ export default function App() {
           </div>
         ) : (
           <section className="news-grid" aria-label="Published articles">
-            {gridArticles.map((article) => {
+            {gridArticles.slice(0, visibleCount).map((article) => {
               const isSaved = savedSet.has(article.id);
               return (
                 <article key={article.id} className="news-card">
@@ -663,6 +670,18 @@ export default function App() {
               );
             })}
           </section>
+        )}
+
+        {visibleArticles.length > 0 && gridArticles.length > visibleCount && (
+          <div className="load-more-wrap">
+            <button
+              type="button"
+              className="load-more-btn"
+              onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+            >
+              Load more
+            </button>
+          </div>
         )}
       </main>
 
@@ -757,6 +776,8 @@ export default function App() {
 
       <ArticleReaderModal
         article={activeArticle}
+        allArticles={ARTICLES}
+        onSelectArticle={openArticle}
         onClose={closeArticle}
       />
 
