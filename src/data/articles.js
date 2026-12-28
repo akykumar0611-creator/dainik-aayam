@@ -13,7 +13,7 @@ export const ARTICLES = [
     "date": "2026-12-28",
     "readTime": "9 min read",
     "featured": true,
-    "image": "/images/boj-rates-japan-2026.jpg",
+    "image": "/images/boj-rates-japan-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "For nearly three decades, Japan stood apart from the global financial cycle as the world's anchor of ultra-low—and later negative—interest rates. Cheap yen funding quietly financed investments from Wall Street equities to emerging-market bonds across Asia and Latin America. That era is steadily receding. Following its December 2026 monetary policy decision raising the short-term policy rate to around 1.5%, the Bank of Japan (BoJ) published its Summary of Opinions on 28 December 2026, underscoring a decisive debate over how far Tokyo must go to keep inflation anchored near 2% without stalling a moderate economic recovery.",
@@ -87,7 +87,7 @@ export const ARTICLES = [
     "date": "2026-12-28",
     "readTime": "9 min read",
     "featured": true,
-    "image": "/images/unifil-drawdown-2026.jpg",
+    "image": "/images/unifil-drawdown-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "On 31 December 2026, one of the United Nations' longest-running peacekeeping deployments reaches its formal mandate expiration. Established nearly half a century ago to buffer southern Lebanon from recurring cross-border conflict, the United Nations Interim Force in Lebanon (UNIFIL) is now transitioning into a structured drawdown following Security Council Resolution 2844 (2026). The exit closes a defining chapter in multilateral crisis management—and leaves regional governments confronting a far more uncertain security architecture along the Israel–Lebanon frontier.",
@@ -163,7 +163,7 @@ export const ARTICLES = [
     "date": "2026-12-28",
     "readTime": "9 min read",
     "featured": false,
-    "image": "/images/eu-sanctions-2026.jpg",
+    "image": "/images/eu-sanctions-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "For nearly five years, the European Union's sanctions architecture against Russia carried a recurring political vulnerability: every six months, all 27 member states had to agree unanimously to roll the measures forward. On 17 December 2026, the Council of the European Union fundamentally altered that rhythm. Through its 22nd package of sanctions—anchored by Council Regulation (EU) 2026/2828—Brussels extended core restrictive measures for 36 months, locking them in until the end of December 2029 while further restricting financial networks, revenue streams and market access.",
@@ -235,7 +235,7 @@ export const ARTICLES = [
     "date": "2026-12-28",
     "readTime": "9 min read",
     "featured": false,
-    "image": "/images/wto-brazil-us-2026.jpg",
+    "image": "/images/wto-brazil-us-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "On 17 December 2026, the World Trade Organization's Dispute Settlement Body (DSB) agreed to establish a formal panel to review additional U.S. customs duties imposed on products from Brazil following two investigations under Section 301 of the U.S. Trade Act of 1974. At first glance, it is a bilateral tariff dispute between the Western Hemisphere's two largest economies. In reality, the case strikes at a core question of twenty-first-century trade: can multilateral rules still restrain unilateral tariff action by major powers?",
@@ -305,7 +305,7 @@ export const ARTICLES = [
     "date": "2026-12-28",
     "readTime": "9 min read",
     "featured": false,
-    "image": "/images/imf-senegal-2026.jpg",
+    "image": "/images/imf-senegal-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "Across much of the developing world, public finance in the mid-2020s is defined by a painful squeeze: global interest rates remain elevated, Eurobond market borrowing is costly, and debt-service bills compete directly with infrastructure, healthcare and education. Against that backdrop, the International Monetary Fund (IMF) Executive Board's approval on 21 December 2026 of a new 36-month, US$2.0 billion Extended Credit Facility (ECF) for Senegal illustrates how multilateral lending anchors fiscal stabilization—and why reform execution matters as much as headline financing.",
@@ -370,7 +370,7 @@ export const ARTICLES = [
     "date": "2026-12-28",
     "readTime": "8 min read",
     "featured": false,
-    "image": "/images/un-transition-2026.jpg",
+    "image": "/images/un-transition-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "Choosing the Secretary-General of the United Nations is one of the most consequential—and opaque—acts in global diplomacy. While the Secretary-General commands no army and cannot pass binding laws, the office sits at the center of humanitarian coordination, peace mediation, budget stewardship and crisis diplomacy affecting nearly two hundred member states. On 21 December 2026, the Security Council adopted Resolution 2846 (2026) by acclamation, recommending that the General Assembly appoint Catherine Pollard as Caretaker Secretary-General—a rare institutional bridge underscoring both the necessity of administrative continuity and the difficulty of forging great-power consensus.",
@@ -437,7 +437,7 @@ export const ARTICLES = [
     "date": "2026-12-27",
     "readTime": "10 min read",
     "featured": true,
-    "image": "/images/fed-ecb-rates-2026.jpg",
+    "image": "/images/fed-ecb-rates-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "Within a single eight-day window in December 2026, two of the world's most influential central banks moved in the same direction. First, on 9 December 2026, the U.S. Federal Reserve's Federal Open Market Committee (FOMC) voted unanimously (12–0) to raise its benchmark federal funds target range by 25 basis points to 4.00%–4.25%. Eight days later, on 17 December 2026, the European Central Bank's (ECB) Governing Council lifted its three key policy rates by 25 basis points, taking effect on 23 December 2026.",
@@ -515,7 +515,7 @@ export const ARTICLES = [
     "date": "2026-12-27",
     "readTime": "11 min read",
     "featured": false,
-    "image": "/images/ai-chip-controls-2026.jpg",
+    "image": "/images/ai-chip-controls-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "For decades, export controls were mostly about physical objects crossing borders: fighter jets, missile guidance parts, nuclear centrifuges or encrypted hardware sealed in crates. Artificial intelligence broke that assumption. Even if a cutting-edge chip never lands in a restricted country, a developer sitting abroad can rent thousands of those chips over the internet through a cloud data centre and train the same advanced model remotely.",
@@ -595,7 +595,7 @@ export const ARTICLES = [
     "date": "2026-12-27",
     "readTime": "11 min read",
     "featured": true,
-    "image": "/images/india-eu-fta-2026.jpg",
+    "image": "/images/india-eu-fta-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "When two major economies sign a Free Trade Agreement (FTA), public attention usually centres on one simple question: which products will become cheaper? Yet in twenty-first-century trade diplomacy, cutting customs duties at the border is only the opening chapter. The real winners and losers are often decided by technical regulations, factory emissions, paperwork on where raw materials came from, and whether skilled workers can move across borders.",
@@ -742,7 +742,7 @@ export const ARTICLES = [
     "date": "2026-12-27",
     "readTime": "10 min read",
     "featured": false,
-    "image": "/images/india-fiscal-capex-2026.jpg",
+    "image": "/images/india-fiscal-capex-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "Think of a government’s annual budget like the finances of a large household—with one crucial difference. A household must live strictly within its income and savings. A sovereign government can borrow for decades, invest in nation-building assets and tax future economic growth. Yet if it borrows too recklessly, interest bills swell, inflation can rise and private businesses get squeezed out of the credit market.",
@@ -874,7 +874,7 @@ export const ARTICLES = [
     "date": "2026-12-27",
     "readTime": "11 min read",
     "featured": false,
-    "image": "/images/un-peacekeeping-2026.jpg",
+    "image": "/images/un-peacekeeping-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "Whenever a fragile truce takes hold in a war zone, world leaders often look toward one familiar symbol: soldiers in blue helmets separating rival armies and protecting displaced families. Yet the United Nations has no standing army, no independent tax revenue and no authority to deploy a single soldier without the agreement of sovereign states.",
@@ -983,7 +983,7 @@ export const ARTICLES = [
     "date": "2026-12-27",
     "readTime": "10 min read",
     "featured": false,
-    "image": "/images/indian-railways-kavach-2026.jpg",
+    "image": "/images/indian-railways-kavach-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "Every day, Indian Railways moves millions of passengers and vast quantities of coal, grain, steel and containers across roughly 68,000 route kilometres of track. Unlike cars on a highway, a heavy express train travelling at 130 km/h cannot swerve out of trouble—and needs more than a kilometre to come to a full stop. That simple law of physics is why railway safety depends on layered systems designed so no single human mistake causes a disaster.",
@@ -1096,7 +1096,7 @@ export const ARTICLES = [
     "date": "2026-12-27",
     "readTime": "10 min read",
     "featured": false,
-    "image": "/images/india-nepal-border-2026.jpg",
+    "image": "/images/india-nepal-border-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
       "Most international frontiers in South Asia are defined by barbed wire, floodlights and strict visa checkpoints. The roughly 1,751-kilometre border shared by India and Nepal stands apart as one of the world’s rarest diplomatic arrangements: citizens of both countries cross daily without passports or visas to visit family, run businesses, study in universities and earn livelihoods.",
@@ -1200,7 +1200,7 @@ export const ARTICLES = [
     date: '2026-12-26',
     readTime: '7 min read',
     featured: false,
-    image: '/images/model-bit-2026.jpg',
+    image: '/images/model-bit-2026.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'When a foreign company decides to invest billions in a factory, port or power plant inside another country, it asks one practical question before signing a single cheque: if government rules suddenly change—or a tax dispute erupts—who guarantees a fair outcome?',
@@ -1289,7 +1289,7 @@ export const ARTICLES = [
     date: '2026-12-26',
     readTime: '6 min read',
     featured: true,
-    image: '/images/rural-work-drought-2026.jpg',
+    image: '/images/rural-work-drought-2026.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'In rural India, a weak monsoon does more than cut crop yields—it wipes out daily wage work for landless labourers and small farmers. That is why statutory rural employment programmes function as one of India’s most important economic safety nets.',
@@ -1373,7 +1373,7 @@ export const ARTICLES = [
     date: '2026-12-26',
     readTime: '7 min read',
     featured: false,
-    image: '/images/judicial-collegium-india.jpg',
+    image: '/images/judicial-collegium-india.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Who should appoint the judges who sit in India’s Supreme Court and High Courts? If the government holds the sole power, critics fear a “committed judiciary.” If judges alone hold the power, critics warn of an opaque, closed circle. That constitutional tug-of-war defines India’s Collegium system.',
@@ -1457,7 +1457,7 @@ export const ARTICLES = [
     date: '2026-12-26',
     readTime: '6 min read',
     featured: false,
-    image: '/images/india-ai-regulation-2026.jpg',
+    image: '/images/india-ai-regulation-2026.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Artificial intelligence is no longer just a chatbot answering trivia—it is drafting legal notes, diagnosing scans, approving loans and even taking autonomous actions across software systems. That shift raises a pressing governance question for India: are existing IT and privacy laws enough, or does AI need dedicated rules?',
@@ -1535,7 +1535,7 @@ export const ARTICLES = [
     date: '2026-12-26',
     readTime: '6 min read',
     featured: false,
-    image: '/images/how-repo-rate-works.jpg',
+    image: '/images/how-repo-rate-works.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Few numbers shape everyday Indian household finances as quietly—and powerfully—as the repo rate. When the Reserve Bank of India raises or lowers it, home-loan borrowers watch their EMIs shift, senior citizens track fixed-deposit rates and businesses recalculate expansion plans.',
@@ -1619,7 +1619,7 @@ export const ARTICLES = [
     date: '2026-12-25',
     readTime: '7 min read',
     featured: true,
-    image: '/images/india-banking-cyberattacks.jpg',
+    image: '/images/india-banking-cyberattacks.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Hundreds of millions of Indians now send money, pay bills and run businesses from a phone screen. When a major bank temporarily pauses online transfers after a suspected cyber incident, it naturally raises a bigger question: how safe is digital banking in India—and what actually happens behind the scenes to protect your money?',
@@ -1737,7 +1737,7 @@ export const ARTICLES = [
     date: '2026-12-25',
     readTime: '7 min read',
     featured: true,
-    image: '/images/psu-banking-bill-2026.jpg',
+    image: '/images/psu-banking-bill-2026.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Public sector banks (PSBs)—led by the State Bank of India—anchor India’s financial system, from rural branches and agricultural credit to infrastructure lending. Yet the laws governing them were written decades ago, long before global capital flows, digital banking and complex cyber risks reshaped modern finance.',
@@ -1832,7 +1832,7 @@ export const ARTICLES = [
     date: '2026-12-25',
     readTime: '7 min read',
     featured: true,
-    image: '/images/strait-of-hormuz-2026.jpg',
+    image: '/images/strait-of-hormuz-2026.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A map of global energy shows a startling vulnerability: millions of barrels of crude oil and cargoes of liquefied natural gas (LNG) produced across the Gulf must squeeze through a narrow curve of water only about 33 kilometres wide at its tightest point. That passage is the Strait of Hormuz.',
@@ -1914,7 +1914,7 @@ export const ARTICLES = [
     date: '2026-12-25',
     readTime: '5 min read',
     featured: false,
-    image: '/images/catherine-pollard-un-2026.jpg',
+    image: '/images/catherine-pollard-un-2026.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'In 81 years of United Nations history, nine men have served as Secretary-General—and never a woman. That barrier finally broke this week, though not in the way advocates had hoped: not through a full five-year mandate, but through an emergency two-month stopgap born of great-power deadlock.',
@@ -1988,7 +1988,7 @@ export const ARTICLES = [
     date: '2026-12-25',
     readTime: '6 min read',
     featured: false,
-    image: '/images/ukraine-christmas-truce-2026.jpg',
+    image: '/images/ukraine-christmas-truce-2026.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Even in long, exhausting wars, leaders sometimes agree to quiet the guns for a holiday. Such pauses give civilians a rare breath and test whether diplomacy still has a pulse—but history shows they are also extraordinarily fragile.',
@@ -2064,7 +2064,7 @@ export const ARTICLES = [
     date: '2026-12-25',
     readTime: '5 min read',
     featured: false,
-    image: '/images/rbi-inflation-dec-2026.jpg',
+    image: '/images/rbi-inflation-dec-2026.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A growing economy usually feels like pure good news. Yet when strong domestic demand collides with volatile global energy prices and sticky food costs, policymakers face a delicate balancing act: cooling inflation without choking growth.',
@@ -2145,7 +2145,7 @@ export const ARTICLES = [
     date: '2026-12-24',
     readTime: '7 min read',
     featured: true,
-    image: '/images/pak-afghan-airstrikes.jpg',
+    image: '/images/pak-afghan-airstrikes.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'For decades, Pakistan’s security establishment viewed Afghanistan through the doctrine of “strategic depth”—the idea that a friendly government in Kabul would give Islamabad secure western flanks and leverage across the region. Today, that doctrine has effectively collapsed into open cross-border military confrontation.',
@@ -2235,7 +2235,7 @@ export const ARTICLES = [
     date: '2026-12-24',
     readTime: '6 min read',
     featured: true,
-    image: '/images/us-china-trade-truce.jpg',
+    image: '/images/us-china-trade-truce.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'When the world’s two largest economies threaten each other with escalating tariffs and export bans, every port, factory floor and household budget across the globe feels the tremor. This week, Washington and Beijing hit pause once again—but neither side is pretending the deeper rivalry is over.',
@@ -2327,7 +2327,7 @@ export const ARTICLES = [
     date: '2026-12-24',
     readTime: '6 min read',
     featured: false,
-    image: '/images/eisenkot-trump-west-asia.jpg',
+    image: '/images/eisenkot-trump-west-asia.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A change of leadership in Jerusalem rarely stays a domestic story. When Gadi Eisenkot, a former Israeli military chief leading a fragile minority coalition, took office on December 10, 2026 after ousting Benjamin Netanyahu, capitals from Washington and London to Tehran and New Delhi immediately began recalculating.',
@@ -2408,7 +2408,7 @@ export const ARTICLES = [
     date: '2026-12-24',
     readTime: '6 min read',
     featured: false,
-    image: '/images/meity-meta-takedowns.jpg',
+    image: '/images/meity-meta-takedowns.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'When a law gives social media platforms just three hours to take down flagged content—or risk losing legal immunity for everything posted by hundreds of millions of users—what happens? Platforms stop relying on slow human judgment and hand the keys to automated filters.',
@@ -2492,7 +2492,7 @@ export const ARTICLES = [
     date: '2026-12-24',
     readTime: '5 min read',
     featured: false,
-    image: '/images/anti-doping-bill-2026.jpg',
+    image: '/images/anti-doping-bill-2026.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'When a young athlete fails a dope test, headlines almost always show the athlete’s name. Far less visible are the backroom suppliers, unscrupulous coaches and underground networks selling banned steroids and performance-enhancing drugs in gyms and hostels.',
@@ -2577,7 +2577,7 @@ export const ARTICLES = [
     date: '2026-12-23',
     readTime: '6 min read',
     featured: true,
-    image: '/images/gst-amendment-bills.jpg',
+    image: '/images/gst-amendment-bills.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'For nearly a decade, small traders, accountants and mid-sized manufacturers have raised the same complaint about India’s Goods and Services Tax (GST): compliance was meant to be simple, yet the threat of harsh notices, highway detentions and arrest hung heavily over routine disputes.',
@@ -2669,7 +2669,7 @@ export const ARTICLES = [
     date: '2026-12-23',
     readTime: '5 min read',
     featured: true,
-    image: '/images/supplementary-grants.jpg',
+    image: '/images/supplementary-grants.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A national budget is prepared months before the financial year begins, using assumptions about global oil prices, monsoon strength, gas costs and tax collections. When reality shifts mid-year, the government cannot simply withdraw extra money from the treasury on its own.',
@@ -2753,7 +2753,7 @@ export const ARTICLES = [
     date: '2026-12-23',
     readTime: '6 min read',
     featured: false,
-    image: '/images/oci-protest-rules.jpg',
+    image: '/images/oci-protest-rules.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Who has the right to protest in India, and where does the legal line sit between Indian citizens, Overseas Citizens of India (OCIs) and foreign nationals? A new notification from the Union Home Ministry has brought that constitutional question back into sharp focus.',
@@ -2837,7 +2837,7 @@ export const ARTICLES = [
     date: '2026-12-23',
     readTime: '6 min read',
     featured: false,
-    image: '/images/agriculture-concurrent-list.jpg',
+    image: '/images/agriculture-concurrent-list.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Agriculture employs roughly 43 per cent of India’s workforce and feeds 1.4 billion people. Yet whenever India debates a nationwide farm reform—from procurement rules to climate resilience—one constitutional fact shapes the entire conversation: agriculture is primarily a State subject.',
@@ -2931,7 +2931,7 @@ export const ARTICLES = [
     date: '2026-12-23',
     readTime: '6 min read',
     featured: false,
-    image: '/images/aravalli-hills.jpg',
+    image: '/images/aravalli-hills.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'Stretching across northern and western India, the Aravalli range is one of the world’s oldest mountain systems. It acts as a natural shield against desertification from the Thar, recharges aquifers beneath arid districts, and regulates heat and dust around the National Capital Region.',
@@ -3021,7 +3021,7 @@ export const ARTICLES = [
     date: '2026-12-22',
     readTime: '5 min read',
     featured: true,
-    image: '/images/health-insurance-claim.jpg',
+    image: '/images/health-insurance-claim.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'A family member is in hospital. You have paid your premiums on time and expect the insurer to take care of the bill. Then comes a message: claim rejected.',
@@ -3119,7 +3119,7 @@ export const ARTICLES = [
     date: '2026-12-22',
     readTime: '6 min read',
     featured: true,
-    image: '/images/india-trade-bet.jpg',
+    image: '/images/india-trade-bet.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       'For an exporter, a few percentage points of import tax can decide who wins an order. A buyer in London or Berlin compares prices from several countries, and the supplier facing a higher tariff starts at a disadvantage.',
@@ -3233,7 +3233,7 @@ export const ARTICLES = [
     date: '2026-12-22',
     readTime: '5 min read',
     featured: true,
-    image: '/images/core-sector.jpg',
+    image: '/images/core-sector.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       '## Why Is It in the News?',
@@ -3369,7 +3369,7 @@ export const ARTICLES = [
     date: '2026-12-22',
     readTime: '5 min read',
     featured: true,
-    image: '/images/coal-mine-safety.jpg',
+    image: '/images/coal-mine-safety.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       '## Why Is It in the News?',
@@ -3477,7 +3477,7 @@ export const ARTICLES = [
     date: '2026-12-22',
     readTime: '6 min read',
     featured: true,
-    image: '/images/mekedatu.jpg',
+    image: '/images/mekedatu.webp',
     imageCredit: 'Editorial Photo: The Strategic Folio',
     body: [
       '## Why Is It in the News?',
@@ -3625,7 +3625,7 @@ export const ARTICLES = [
     date: '2026-12-22',
     readTime: '4 min read',
     featured: true,
-    image: '/images/slow-journalism.jpg',
+    image: '/images/slow-journalism.webp',
     imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Most modern news websites compete on speed rather than clarity. Push notifications fire every few minutes, identical stories are rewritten across dozens of portals, and the reader is left with plenty of noise but very little context.',
@@ -3669,7 +3669,7 @@ export const ARTICLES = [
     author: 'The Strategic Folio Editorial',
     date: '2026-12-21',
     readTime: '5 min read',
-    image: '/images/upi-india.jpg',
+    image: '/images/upi-india.webp',
     imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Until just a few years ago, sending money instantly required bank account numbers, IFSC codes, or carrying cash. Today, scanning a simple QR code or entering a mobile number completes a secure payment in seconds.',
@@ -3714,7 +3714,7 @@ export const ARTICLES = [
     author: 'The Strategic Folio Editorial',
     date: '2026-12-20',
     readTime: '5 min read',
-    image: '/images/inflation.jpg',
+    image: '/images/inflation.webp',
     imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Inflation simply measures how quickly average prices rise over time. When headline inflation is reported at a certain percentage, it reflects a weighted basket of goods and services — including food, housing, fuel, healthcare, and education.',
@@ -3759,7 +3759,7 @@ export const ARTICLES = [
     author: 'The Strategic Folio Editorial',
     date: '2026-12-19',
     readTime: '4 min read',
-    image: '/images/ai-basics.jpg',
+    image: '/images/ai-basics.webp',
     imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Artificial intelligence (AI) is everywhere in the news today. In plain terms, AI refers to computer systems trained on large amounts of data to recognize patterns and help with writing, translation, summarizing information, and answering questions.',
@@ -3803,7 +3803,7 @@ export const ARTICLES = [
     author: 'The Strategic Folio Editorial',
     date: '2026-12-18',
     readTime: '3 min read',
-    image: '/images/misinformation.jpg',
+    image: '/images/misinformation.webp',
     imageCredit: 'Illustration: The Strategic Folio Editorial',
     body: [
       'Most false claims shared online are not sophisticated fakes — they are often old images given a new caption, short video clips taken out of context, or exaggerated headlines designed to trigger anger or fear.',

@@ -426,7 +426,11 @@ export default function App() {
                       src={leadArticle.image}
                       alt={leadArticle.title}
                       className="hero-img"
+                      width="1024"
+                      height="576"
                       loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
                     />
                   </button>
                 )}
@@ -523,7 +527,10 @@ export default function App() {
                           src={item.image}
                           alt={item.title}
                           className="mag-side-thumb"
-                          loading="eager"
+                          width="1024"
+                          height="576"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </button>
                     )}
@@ -592,7 +599,10 @@ export default function App() {
                           src={article.image}
                           alt={article.title}
                           className="article-card-img"
+                          width="1024"
+                          height="576"
                           loading="lazy"
+                          decoding="async"
                         />
                       </button>
                     )}
