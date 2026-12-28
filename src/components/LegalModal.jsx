@@ -26,7 +26,6 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
   const email = SITE_CONFIG.contactEmail;
   const domain = SITE_CONFIG.domain;
   const name = SITE_CONFIG.name;
-  const parentOrg = SITE_CONFIG.parentOrg;
 
   return (
     <div
@@ -40,7 +39,7 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
         <div className="modal-header legal-modal-header">
           <div>
             <p className="legal-brand-kicker">
-              {parentOrg} · Institutional Information
+              Institutional Information
             </p>
             <h2>{name}</h2>
           </div>
@@ -73,8 +72,7 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               <h3>About {name}</h3>
               <p className="legal-lead">
                 <strong>{name}</strong> ({domain}) is an independent, English-language
-                journal of policy, geopolitics, and global economics—published under{' '}
-                <strong>{parentOrg}</strong>.
+                journal of policy, geopolitics, and global economics.
               </p>
               <p>
                 Built for readers who value clarity over breaking-news noise, we publish
@@ -118,13 +116,6 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 </div>
               </div>
 
-              <h4>Published Under {parentOrg}</h4>
-              <p>
-                <strong>{parentOrg}</strong> serves as the independent parent organisation
-                and publishing house behind {name}, providing long-term editorial and
-                operational stewardship across its digital publications and future
-                ventures.
-              </p>
 
               <div className="legal-meta-bar">
                 <span><strong>Format:</strong> Long-form Explainers</span>
@@ -137,7 +128,7 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
           {activePage === 'editorial' && (
             <>
               <h3>Editorial Policy, Sourcing &amp; Corrections</h3>
-              <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
+              <p className="legal-updated">Effective Date: December 2026</p>
               <p className="legal-lead">
                 Our editorial charter reflects internationally recognized journalism
                 principles: primary-source accuracy, impartial balance, right of reply,
@@ -200,9 +191,9 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
           {activePage === 'copyright' && (
             <>
               <h3>Copyright, Fair Dealing &amp; Takedown Policy</h3>
-              <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
+              <p className="legal-updated">Effective Date: December 2026</p>
               <p className="legal-lead">
-                {name} and {parentOrg} respect intellectual property rights worldwide
+                {name} respects intellectual property rights worldwide
                 under the <strong>Berne Convention</strong>, applicable international
                 frameworks (including U.S. <strong>DMCA</strong> notice-and-takedown
                 principles), and the <strong>Indian Copyright Act, 1957</strong>.
@@ -213,7 +204,7 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 <li>
                   <strong>Original Content:</strong> All original explainers, analytical
                   frameworks, summaries, editorial layouts, and brand assets published on{' '}
-                  {domain} are owned by {parentOrg} ({name}).
+                  {domain} are owned by {name}.
                 </li>
                 <li>
                   <strong>Sharing &amp; Citation:</strong> Readers, educators, and
@@ -260,9 +251,9 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
           {activePage === 'privacy' && (
             <>
               <h3>Privacy Policy</h3>
-              <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
+              <p className="legal-updated">Effective Date: December 2026</p>
               <p className="legal-lead">
-                {name} ({domain}), operated by {parentOrg}, respects reader privacy
+                {name} ({domain}) respects reader privacy
                 worldwide in alignment with the <strong>EU/UK GDPR</strong>,{' '}
                 <strong>California CCPA/CPRA</strong> principles, and India&apos;s{' '}
                 <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>.
@@ -337,10 +328,10 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
           {activePage === 'terms' && (
             <>
               <h3>Terms of Use &amp; Legal Disclaimer</h3>
-              <p className="legal-updated">Effective Date: December 2026 · {parentOrg}</p>
+              <p className="legal-updated">Effective Date: December 2026</p>
               <p className="legal-lead">
                 By accessing or using {domain}, you agree to be bound by the terms set
-                out below governing {name}, a publication of {parentOrg}.
+                out below governing {name}.
               </p>
 
               <ul>
@@ -362,8 +353,8 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 <li>
                   <strong>No Warranties &amp; Limitation of Liability:</strong> {domain}{' '}
                   and its optional AI features are provided on an &ldquo;as is&rdquo;
-                  basis without warranties of any kind. Neither {name} nor {parentOrg}{' '}
-                  is liable for any direct or indirect loss arising from reliance on
+                  basis without warranties of any kind. {name} is not liable for any
+                  direct or indirect loss arising from reliance on
                   published content, AI-generated summaries, or external links.
                 </li>
                 <li>
@@ -401,9 +392,6 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               <div className="legal-contact-box">
                 <p>
                   <strong>Publication:</strong> {name} ({domain})
-                </p>
-                <p>
-                  <strong>Parent Organisation:</strong> {parentOrg}
                 </p>
                 <p>
                   <strong>Editorial Desk:</strong> Global Policy, Geopolitics &amp;

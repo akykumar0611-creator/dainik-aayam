@@ -6,7 +6,6 @@ export const SITE_CONFIG = {
   contactEmail: 'contact@strategicfolio.com',
   owner: 'Akhil Kumar',
   ownerRole: 'Owner, Editor & Grievance Officer',
-  parentOrg: 'Kalparyn Group',
   location: 'Rewari, Haryana, India',
 };
 
