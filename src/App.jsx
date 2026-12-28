@@ -675,25 +675,10 @@ export default function App() {
         )}
       </main>
 
-      <section className="mag-manifesto" aria-label="Editorial promise">
-        <div className="container mag-manifesto-inner">
-          <p className="mag-manifesto-quote">
-            &ldquo;Fewer stories, deeper clarity.&rdquo;
-          </p>
-          <p className="mag-manifesto-sub">
-            {SITE_CONFIG.name} is an independent global journal publishing research-based
-            explainers on geopolitics, economics, public policy, trade, technology,
-            security and energy—citing verifiable public sources.
-          </p>
-        </div>
-      </section>
-
       <footer className="site-footer">
         <div className="container footer-inner">
           <div className="footer-links">
-            <strong>
-              © 2026 {SITE_CONFIG.name} · Published at {SITE_CONFIG.domain}
-            </strong>
+            <strong>© 2026 {SITE_CONFIG.name}</strong>
             {LEGAL_TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -706,11 +691,8 @@ export default function App() {
             ))}
           </div>
           <p className="footer-disclaimer">
-            {SITE_CONFIG.name} ({SITE_CONFIG.domain}) is an independent, English-language
-            global journal publishing research-based explainers on policy, geopolitics,
-            economy, trade, technology, security and energy. Contact{' '}
-            <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>{' '}
-            for feedback or corrections.
+            Editorial, corrections &amp; inquiries:{' '}
+            <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>
           </p>
         </div>
       </footer>
