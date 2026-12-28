@@ -686,12 +686,12 @@ export default function App() {
                   fill="none"
                   aria-hidden="true"
                 >
-                  <rect width="64" height="64" fill="#FAF9F6" />
+                  <rect width="64" height="64" fill="#0F172A" />
                   <text
                     x="32"
                     y="39"
                     textAnchor="middle"
-                    fill="#0F172A"
+                    fill="#FAF9F6"
                     fontFamily="'Playfair Display', 'Libre Baskerville', Georgia, serif"
                     fontSize="30"
                     fontWeight="700"
