@@ -1198,6 +1198,25 @@ body {
   color: var(--text-subtle);
 }
 
+.footer-emails {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.footer-email-label {
+  font-size: 0.76rem;
+  color: var(--text-subtle);
+  min-width: 58px;
+}
+
 .footer-email {
   font-size: 0.82rem;
   font-weight: 500;

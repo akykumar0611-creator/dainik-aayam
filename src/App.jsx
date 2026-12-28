@@ -714,9 +714,25 @@ export default function App() {
                 <span className="footer-wordmark">{SITE_CONFIG.wordmark}</span>
               </div>
               <p className="footer-tagline">{SITE_CONFIG.tagline}</p>
-              <a className="footer-email" href={`mailto:${SITE_CONFIG.contactEmail}`}>
-                {SITE_CONFIG.contactEmail}
-              </a>
+              <div className="footer-emails">
+                <div className="footer-email-row">
+                  <span className="footer-email-label">Editorial:</span>
+                  <a className="footer-email" href={`mailto:${SITE_CONFIG.contactEmail}`}>
+                    {SITE_CONFIG.contactEmail}
+                  </a>
+                </div>
+                <div className="footer-email-row">
+                  <span className="footer-email-label">Business:</span>
+                  <a
+                    className="footer-email"
+                    href={`mailto:${SITE_CONFIG.businessEmail}?subject=${encodeURIComponent(
+                      `Business Inquiry — ${SITE_CONFIG.name}`
+                    )}`}
+                  >
+                    {SITE_CONFIG.businessEmail}
+                  </a>
+                </div>
+              </div>
             </div>
 
             <div className="footer-col">
