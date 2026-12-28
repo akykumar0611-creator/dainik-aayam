@@ -7,6 +7,8 @@ export const SITE_CONFIG = {
   businessEmail: 'business@strategicfolio.com',
   xHandle: '@StrategicFolio_',
   xUrl: 'https://x.com/StrategicFolio_',
+  linkedinLabel: 'The Strategic Folio',
+  linkedinUrl: 'https://www.linkedin.com/company/strategicfolio/',
   owner: 'Akhil Kumar',
   ownerRole: 'Owner, Editor & Grievance Officer',
   location: 'Rewari, Haryana, India',
