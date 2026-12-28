@@ -2110,7 +2110,7 @@ body {
 .mag-dateline-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   padding: 7px 24px;
   font-size: 0.69rem;

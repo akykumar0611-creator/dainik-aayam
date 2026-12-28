@@ -238,8 +238,7 @@ export default function App() {
       <header className="site-header">
         <div className="mag-dateline">
           <div className="container mag-dateline-inner">
-            <span>{todayDate || 'Global Edition'}</span>
-            <span>Global Edition · {SITE_CONFIG.domain}</span>
+            <span className="mag-dateline-center">{todayDate}</span>
           </div>
         </div>
 
