@@ -1914,6 +1914,7 @@ body {
 .hero-img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 10px;
@@ -1924,6 +1925,7 @@ body {
 .article-card-img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 8px;
