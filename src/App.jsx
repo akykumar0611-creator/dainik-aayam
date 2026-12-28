@@ -732,6 +732,17 @@ export default function App() {
                     {SITE_CONFIG.businessEmail}
                   </a>
                 </div>
+                <div className="footer-email-row">
+                  <span className="footer-email-label">X:</span>
+                  <a
+                    className="footer-email"
+                    href={SITE_CONFIG.xUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {SITE_CONFIG.xHandle}
+                  </a>
+                </div>
               </div>
             </div>
 
