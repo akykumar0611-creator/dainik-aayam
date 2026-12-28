@@ -677,23 +677,84 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <div className="footer-links">
-            <strong>© 2026 {SITE_CONFIG.name}</strong>
-            {LEGAL_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                className="footer-link-btn"
-                onClick={() => setActiveLegalPage(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <div className="footer-brand-lockup">
+                <svg
+                  className="footer-logo"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect width="64" height="64" fill="#FAF9F6" />
+                  <text
+                    x="32"
+                    y="39"
+                    textAnchor="middle"
+                    fill="#0F172A"
+                    fontFamily="'Playfair Display', 'Libre Baskerville', Georgia, serif"
+                    fontSize="30"
+                    fontWeight="700"
+                    letterSpacing="1"
+                  >
+                    SF
+                  </text>
+                  <rect x="18" y="46" width="28" height="3" fill="#991B1B" />
+                </svg>
+                <span className="footer-wordmark">{SITE_CONFIG.wordmark}</span>
+              </div>
+              <p className="footer-tagline">{SITE_CONFIG.tagline}</p>
+              <a className="footer-email" href={`mailto:${SITE_CONFIG.contactEmail}`}>
+                {SITE_CONFIG.contactEmail}
+              </a>
+            </div>
+
+            <div className="footer-col">
+              <h4 className="footer-heading">Desks</h4>
+              <ul className="footer-list">
+                {GLOBAL_TOPICS.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      className="footer-nav-btn"
+                      onClick={() => {
+                        setShowSaved(false);
+                        setDateFilter('all');
+                        setSearchQuery('');
+                        setTopic(item.id);
+                        closeArticle();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="footer-col">
+              <h4 className="footer-heading">Publication</h4>
+              <ul className="footer-list">
+                {LEGAL_TABS.map((tab) => (
+                  <li key={tab.id}>
+                    <button
+                      type="button"
+                      className="footer-nav-btn"
+                      onClick={() => setActiveLegalPage(tab.id)}
+                    >
+                      {tab.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <p className="footer-disclaimer">
-            Editorial, corrections &amp; inquiries:{' '}
-            <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>
-          </p>
+
+          <div className="footer-bottom">
+            <span>© 2026 {SITE_CONFIG.name}. All rights reserved.</span>
+            <span>{SITE_CONFIG.domain}</span>
+          </div>
         </div>
       </footer>
 
