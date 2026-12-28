@@ -754,6 +754,17 @@ export default function App() {
                     {SITE_CONFIG.linkedinLabel}
                   </a>
                 </div>
+                <div className="footer-email-row">
+                  <span className="footer-email-label">RSS:</span>
+                  <a
+                    className="footer-email"
+                    href="/rss.xml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    rss.xml
+                  </a>
+                </div>
               </div>
             </div>
 
