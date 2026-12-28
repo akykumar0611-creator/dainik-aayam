@@ -9,6 +9,8 @@ const FALLBACK_MODELS = [
 ];
 
 const MAX_MESSAGE_CHARS = 1200;
+const MAX_REQUEST_BYTES = 16 * 1024;
+const MAX_ARCHIVE_INDEX = 25;
 const MAX_HISTORY_MESSAGES = 12;
 const MAX_FOCUS_BODY_CHARS = 5500;
 const MAX_SECONDARY_BODY_CHARS = 1800;
@@ -17,18 +19,6 @@ const CORS_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Origin': 'https://strategicfolio.com',
 };
-
-function detectResponseLanguage(message = '') {
-  const hasDevanagari = /[\u0900-\u097F]/.test(message);
-  if (hasDevanagari) return 'hi';
-
-  const lower = message.toLowerCase();
-  const asksForHindi =
-    /\b(in hindi|hindi me|hindi mein|translate to hindi|explain in hindi)\b/.test(lower);
-  if (asksForHindi) return 'hi';
-
-  return 'en';
-}
 
 function extractSearchTerms(text = '') {
   const stopWords = new Set([
@@ -46,7 +36,6 @@ function extractSearchTerms(text = '') {
 }
 
 function buildArticleSearchText(article) {
-  const hi = article?.translations?.hi;
   return [
     article?.id || '',
     article?.date || '',
@@ -55,9 +44,6 @@ function buildArticleSearchText(article) {
     article?.title || '',
     article?.summary || '',
     ...(Array.isArray(article?.highlights) ? article.highlights : []),
-    hi?.title || '',
-    hi?.summary || '',
-    ...(Array.isArray(hi?.highlights) ? hi.highlights : []),
   ]
     .join(' ')
     .toLowerCase();
@@ -67,7 +53,6 @@ function rankArticlesForQuestion(question, allArticles, activeArticleId) {
   const terms = extractSearchTerms(question);
   const qLower = String(question || '').toLowerCase();
 
-  // Check if user asks about a specific date (e.g. "2026-12-24", "24 dec", "dec 24")
   const dateHints = [];
   const isoMatch = qLower.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
   if (isoMatch) dateHints.push(isoMatch[1]);
@@ -77,7 +62,7 @@ function rankArticlesForQuestion(question, allArticles, activeArticleId) {
   const scored = allArticles
     .filter((a) => a && a.id && a.id !== activeArticleId)
     .map((a) => {
-      const titleLower = `${a.title || ''} ${a.translations?.hi?.title || ''}`.toLowerCase();
+      const titleLower = String(a.title || '').toLowerCase();
       const haystack = buildArticleSearchText(a);
       let score = 0;
 
@@ -121,16 +106,31 @@ export async function handleChatRequest(request, env) {
     return new Response(
       JSON.stringify({
         reply:
-          'The free AI assistant is almost ready! In Cloudflare Workers, open Settings → Bindings → Add → Workers AI and set the variable name to "AI".',
+          'The AI research assistant is temporarily unavailable. Please browse all published explainers directly on the site.',
         unavailable: true,
       }),
       { status: 200, headers: CORS_HEADERS }
     );
   }
 
+  const contentLength = Number(request.headers.get('Content-Length') || 0);
+  if (contentLength > MAX_REQUEST_BYTES) {
+    return new Response(JSON.stringify({ error: 'Request too large.' }), {
+      status: 413,
+      headers: CORS_HEADERS,
+    });
+  }
+
   let body;
   try {
-    body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_REQUEST_BYTES) {
+      return new Response(JSON.stringify({ error: 'Request too large.' }), {
+        status: 413,
+        headers: CORS_HEADERS,
+      });
+    }
+    body = JSON.parse(raw);
   } catch {
     return new Response(JSON.stringify({ error: 'Invalid JSON request' }), {
       status: 400,
@@ -146,14 +146,19 @@ export async function handleChatRequest(request, env) {
     });
   }
 
-  const responseLang = detectResponseLanguage(userMessage);
-  const activeArticleId = body?.activeArticleId || body?.activeArticle?.id || null;
+  // Only trust server-side article records (never inject untrusted client objects into the system prompt)
+  const rawArticleId = body?.activeArticleId || body?.activeArticle?.id || null;
+  const activeArticleId = typeof rawArticleId === 'string' ? rawArticleId.trim().slice(0, 140) : null;
   const activeArticle = activeArticleId
-    ? ARTICLES.find((a) => a.id === activeArticleId) || body?.activeArticle || null
-    : body?.activeArticle || null;
+    ? ARTICLES.find((a) => a.id === activeArticleId) || null
+    : null;
 
-  // Compact index of ALL published articles on The Strategic Folio (full archive awareness)
-  const archiveLines = ARTICLES.map((item, idx) => {
+  // Bounded index of the most recent articles so prompt tokens stay fast and predictable as the archive grows
+  const recentArticles = [...ARTICLES]
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+    .slice(0, MAX_ARCHIVE_INDEX);
+
+  const archiveLines = recentArticles.map((item, idx) => {
     const title = String(item.title || '').trim().slice(0, 120);
     const tag = String(item.tag || '').trim().slice(0, 32);
     const date = String(item.date || '').trim();
@@ -191,12 +196,12 @@ export async function handleChatRequest(request, env) {
   const systemPrompt = [
     'You are The Strategic Folio AI, a sharp, deeply knowledgeable global research and reading assistant built into The Strategic Folio (strategicfolio.com).',
     languageRule,
-    'You have direct access to The Strategic Folio\'s published archive of strategic explainers (listed below by date) AND you can answer general-knowledge questions accurately across geopolitics, international relations, global economics, public policy, trade, investment, technology, strategic industries, security and energy worldwide.',
+    'You have direct access to The Strategic Folio\'s published archive of strategic explainers (recent index listed below by date) AND you can answer general-knowledge questions accurately across geopolitics, international relations, global economics, public policy, trade, investment, technology, strategic industries, security and energy worldwide.',
     'Do NOT state, count, or mention the total number of published articles or explainers on the website.',
     'When a question relates to one or more articles on The Strategic Folio, cite exact facts, dates, laws, institutions and figures accurately. You can also compare multiple articles or list articles published on a specific date.',
     'Write clearly with short headings or concise bullet points when helpful. Give thorough answers (up to ~400 words for complex/in-depth questions, shorter for simple ones). Never invent facts or fake sources.',
     '',
-    'FULL ARCHIVE — THE STRATEGIC FOLIO (newest first):',
+    'RECENT ARCHIVE — THE STRATEGIC FOLIO (newest first):',
     archiveLines.join('\n'),
     contextBlocks.length ? `\nDETAILED CONTEXT:\n${contextBlocks.join('\n\n')}` : '',
   ].join('\n');
@@ -246,8 +251,7 @@ export async function handleChatRequest(request, env) {
     }
   }
 
-  const errMsg = String(lastError?.message || '');
-  const lower = errMsg.toLowerCase();
+  const lower = String(lastError?.message || '').toLowerCase();
   const isQuota =
     lower.includes('limit') ||
     lower.includes('quota') ||
@@ -257,8 +261,8 @@ export async function handleChatRequest(request, env) {
   return new Response(
     JSON.stringify({
       reply: isQuota
-        ? 'The daily free AI limit has been reached for today. Please try again tomorrow — all articles above are still available 24/7!'
-        : `The free AI assistant is temporarily busy. Please try again in a moment.${errMsg ? ` (${errMsg.slice(0, 120)})` : ''}`,
+        ? 'The daily free AI limit has been reached for today. Please try again tomorrow — all articles above are still available 24/7.'
+        : 'The AI assistant is temporarily busy. Please try again in a moment.',
       unavailable: true,
     }),
     { status: 200, headers: CORS_HEADERS }

@@ -1,5 +1,6 @@
-const CACHE_NAME = 'strategic-folio-shell-v1';
+const CACHE_NAME = 'strategic-folio-shell-v2';
 const APP_SHELL = ['/', '/favicon.svg', '/manifest.webmanifest'];
+const SHELL_PATHS = new Set(APP_SHELL);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -26,13 +27,13 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Always hit the network for live news APIs and AI endpoints
+  // Always hit the network for live APIs and AI endpoints
   if (url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     fetch(request)
       .then((response) => {
-        if (response.ok && url.origin === self.location.origin) {
+        if (response.ok && url.origin === self.location.origin && SHELL_PATHS.has(url.pathname)) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
         }

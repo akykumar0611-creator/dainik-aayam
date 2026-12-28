@@ -1,5 +1,4 @@
 import { handleChatRequest } from '../functions/api/chat.js';
-import { handleTranslateRequest } from '../functions/api/translate.js';
 import { ARTICLES } from '../src/data/articles.js';
 
 const SITE_URL = 'https://strategicfolio.com';
@@ -16,6 +15,8 @@ const SECURITY_HEADERS = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self'; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
 };
 
 function getCorsHeaders(request) {
@@ -56,7 +57,7 @@ function escapeHtml(value = '') {
 function buildArticleSeoHtml(html, article) {
   const pageUrl = `${SITE_URL}/?article=${encodeURIComponent(article.id)}`;
   const title = `${article.title} — ${SITE_NAME}`;
-  const description = article.summary || `${article.title} — Read in English or Hindi on ${SITE_NAME}.`;
+  const description = article.summary || `${article.title} — Read on ${SITE_NAME}.`;
   const imageUrl = article.image
     ? article.image.startsWith('http')
       ? article.image
@@ -87,7 +88,7 @@ function buildArticleSeoHtml(html, article) {
       '@type': 'WebPage',
       '@id': pageUrl,
     },
-    inLanguage: ['en', 'hi'],
+    inLanguage: 'en',
   };
 
   const headInject = [
@@ -147,22 +148,22 @@ export default {
           headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS, ...corsHeaders },
         });
       }
+      const origin = request.headers.get('Origin');
+      if (origin && !ALLOWED_ORIGINS.has(origin)) {
+        return new Response(JSON.stringify({ error: 'Forbidden origin' }), {
+          status: 403,
+          headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS },
+        });
+      }
       const res = await handleChatRequest(request, env);
       return withSecurityHeaders(res, corsHeaders);
     }
 
     if (url.pathname === '/api/translate') {
-      if (request.method === 'OPTIONS') {
-        return new Response(null, { status: 204, headers: { ...SECURITY_HEADERS, ...corsHeaders } });
-      }
-      if (request.method !== 'POST') {
-        return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-          status: 405,
-          headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS, ...corsHeaders },
-        });
-      }
-      const res = await handleTranslateRequest(request, env);
-      return withSecurityHeaders(res, corsHeaders);
+      return new Response(JSON.stringify({ error: 'Not found' }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS },
+      });
     }
 
     // Dynamic per-article SEO tags & JSON-LD schema for /?article=<id>
