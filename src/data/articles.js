@@ -3,6 +3,80 @@
 
 export const ARTICLES = [
   {
+    "id": "us-cuba-sanctions-2026-embargo-diplomacy",
+    "topic": "geopolitics",
+    "language": "en",
+    "tag": "Analysis · Geopolitics",
+    "title": "Washington and Havana in 2026: How Expanded Sanctions, Banking Restrictions and UN Friction Reshape U.S.–Cuba Relations",
+    "summary": "An examination of the sharp tightening in U.S.–Cuba relations across 2026—from the 18 December sanctions designations and September OFAC banking restrictions to the 28 October UN General Assembly vote on the 64-year-old embargo.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-28",
+    "readTime": "9 min read",
+    "featured": true,
+    "image": "/images/us-cuba-sanctions-2026.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "More than six decades after the United States first imposed trade restrictions on Havana, U.S.–Cuba relations closed 2026 at one of their most restrictive points in modern diplomatic history. On 18 December 2026, the U.S. Department of State announced a new round of sanctions targeting financial facilitators, domestic manufacturing entities, and third-country logistics networks linked to the Cuban state. Coming after sweeping Treasury Department banking curbs in September and a sharply contested United Nations General Assembly vote in October, the late-2026 measures illustrate how Washington is shifting away from incremental diplomatic pressure toward comprehensive financial containment.",
+      "## Why This Matters Right Now",
+      "The 18 December 2026 action designated 11 targets pursuant to Executive Order 14404, signed on 1 May 2026 to address repression in Cuba and perceived threats to U.S. national security and foreign policy. According to the State Department's official fact sheet, the designations hit both island-based facilitators and external intermediaries—including MULTISERF TRADE SA, a Panama City-registered firm established on 6 March 2026 that Washington identified as a logistics and financial hub outside Cuba.",
+      "Notable in the December announcement was its explicit focus on Cuba's energy transition and third-country supply chains. U.S. officials flagged the Cuban government's increasing use of Chinese-origin solar panels to sustain power generation while navigating sanctions on conventional fuel imports and earlier 2026 restrictions targeting Cuba's state-owned oil and gas company, Unión Cuba-Petróleo (CUPET). Any property or interest in property of designated persons under U.S. jurisdiction is blocked and must be reported to the Department of the Treasury's Office of Foreign Assets Control (OFAC).",
+      "## The Architecture of the 2026 Tightening",
+      "Taken individually, December's designations resemble routine sanctions enforcement. Viewed alongside earlier actions, however, they form a layered policy framework built sequentially between mid-2025 and the end of 2026:",
+      "• June 2025 (Policy Reset & Travel Curbs): The White House issued a National Security Presidential Memorandum (NSPM) strengthening U.S. posture toward Havana and introduced partial travel restrictions on Cuban nationals, citing Cuba's designation as a state sponsor of terrorism, visa overstay rates, and law-enforcement cooperation disputes.",
+      "• 29 January 2026 (Executive Order 14380): Washington formally established an expanded national-security framework in 'Addressing Threats to the United States by the Government of Cuba,' laying the legal predicate for broader sanctions authorities.",
+      "• 1 May 2026 (Executive Order 14404): Created targeted blocking authorities covering financial enablers, revenue-generation networks, arms-import facilitators, and domestic manufacturing bodies tied to state control.",
+      "• 30 September 2026 (OFAC Banking Amendments): In its most far-reaching financial shift of the year, OFAC amended the Cuban Assets Control Regulations (CACR) to terminate two significant channels that had previously eased cross-border financial friction.",
+      "## How the September OFAC Rules Changed Global Banking",
+      "The 30 September 2026 amendments—detailed in OFAC's official guidance (FAQs 1272 and 1273)—fundamentally altered how financial institutions handle Cuba-linked transactions worldwide:",
+      "• End of the 'U-turn' General License (31 CFR § 515.584(d)): Previously, banks subject to U.S. jurisdiction could process certain funds transfers that originated and terminated outside the United States when neither the sender nor the recipient was a U.S. person. Under the amended rule, U.S. banks are no longer authorized to process those transfers and must reject them outright. It also removed authorization to unblock and return transfers that would previously have qualified under the U-turn license.",
+      "• Closure of Entrepreneur Account Authorizations (§ 515.584(h)): OFAC revoked the general authorization allowing U.S.-jurisdiction banks to open and maintain accounts solely in the name of independent Cuban private-sector entrepreneurs for otherwise authorized transactions. Unless separately authorized, banks must block those accounts and funds, requiring a specific OFAC license to release them.",
+      "In practical terms, these changes raise compliance costs far beyond U.S. borders. European, Latin American, and Asian banks clearing dollar-denominated transactions routinely rely on U.S. correspondent banking rails; eliminating the U-turn channel makes even third-country commercial trade with Cuba significantly harder to settle in U.S. dollars.",
+      "## The Clash at the United Nations",
+      "On 28 October 2026, the diplomatic rift played out sharply before the 193-member UN General Assembly. Under agenda item A/81/L.5 (meeting record GA/12801), the Assembly adopted its annual resolution calling for an end to the 64-year-old U.S. economic, commercial, and financial embargo by a recorded vote of 130 in favour to 17 against, with 25 abstentions.",
+      "While a large majority of member states continued to urge the lifting of unilateral restrictions, the debate reflected notably sharper polarization than in several prior years. Introducing the draft during the centennial year of Fidel Castro Ruz, Cuba's representative framed the embargo as a direct threat to multilateralism and displayed a digital clock estimating $22.9 million in economic damage accumulated since the previous day's debate alone.",
+      "Washington rejected the characterization of the embargo as a total blockade. In explanation of vote, the U.S. representative pointed to $876 million in U.S. exports to Cuba in 2026—including fuel—and urged delegates to confront allegations of corruption, repression, and roughly 800 political prisoners, referencing financial records allegedly showing $18 billion in military-controlled assets.",
+      "## Weighing the Strategic Arguments",
+      "Supporters of Washington's tightened posture argue that:",
+      "• Revenue denial limits state control: Restricting hard-currency flows, foreign facilitation hubs, and oil-sector intermediaries narrows the financial resources available to state conglomerates and security services.",
+      "• Accountability for human rights and diplomacy: Linking sanctions directly to repression, regional alignment, and third-country facilitation establishes clear diplomatic consequences for Havana and external enablers alike.",
+      "• Closing indirect workarounds: Revoking the U-turn license and targeting third-country hubs such as Panama-based intermediaries reduces avenues for sanctions evasion.",
+      "Critics and skeptical governments counter that:",
+      "• Humanitarian and civilian impact: Financial isolation compounds shortages of fuel, electricity, food, and medicine for ordinary Cubans, accelerating economic contraction and outward migration pressures across the Caribbean and North America.",
+      "• Squeeze on Cuba's private sector: Removing banking authorizations for independent Cuban entrepreneurs risks weakening the very non-state economic actors capable of generating autonomous livelihoods outside state ministries.",
+      "• Multilateral and alliance friction: Extraterritorial banking pressure and third-country designations complicate diplomatic consensus across Latin America and Europe, where many partners favor engagement or legal predictability over secondary sanctions.",
+      "## What to Watch in 2027",
+      "Three developments will define the trajectory of U.S.–Cuba relations over the coming year. First is the pace of enforcement against non-Cuban intermediaries—particularly shipping, energy-equipment, and solar-technology suppliers operating across Latin America and Asia. Second is whether Havana can stabilize electricity generation and import financing without reliable dollar-clearing access. Third is how hemispheric partners respond if stricter economic pressure translates into higher irregular migration or deeper Cuban alignment with extra-regional powers.",
+      "## Conclusion",
+      "By the close of 2026, U.S.–Cuba policy has moved decisively beyond symbolic embargo renewals into active global financial policing. For policymakers across the Americas and beyond, the core dilemma remains unresolved: whether sustained financial isolation will compel political and economic reform in Havana, or deepen a protracted standoff whose humanitarian and geopolitical costs ripple well across the Western Hemisphere.",
+      "## Question to Think About",
+      "\"When financial sanctions restrict third-country banking channels and independent entrepreneurs alongside state entities, how should governments weigh strategic pressure against humanitarian and regional stability costs?\" Discuss."
+    ],
+    "highlights": [
+      "On 18 December 2026, the U.S. State Department designated 11 targets—including Panama-based MULTISERF TRADE SA and energy-sector facilitators linked to Chinese-origin solar panels—under Executive Order 14404.",
+      "Effective 30 September 2026, OFAC ended both the \"U-turn\" general license (31 CFR § 515.584(d)) and bank-account authorizations for independent Cuban private-sector entrepreneurs (§ 515.584(h)).",
+      "On 28 October 2026, the UN General Assembly adopted resolution A/81/L.5 (GA/12801) calling to end the 64-year-old embargo by 130 votes in favour to 17 against, with 25 abstentions.",
+      "Cuba cited ongoing economic losses of $22.9 million since the prior day's UN debate, while the U.S. rejected the \"blockade\" label by citing $876 million in 2026 U.S. exports to Cuba."
+    ],
+    "sources": [
+      {
+        "label": "U.S. Department of State — Further Sanctions on the Cuban Regime's Financial Facilitators (18 December 2026)",
+        "url": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/further-sanctions-on-the-cuban-regimes-financial-facilitators-and-economic-enablers-fact-sheet"
+      },
+      {
+        "label": "U.S. Department of the Treasury (OFAC) — Cuba Sanctions Program & September 2026 FAQs",
+        "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/cuba-sanctions"
+      },
+      {
+        "label": "The White House — Executive Order 14380 on Cuba (29 January 2026)",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/01/addressing-threats-to-the-united-states-by-the-government-of-cuba/"
+      },
+      {
+        "label": "United Nations — General Assembly Resolution GA/12801 on the U.S. Embargo of Cuba (28 October 2026)",
+        "url": "https://press.un.org/en/2026/ga12801.doc.htm"
+      }
+    ]
+  },
+  {
     "id": "bank-of-japan-1-5-percent-rate-asia-capital-2026",
     "topic": "economy",
     "language": "en",
