@@ -383,10 +383,9 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
             <>
               <h3>Contact &amp; Grievance Redressal</h3>
               <p className="legal-lead">
-                We welcome correspondence from readers worldwide—including editorial
-                corrections, right-of-reply requests, copyright/DMCA notices, and formal
-                grievances—handled under international notice-and-takedown norms and
-                applicable Indian digital publishing rules.
+                We welcome correspondence from readers and partners worldwide—including
+                editorial corrections, business and sponsorship inquiries, right-of-reply
+                requests, copyright/DMCA notices, and formal grievances.
               </p>
 
               <div className="legal-contact-box">
@@ -405,8 +404,18 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   <strong>Location:</strong> {SITE_CONFIG.location}
                 </p>
                 <p>
-                  <strong>Official Email:</strong>{' '}
+                  <strong>Editorial &amp; Grievance Email:</strong>{' '}
                   <a href={`mailto:${email}`}>{email}</a>
+                </p>
+                <p>
+                  <strong>Business &amp; Partnerships:</strong>{' '}
+                  <a
+                    href={`mailto:${SITE_CONFIG.businessEmail}?subject=${encodeURIComponent(
+                      `Business Inquiry — ${name}`
+                    )}`}
+                  >
+                    {SITE_CONFIG.businessEmail}
+                  </a>
                 </p>
               </div>
 
@@ -417,6 +426,21 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   <p>
                     Topic suggestions, factual corrections, and source updates. Include
                     the article URL and an official reference link.
+                  </p>
+                </div>
+                <div className="legal-card">
+                  <strong>Business &amp; Partnerships</strong>
+                  <p>
+                    Sponsorships, advertising, licensing, and media collaborations. Write
+                    to{' '}
+                    <a
+                      href={`mailto:${SITE_CONFIG.businessEmail}?subject=${encodeURIComponent(
+                        `Business Inquiry — ${name}`
+                      )}`}
+                    >
+                      {SITE_CONFIG.businessEmail}
+                    </a>
+                    .
                   </p>
                 </div>
                 <div className="legal-card">

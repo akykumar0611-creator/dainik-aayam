@@ -4,6 +4,7 @@ export const SITE_CONFIG = {
   tagline: 'Independent Journal on Policy, Geopolitics & Economy.',
   domain: 'strategicfolio.com',
   contactEmail: 'contact@strategicfolio.com',
+  businessEmail: 'business@strategicfolio.com',
   owner: 'Akhil Kumar',
   ownerRole: 'Owner, Editor & Grievance Officer',
   location: 'Rewari, Haryana, India',
