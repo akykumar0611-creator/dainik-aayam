@@ -307,10 +307,10 @@ export default function App() {
                   }}
                   aria-label="Filter by date"
                 >
-                  <option value="all">All dates ({ARTICLES.length})</option>
+                  <option value="all">All dates</option>
                   {availableDates.map((d) => (
                     <option key={d.date} value={d.date}>
-                      {d.label} ({d.count})
+                      {d.label}
                     </option>
                   ))}
                 </select>
@@ -387,7 +387,6 @@ export default function App() {
               }}
             >
               <span>All</span>
-              <span className="topic-pill-count">{ARTICLES.length}</span>
             </button>
             {availableTopics.map((t) => (
               <button
@@ -401,7 +400,6 @@ export default function App() {
                 }}
               >
                 <span>{t.shortLabel}</span>
-                <span className="topic-pill-count">{t.count}</span>
               </button>
             ))}
           </nav>
@@ -547,12 +545,6 @@ export default function App() {
               <h2 className="meta-title">
                 {showHero ? `More from ${SITE_CONFIG.name}` : sectionTitle}
               </h2>
-              <span className="meta-status">
-                {(showHero ? gridArticles : visibleArticles).length}{' '}
-                {(showHero ? gridArticles : visibleArticles).length === 1
-                  ? 'article'
-                  : 'articles'}
-              </span>
             </div>
             {(searchQuery || topic !== 'all' || dateFilter !== 'all') && !showSaved && (
               <button

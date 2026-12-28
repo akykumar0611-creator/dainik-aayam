@@ -138,7 +138,7 @@ export default function NewsChatbot({
                 <div className="chatbot-subtitle">
                   {activeArticle
                     ? `Reading: ${TOPIC_LABELS[activeArticle.topic] || activeArticle.tag}`
-                    : `Global Archive (${articles.length} Explainers)`}
+                    : 'Global Archive'}
                 </div>
               </div>
             </div>
