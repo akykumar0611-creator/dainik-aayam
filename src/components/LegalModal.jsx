@@ -71,7 +71,7 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
             <>
               <h3>About {name}</h3>
               <p className="legal-lead">
-                <strong>{name}</strong> ({domain}) is an independent, English-language
+                <strong>{name}</strong> ({domain}) is an English-language
                 journal of policy, geopolitics, and global economics.
               </p>
               <p>

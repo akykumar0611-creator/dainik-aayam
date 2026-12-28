@@ -1,6 +1,6 @@
 # The Strategic Folio (`strategicfolio.com`)
 
-Independent, English-language global strategic explainer journal covering geopolitics, international relations, global economy, policy, trade, technology, security and energy — hosted at **$0/month** on **Cloudflare Workers**.
+English-language global strategic explainer journal covering geopolitics, international relations, global economy, policy, trade, technology, security and energy — hosted at **$0/month** on **Cloudflare Workers**.
 
 ## Project Structure
 - `src/App.jsx` — Main UI (English navigation, 6 global categories, search, date filters, saved bookmarks, dark/light mode)

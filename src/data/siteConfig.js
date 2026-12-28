@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   name: 'The Strategic Folio',
   wordmark: 'THE STRATEGIC FOLIO',
-  tagline: 'Independent Journal on Policy, Geopolitics & Economy.',
+  tagline: 'Global Journal on Policy, Geopolitics & Economy.',
   domain: 'strategicfolio.com',
   contactEmail: 'contact@strategicfolio.com',
   businessEmail: 'business@strategicfolio.com',
