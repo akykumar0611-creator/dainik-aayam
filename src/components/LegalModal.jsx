@@ -108,7 +108,7 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   </p>
                 </div>
                 <div className="legal-card">
-                  <strong>Independent Governance</strong>
+                  <strong>Editorial Independence</strong>
                   <p>
                     Published independently with no affiliation to, endorsement from, or
                     funding by any government, political party, or regulatory authority.
@@ -166,7 +166,15 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 <li>
                   <strong>Editorial Imagery:</strong> Cover visuals are illustrative
                   editorial images created strictly for conceptual context and are not
-                  presented as eyewitness press photographs of specific events.
+                  presented as eyewitness or documentary press photographs of specific
+                  events.
+                </li>
+                <li>
+                  <strong>Editorial Workflow:</strong> {name} publishes structured,
+                  research-led explainers rather than breaking-news alerts. Modern
+                  digital and AI-assisted tools may support research and drafting
+                  workflows; all facts are anchored to verifiable official primary
+                  sources and subject to editorial review.
                 </li>
                 <li>
                   <strong>AI Assistant Disclosure:</strong> The optional <em>Ask AI</em>{' '}
@@ -287,7 +295,7 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 <li>
                   <strong>Advertising &amp; Cookies:</strong> To sustain free,
                   independent publishing, {name} may serve third-party advertising (such
-                  as Google AdSense) once approved. Third-party vendors may use cookies
+                  as Google AdSense). Third-party vendors may use cookies
                   to display ads based on prior visits. You may adjust or opt out of
                   personalised ads through{' '}
                   <a
@@ -416,6 +424,28 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                   >
                     {SITE_CONFIG.businessEmail}
                   </a>
+                </p>
+                <p>
+                  <strong>Official Channels:</strong>{' '}
+                  <a href={SITE_CONFIG.xUrl} target="_blank" rel="noopener noreferrer">
+                    X ({SITE_CONFIG.xHandle})
+                  </a>{' '}
+                  ·{' '}
+                  <a
+                    href={SITE_CONFIG.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                  </a>{' '}
+                  ·{' '}
+                  <a href="/rss.xml" target="_blank" rel="noopener noreferrer">
+                    RSS
+                  </a>
+                </p>
+                <p>
+                  <strong>Framework:</strong> Grievance redressal maintained in
+                  accordance with the IT Rules, 2021.
                 </p>
               </div>
 
