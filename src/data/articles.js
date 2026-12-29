@@ -16,7 +16,7 @@ export const ARTICLES = [
     "image": "/images/bangladesh-crisis-diplomacy-2026.webp",
     "imageCredit": "Editorial Photo: The Strategic Folio",
     "body": [
-      "Why this matters: A 28 December 2026 border standoff involving former Bangladeshi Prime Minister Sheikh Hasina has triggered the sharpest diplomatic exchange between Dhaka and New Delhi in months—testing bilateral extradition rules, border stability, and the economic recovery of a country of 175 million people.",
+      "A 28 December 2026 border standoff involving former Bangladeshi Prime Minister Sheikh Hasina has triggered the sharpest diplomatic exchange between Dhaka and New Delhi in months—testing bilateral extradition rules, border stability, and the economic recovery of a country of 175 million people.",
       "## Numbers to Know",
       "• 28 December 2026: Sheikh Hasina appeared at the Petrapole immigration post on the Indian side of the Petrapole–Benapole border before turning back without crossing into Bangladesh; the same day, India’s Ministry of External Affairs (MEA) issued a safety advisory for Indian nationals in Bangladesh.",
       "• 29 December 2026: Bangladesh’s Ministry of Foreign Affairs summoned Indian High Commissioner Dinesh Trivedi in Dhaka to lodge a formal diplomatic protest and reiterate its extradition request.",
