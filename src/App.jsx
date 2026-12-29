@@ -229,8 +229,8 @@ export default function App() {
     visibleArticles.length >= 2;
 
   const leadArticle = showHero ? visibleArticles[0] : null;
-  const sidePicks = showHero ? visibleArticles.slice(1, 4) : [];
-  const gridArticles = showHero ? visibleArticles.slice(4) : visibleArticles;
+  const sidePicks = showHero ? visibleArticles.slice(1, 5) : [];
+  const gridArticles = showHero ? visibleArticles.slice(5) : visibleArticles;
 
   const sectionTitle = showSaved
     ? 'Saved Articles'
