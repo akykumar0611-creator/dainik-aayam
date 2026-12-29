@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   linkedinUrl: 'https://www.linkedin.com/company/strategicfolio/',
   owner: 'Akhil Kumar',
   ownerRole: 'Owner, Editor & Grievance Officer',
-  location: 'Rewari, Haryana, India',
+  location: 'Delhi NCR, India',
 };
 
 export const GLOBAL_TOPICS = [
