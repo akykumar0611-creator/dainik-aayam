@@ -50,6 +50,10 @@ export const ARTICLES = [
         "url": "https://www.mea.gov.in/media-briefings?dtl/42101/Transcript_of_Biweekly_Media_Briefing_by_the_Official_Spokesperson_December_22_2026"
       },
       {
+        "label": "UN OHCHR — Statement on Bangladesh International Crimes Tribunal Verdict (17 November 2025)",
+        "url": "https://www.ohchr.org/en/press-releases/2025/11/bangladesh-hasina-verdict-important-moment-victims"
+      },
+      {
         "label": "World Bank — Bangladesh Development Update (October 2026)",
         "url": "https://www.worldbank.org/en/news/press-release/2026/10/06/bangladesh-needs-urgent-financial-energy-and-revenue-reforms-to-restore-growth-cre"
       },
