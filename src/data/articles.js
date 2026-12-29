@@ -3,6 +3,78 @@
 
 export const ARTICLES = [
   {
+    "id": "bangladesh-crisis-petrapole-benapole-india-diplomacy-2026",
+    "topic": "geopolitics",
+    "language": "en",
+    "tag": "Analysis · Geopolitics & Diplomacy",
+    "title": "Dhaka–New Delhi Tensions: Inside the December 2026 Bangladesh Border Standoff, Extradition Dispute and Economic Strain",
+    "summary": "On 29 December 2026, Bangladesh formally protested to India following former Prime Minister Sheikh Hasina’s appearance at the Petrapole–Benapole border—unfolding alongside a travel advisory from New Delhi and severe banking and inflation pressures documented by the World Bank and IMF.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-29",
+    "readTime": "8 min read",
+    "featured": true,
+    "image": "/images/bangladesh-crisis-diplomacy-2026.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "Why this matters: A 28 December 2026 border standoff involving former Bangladeshi Prime Minister Sheikh Hasina has triggered the sharpest diplomatic exchange between Dhaka and New Delhi in months—testing bilateral extradition rules, border stability, and the economic recovery of a country of 175 million people.",
+      "## Numbers to Know",
+      "• 28 December 2026: Sheikh Hasina appeared at the Petrapole immigration post on the Indian side of the Petrapole–Benapole border before turning back without crossing into Bangladesh; the same day, India’s Ministry of External Affairs (MEA) issued a safety advisory for Indian nationals in Bangladesh.",
+      "• 29 December 2026: Bangladesh’s Ministry of Foreign Affairs summoned Indian High Commissioner Dinesh Trivedi in Dhaka to lodge a formal diplomatic protest and reiterate its extradition request.",
+      "• 3.4% (FY26) / 3.6% (2026): Real GDP growth estimated by the World Bank (FY26, third straight annual slowdown) and projected by the IMF (2026), respectively.",
+      "• 33.2%: Banking-sector non-performing loan (NPL) ratio in Bangladesh as of June 2026, up from 30.6% in December 2025, according to the World Bank.",
+      "• 8.7%: Projected 2026 consumer price inflation in Bangladesh, according to the IMF.",
+      "• 2.1 million: Estimated additional people pushed into poverty during FY26 amid weaker labor demand and elevated inflation, according to the World Bank.",
+      "## What Happened on 28–29 December 2026",
+      "Former Prime Minister Sheikh Hasina—who has remained in India since leaving office in August 2024 and was sentenced to death in absentia by Bangladesh’s International Crimes Tribunal in November 2025—arrived at the Petrapole border crossing near Kolkata on Monday, 28 December 2026. She did not enter Bangladesh and returned from the Indian immigration side without crossing into Benapole.",
+      "On the same day, India’s Ministry of External Affairs issued an official advisory urging all Indian nationals in Bangladesh, including students, to exercise utmost caution, restrict their movements, avoid protest areas, keep travel documents current, and remain inside hostel or campus premises if conditions deteriorate.",
+      "On Tuesday, 29 December 2026, Bangladesh’s Ministry of Foreign Affairs issued a formal statement condemning the incident at the Benapole–Petrapole border as a 'carefully staged event' and expressing 'grave concern' over what it described as facilitation by authorities on the Indian side. Dhaka also summoned Indian High Commissioner to Bangladesh Dinesh Trivedi to convey its formal protest.",
+      "## The Extradition and Legal Dispute",
+      "At the center of the bilateral impasse sit two distinct legal positions maintained by the respective governments:",
+      "• Bangladesh’s official position: Dhaka’s Foreign Ministry stated that Bangladesh has repeatedly requested Hasina’s extradition under the existing bilateral extradition treaty and described the continuing delay as 'deeply regrettable.' It emphasized that neither country’s territory should be used for activities that undermine the sovereignty, peace, security, or stability of the other, and noted accompanying unrest inside Bangladesh linked to supporters of the banned Awami League.",
+      "• India’s official position: New Delhi has maintained—including in its official MEA spokesperson briefing of 22 December 2026—that formal legal questions surrounding the extradition request are under review separately from issues concerning travel documents and voluntary return.",
+      "## Economic Pressure Behind the Political Tension",
+      "The diplomatic standoff is unfolding against a fragile domestic economic backdrop documented in late-2026 multilateral assessments:",
+      "• Slowing growth and rising poverty: According to the World Bank’s October 2026 Bangladesh Development Update and Poverty and Equity Brief, real GDP growth eased to an estimated 3.4% in FY26—the third consecutive annual decline—while high borrowing costs, weaker exports, and elevated inflation weighed on households and investment.",
+      "• Acute banking-sector stress: Non-performing loans rose to 33.2% of total loans in June 2026 (from 30.6% in December 2025), limiting banks’ capacity to lend to private firms and undermining investor confidence.",
+      "• Urgent reform agenda: Both the World Bank and the IMF emphasize that restoring stability requires comprehensive financial-sector restructuring, stronger domestic revenue mobilization, energy-sector reforms, and better-targeted social protection for vulnerable households.",
+      "## Who Is Affected",
+      "• Ordinary Bangladeshi citizens and workers: Political unrest, border disruptions, and 8.7% projected inflation directly affect daily livelihoods, transport continuity, and household food and energy costs.",
+      "• Students and foreign nationals: Thousands of Indian students and professionals residing in Bangladesh face movement restrictions and precautionary campus advisories while security conditions remain tense.",
+      "• Cross-border traders and travelers: The Petrapole–Benapole land port is the primary overland corridor between India and Bangladesh; temporary immigration disruptions delay commercial cargo, medical travel, and family visits on both sides.",
+      "• Regional policymakers: Both Dhaka and New Delhi share deep interdependence across energy, trade, water management, and border security—meaning prolonged diplomatic friction carries tangible costs for South Asian connectivity.",
+      "## What to Watch Next",
+      "Three developments will indicate whether bilateral ties stabilize in early 2027: first, whether India issues a formal diplomatic response to Dhaka’s 29 December protest and clarifies the status of the bilateral extradition review; second, how rapidly passenger immigration and commercial freight normalize at the Petrapole–Benapole crossing; and third, whether Bangladesh’s government can preserve domestic calm while advancing banking and fiscal reforms outlined by the World Bank and IMF.",
+      "## Conclusion",
+      "The late-December border episode underscores how closely domestic politics, treaty obligations, and regional diplomacy remain intertwined in South Asia. Protecting citizens, restoring predictable border operations, and keeping formal diplomatic channels open will be essential for both Dhaka and New Delhi—particularly at a moment when Bangladesh’s economy can ill afford prolonged disruption.",
+      "## Question to Think About",
+      "\"When sensitive political disputes intersect with formal extradition treaties and vital cross-border trade corridors, how can neighboring states manage legal disagreements without disrupting everyday citizens and regional stability?\" Discuss."
+    ],
+    "highlights": [
+      "On 29 December 2026, Bangladesh summoned Indian High Commissioner Dinesh Trivedi and condemned former PM Sheikh Hasina’s 28 December appearance at the Petrapole–Benapole border.",
+      "On 28 December 2026, India’s Ministry of External Affairs issued a safety advisory urging Indian nationals and students in Bangladesh to restrict movement and avoid protest areas.",
+      "Dhaka reiterated its request under the bilateral extradition treaty, while New Delhi has treated the extradition request as a separate legal review.",
+      "World Bank (October 2026) and IMF data show economic strain beneath the crisis: 3.4% estimated FY26 GDP growth, 33.2% banking NPLs (June 2026), and 8.7% projected 2026 inflation."
+    ],
+    "sources": [
+      {
+        "label": "Ministry of External Affairs, India — Advisory for Indians in Bangladesh (28 December 2026)",
+        "url": "https://www.mea.gov.in/advisories-details?80"
+      },
+      {
+        "label": "Ministry of External Affairs, India — Official Spokesperson Briefing (22 December 2026)",
+        "url": "https://www.mea.gov.in/media-briefings?dtl/42101/Transcript_of_Biweekly_Media_Briefing_by_the_Official_Spokesperson_December_22_2026"
+      },
+      {
+        "label": "World Bank — Bangladesh Development Update (October 2026)",
+        "url": "https://www.worldbank.org/en/news/press-release/2026/10/06/bangladesh-needs-urgent-financial-energy-and-revenue-reforms-to-restore-growth-cre"
+      },
+      {
+        "label": "International Monetary Fund — Bangladesh Country Data & Projections (2026)",
+        "url": "https://www.imf.org/en/countries/bgd"
+      }
+    ]
+  },
+  {
     "id": "china-2027-tariff-adjustment-ldc-africa-sodium-ion",
     "topic": "trade",
     "language": "en",
