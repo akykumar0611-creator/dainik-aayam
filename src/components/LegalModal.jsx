@@ -171,10 +171,10 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 </li>
                 <li>
                   <strong>Editorial Workflow:</strong> {name} publishes structured,
-                  research-led explainers rather than breaking-news alerts. Modern
-                  digital and AI-assisted tools may support research and drafting
-                  workflows; all facts are anchored to verifiable official primary
-                  sources and subject to editorial review.
+                  research-led explainers and analytical briefings. Modern digital and
+                  AI-assisted tools may support research and drafting workflows; all
+                  facts are anchored to verifiable official primary sources and subject to
+                  editorial review.
                 </li>
                 <li>
                   <strong>AI Assistant Disclosure:</strong> The optional <em>Ask AI</em>{' '}
