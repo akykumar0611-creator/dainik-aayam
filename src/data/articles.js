@@ -3,6 +3,221 @@
 
 export const ARTICLES = [
   {
+    "id": "imf-ukraine-1-6-billion-eff-review-2026",
+    "topic": "economy",
+    "language": "en",
+    "tag": "Analysis · Global Economy",
+    "title": "Macroeconomic Stability in Wartime: Inside the IMF’s US$1.6 Billion Disbursement for Ukraine",
+    "summary": "On 22 December 2026, the IMF Executive Board completed the combined Second and Third Reviews of Ukraine’s four-year Extended Fund Facility—unlocking roughly US$1.6 billion while flagging sharper economic headwinds if the conflict persists through 2027.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-30",
+    "readTime": "4 min read",
+    "featured": true,
+    "image": "/images/imf-ukraine-eff-2026.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "The International Monetary Fund’s decision on 22 December 2026 to unlock roughly US$1.6 billion (SDR 1.207 billion) for Ukraine marks a consequential test of wartime macroeconomic stewardship. By completing the combined Second and Third Reviews of Kyiv’s four-year Extended Fund Facility (EFF), the Fund’s Executive Board signalled that core fiscal and monetary discipline remains intact—even as it warned that a conflict stretching into 2027 is dimming the broader economic outlook.",
+      "## Performance Under Prolonged Strain",
+      "According to the IMF’s official press release (No. 26/428), Ukrainian authorities met every end-September 2026 quantitative performance criterion and completed four of the six structural benchmarks tied to the combined reviews. Those metrics matter beyond the disbursement itself: multilateral reviews act as a financial anchor reassuring bilateral donors, development banks, and institutional creditors that public funds are being tracked through auditable rules.",
+      "Selected macroeconomic indicators published alongside the review illustrate the balancing act facing Kyiv’s economic managers. End-of-period consumer price inflation stood at a projected 12.0% for 2026, unchanged from 2024, while general government revenue reached a projected 66.2% of GDP—up sharply from 54.0% in 2024 as external budget support and wartime taxation carried public spending. Gross international reserves are projected to finish 2026 at US$62.4 billion, well above US$43.8 billion in 2024, cushioning the hryvnia against sudden external shocks.",
+      "## Why Grants and Concessional Financing Remain Decisive",
+      "Behind those stabilizing buffers lie stubborn structural vulnerabilities. The IMF projects Ukraine’s current account deficit at 6.7% of GDP in 2026, narrowing modestly from 8.4% in 2024, while foreign direct investment remains subdued at 0.6% of GDP compared with 1.9% two years earlier. With the war expected to persist through 2027, the Fund cautioned that private capital alone cannot bridge reconstruction or budget financing gaps.",
+      "Its message to Ukraine’s partners was unambiguous: maintaining macroeconomic stability and restoring long-term debt sustainability depend on timely, highly concessional external financing and grants rather than costly market-rate borrowing. Equally important is developing deeper domestic financial-market infrastructure—including aligning Ukraine’s virtual-asset regulatory framework with international standards to protect financial integrity and prepare the ground for eventual post-war private investment.",
+      "## Competing Pressures Facing Policymakers",
+      "The EFF program sits at the intersection of competing domestic and international demands. Supporters of strict program benchmarks argue that predictable tax administration, transparent debt management, and central-bank independence preserve household purchasing power and sustain donor confidence across multi-year funding cycles. Critics and wartime analysts note that implementing structural reforms while infrastructure, energy systems, and labor markets remain under constant disruption places heavy administrative burdens on public institutions and risks tightening domestic conditions when communities are already strained.",
+      "## Looking Into 2027",
+      "Over the coming year, three measures will shape Ukraine’s economic trajectory under the EFF: whether international partners maintain predictable grant and concessional inflows to match wartime fiscal requirements, how steadily the National Bank of Ukraine keeps reserves anchored and inflation contained near current projections, and whether Kyiv completes remaining structural benchmarks covering financial-market oversight and virtual-asset governance.",
+      "Preserving macroeconomic stability during an active conflict rarely attracts the attention drawn by battlefield developments, yet it determines whether a state can pay pensions, repair power grids, and sustain public trust. The IMF’s December disbursement reinforces that financial discipline and predictable external solidarity remain inseparable pillars of Ukraine’s resilience heading into 2027."
+    ],
+    "highlights": [
+      "On 22 December 2026, the IMF Executive Board completed the Second and Third Reviews of Ukraine’s four-year EFF, unlocking roughly US$1.6 billion (SDR 1.207 billion).",
+      "Ukraine met all end-September quantitative performance criteria and completed four of six structural benchmarks linked to the reviews.",
+      "Projected 2026 gross reserves stand at US$62.4 billion (up from US$43.8 billion in 2024), while consumer price inflation is projected at 12.0% and FDI at 0.6% of GDP.",
+      "With the war expected to continue through 2027, the IMF emphasized that timely concessional financing and grants remain essential for debt sustainability."
+    ],
+    "sources": [
+      {
+        "label": "International Monetary Fund — Press Release No. 26/428: Ukraine EFF Second & Third Reviews (22 December 2026)",
+        "url": "https://www.imf.org/en/news/articles/2026/12/22/pr26428-ukraine-imf-executive-board-completes-second-third-reviews-eff-arr"
+      }
+    ]
+  },
+  {
+    "id": "un-security-council-resolution-2847-somalia-aussom-2026",
+    "topic": "security",
+    "language": "en",
+    "tag": "Analysis · Security & Diplomacy",
+    "title": "Somalia’s Security Transition: Inside UN Security Council Resolution 2847 Extending AUSSOM Through 2027",
+    "summary": "Unanimously adopting Resolution 2847 (2026) on 23 December, the UN Security Council extended the African Union Support and Stabilization Mission in Somalia until 31 December 2027—pairing a gradual handover of 21 positions with renewed warnings over chronic underfunding.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-30",
+    "readTime": "4 min read",
+    "featured": false,
+    "image": "/images/un-somalia-aussom-2026.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "The United Nations Security Council’s unanimous adoption of Resolution 2847 (2026) on 23 December extends the African Union Support and Stabilization Mission in Somalia (AUSSOM) for one more year—until 31 December 2027. Authorizing African Union member states to maintain up to 11,826 uniformed personnel, the resolution underscores a delicate balance across the Horn of Africa: transferring security responsibility steadily to Somali forces without opening a vacuum that Al-Shabaab could exploit.",
+      "## The Mandate and Transition Timetable",
+      "AUSSOM replaced the African Union Transition Mission in Somalia (ATMIS) on 1 January 2025 under Council Resolution 2767 (2024). Supported logistically by the UN Support Office in Somalia (UNSOS), the mission assists the Federal Government of Somalia in degrading Al-Shabaab, protecting civilians, and building durable national security institutions.",
+      "Resolution 2847 pairs the one-year extension with concrete operational milestones under the second phase of the Integrated Security Transition Plan, starting 1 January 2027. The African Union, in consultation with Somalia’s federal government and UN support, is asked to gradually hand over or close 21 AUSSOM positions by 31 December 2027. A detailed handover plan is due by 1 March 2027, followed by a Somali-led and Somali-owned proposal for post-2029 security arrangements by 31 July 2027 and further transition planning beyond 2027 by 31 August. The UN Secretary-General is tasked with reporting on funding, logistics, and transition progress in June and November 2027.",
+      "## The Persistent Funding Debate",
+      "While every member of the 15-nation Council voted in favor, the accompanying debate exposed familiar fault lines over financing and political scope. Resolution 2847 draws explicit attention to AUSSOM’s chronic underfunding and urges both traditional and new donors to step forward. China warned that financial shortfalls were constraining operations and joined others in urging consideration of the UN assessed-contributions framework under Resolution 2719 (2023). The United Kingdom announced an additional US$20 million contribution, and France and Denmark echoed calls for predictable international backing.",
+      "Russia voted in favor in the spirit of compromise while criticizing what it described as excessive attention to Somalia’s domestic politics and regretting the absence of explicit language activating Resolution 2719 financing options, emphasizing the principle of “African solutions to African problems.”",
+      "## Politics, Readiness and Regional Stakes",
+      "Delegates from across the Council—including Latvia, Greece, Pakistan, Bahrain, Colombia, and Panama—converged on two central warnings: withdrawals must match the operational readiness of Somali forces on the ground, and domestic political stability cannot be separated from counterterrorism outcomes. With Somalia preparing for key political milestones in 2027, unresolved disputes between federal and regional actors risk creating openings that armed groups routinely seek to exploit.",
+      "The stakes extend beyond Somalia’s borders. Security along the Horn of Africa intersects directly with Red Sea and Indian Ocean shipping corridors, regional refugee flows, and broader stability across East Africa. A disorderly draw-down would risk reversing hard-won territorial gains made by Somali troops and African peacekeepers over the past decade.",
+      "## What Lies Ahead",
+      "Resolution 2847 buys Somalia and the African Union another twelve months—not a permanent solution. The March 2027 handover schedule, the July post-2029 security blueprint, and whether international donors close AUSSOM’s financing gap will determine whether the gradual transfer of 21 positions strengthens Somali sovereignty or strains fragile institutions. For Horn of Africa security, sustainable peace ultimately depends as much on predictable budgets and inclusive domestic politics as on troop numbers."
+    ],
+    "highlights": [
+      "On 23 December 2026, the UN Security Council unanimously adopted Resolution 2847 (2026), extending AUSSOM’s mandate until 31 December 2027 with up to 11,826 uniformed personnel.",
+      "The Council requested the gradual handover or closure of 21 AUSSOM positions by 31 December 2027, with a detailed plan due 1 March 2027.",
+      "Somalia is encouraged to present a Somali-led post-2029 security proposal by 31 July 2027, alongside Secretary-General reports in June and November 2027.",
+      "Several members flagged chronic mission underfunding and urged activation of Resolution 2719 (2023) financing; the UK announced an additional US$20 million contribution."
+    ],
+    "sources": [
+      {
+        "label": "United Nations Security Council — Resolution 2847 (2026) Extending AUSSOM (23 December 2026)",
+        "url": "https://press.un.org/en/2026/sc16556.doc.htm"
+      }
+    ]
+  },
+  {
+    "id": "unctad-global-trade-41-trillion-ai-servers-2026",
+    "topic": "trade",
+    "language": "en",
+    "tag": "Analysis · Trade & Investment",
+    "title": "Record Value, Uneven Reality: How AI Hardware and Higher Prices Drove Global Trade Toward US$41 Trillion in 2026",
+    "summary": "According to UNCTAD’s December 2026 Global Trade Update, world trade in goods and services is projected to approach US$41 trillion this year—yet real goods volumes expanded by only around 4%, with growth overwhelmingly concentrated in AI servers and semiconductors.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-30",
+    "readTime": "4 min read",
+    "featured": false,
+    "image": "/images/unctad-global-trade-ai-2026.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "At first glance, global commerce in 2026 appears remarkably robust. According to the December 2026 Global Trade Update published by UN Trade and Development (UNCTAD), total world trade in goods and services is projected to reach roughly US$41 trillion—more than US$5 trillion above 2025 levels. Yet a closer reading of the underlying statistics, reinforced by the updated WTO–OECD bilateral services trade dataset issued on 21 December 2026, reveals a strikingly uneven expansion driven less by broad global demand than by surging technology investment and elevated shipping and energy costs.",
+      "## Value Growth Versus Real Volume",
+      "UNCTAD estimates that global goods trade will surpass US$31 trillion in 2026, an increase of approximately 18% in nominal value over 2025, while services trade is projected to reach nearly US$10 trillion, up close to 8%. Those headline records obscure a crucial distinction: after adjusting for inflation and price shifts, actual physical goods trade volumes are expected to grow by only about 4%.",
+      "Energy, transport, and production costs account for much of the gap between nominal dollars and physical tonnage. UNCTAD explicitly points to disruptions in maritime traffic through the Strait of Hormuz alongside higher energy and freight bills as major forces inflating the dollar value of goods crossing borders. For importers and households, a higher trade bill often reflects rising input costs rather than stronger consumption.",
+      "## The Narrow Engine of 2026 Trade",
+      "Equally striking is how narrowly real trade momentum is concentrated. Over the four quarters ending September 2026, international trade in AI servers jumped by 104%, while semiconductor trade climbed by 59%. Demand for data-center hardware, advanced chips, and energy-transition equipment propelled export hubs plugged directly into the artificial-intelligence supply chain.",
+      "By contrast, traditional manufacturing sectors told a markedly quieter story. Trade in textiles, chemicals, and iron and steel remained broadly flat over the same four-quarter window. Economies specializing in conventional consumer goods and basic industrial materials therefore experienced a far more subdued commercial environment than the headline US$41 trillion figure suggests.",
+      "## What This Divergence Means for Global Economies",
+      "This two-speed trade landscape redistributes gains unevenly across regions. East Asian and North American ecosystems tightly integrated into semiconductor fabrication, server assembly, and cloud-infrastructure investment captured an outsized share of export growth. Meanwhile, many developing and industrializing exporters dependent on textiles, apparel, or basic metals faced softer order growth alongside persistently firm energy and logistics costs.",
+      "At the multilateral level, the WTO’s December 2026 General Council discussions highlighted how shifting supply patterns, trade-remedy disputes, and technological concentration are testing existing global rules. Better bilateral visibility—supported by the updated WTO–OECD services trade dataset released on 21 December—has become increasingly vital as digitally delivered services and cross-border computing grow alongside physical merchandise flows.",
+      "## Preparing for 2027",
+      "Headline records can conceal fragility. If AI capital expenditure cools or maritime chokepoints worsen further during 2027, narrow trade growth leaves the global economy exposed to sharper swings than a broadly diversified expansion would endure. For trade ministries and industrial planners alike, the lesson of 2026 is clear: look past nominal dollar totals to track physical volumes, energy pass-through, and the widening divide between high-tech hardware and the rest of the manufacturing economy."
+    ],
+    "highlights": [
+      "UNCTAD projects total global trade in 2026 to approach US$41 trillion—over US$31 trillion in goods (~+18% nominal) and nearly US$10 trillion in services (~+8%).",
+      "After adjusting for price increases driven by Strait of Hormuz disruptions, energy, and freight costs, real goods trade volumes are expected to grow by only about 4%.",
+      "Over the four quarters to September 2026, global trade in AI servers surged 104% and semiconductors rose 59%.",
+      "Traditional manufacturing—including textiles, chemicals, and iron and steel—remained broadly flat, underscoring how concentrated 2026 trade growth has become."
+    ],
+    "sources": [
+      {
+        "label": "UNCTAD — Global Trade Update (December 2026)",
+        "url": "https://unctad.org/publication/global-trade-update-december-2026"
+      },
+      {
+        "label": "World Trade Organization — WTO–OECD Services Trade Dataset & December 2026 News",
+        "url": "https://www.wto.org/english/news_e/news_e.htm"
+      }
+    ]
+  },
+  {
+    "id": "uk-boe-fca-wholesale-tokenisation-roadmap-2026",
+    "topic": "technology",
+    "language": "en",
+    "tag": "Analysis · Tech & Strategic Industries",
+    "title": "Rewiring London’s Financial Plumbing: Inside the Bank of England and FCA’s 18-Point Tokenisation Roadmap",
+    "summary": "Published on 7 December 2026, the joint Bank of England and Financial Conduct Authority roadmap outlines 18 initiatives to bring tokenisation into UK wholesale financial markets—targeting a permanent regulatory regime by 2028.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-30",
+    "readTime": "4 min read",
+    "featured": false,
+    "image": "/images/uk-tokenisation-boe-2026.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "Britain’s financial regulators are shifting digital-asset policy from small-scale experimentation toward core wholesale market infrastructure. On 7 December 2026, the Bank of England (BoE) and the Financial Conduct Authority (FCA) jointly unveiled an 18-initiative Tokenisation Roadmap aimed at modernizing how bonds, funds, and institutional assets are issued, traded, and settled across UK wholesale markets, with the overarching goal of establishing a permanent regulatory regime by 2028.",
+      "## Why Wholesale Tokenisation Matters",
+      "Tokenisation represents ownership of traditional financial assets—such as government bonds, corporate debt, or money-market fund units—as digital records on shared ledgers. Unlike speculative retail cryptocurrencies, wholesale tokenisation targets the institutional back office where trillions of pounds clear between banks, asset managers, and custodians every day.",
+      "Speaking alongside the roadmap’s release on 7 December, Bank of England Governor Andrew Bailey emphasized the transition “from experimentation to adoption.” Backed jointly by HM Treasury and the UK’s Wholesale Digital Markets Champion, the 18-point plan seeks to remove legal uncertainty, shorten settlement cycles, unlock trapped collateral, and ensure that London remains competitive as global financial centers race to modernize market plumbing.",
+      "## What Changes Under the Roadmap",
+      "Today’s wholesale settlement networks rely on layers of separate ledgers operated by custodians, clearing houses, and registrars, requiring manual reconciliation and tying up capital overnight. Under the BoE–FCA framework, regulators and industry will work in tandem across legal clarity, interoperability standards, settlement-asset rules—including central-bank money options alongside regulated private-sector digital settlement—and sandbox-to-permanent licensing pathways.",
+      "Crucially, the regulators are adopting a phased, technology-neutral approach. Rather than mandating a single blockchain architecture or replacing existing payment systems overnight, the roadmap coordinates step-by-step regulatory updates through 2027 and 2028 so traditional securities infrastructure and tokenised platforms can operate safely side by side.",
+      "## Balancing Innovation and Systemic Risk",
+      "Proponents point to tangible efficiency gains: near-instant atomic settlement reduces counterparty risk, programmable corporate actions trim administrative costs, and continuous collateral mobility could free institutional liquidity during periods of market stress. For the UK government, leading institutional adoption also reinforces financial-services exports and fintech investment.",
+      "Regulators and market skeptics simultaneously flag substantial hurdles. Fragmented technical standards across competing ledger networks could create new silos instead of unifying liquidity. Operational resilience, cyber defense, legal finality in cross-border insolvency, and governance over third-party technology providers all require rigorous testing before sovereign debt or systemic clearing volumes migrate onto tokenised rails. Equally, institutional adoption hinges on whether actual cost savings outweigh the expense of upgrading decades-old legacy banking software.",
+      "## The Global Competitive Context",
+      "London is not acting in isolation. Financial hubs in the European Union, Singapore, Hong Kong, and the United States are advancing their own digital-bond pilots, settlement sandboxes, and wholesale payment experiments. Setting a clear 2028 destination for permanent rules gives banks and infrastructure firms the multi-year regulatory certainty needed to commit real engineering budgets rather than keeping tokenisation confined to isolated proof-of-concept trials.",
+      "Over the next twelve months, industry participants will watch how quickly the 18 initiatives move from consultation papers into concrete rulebooks and live institutional issuance. If executed smoothly, the BoE–FCA roadmap could quietly reshape the invisible plumbing behind global capital markets—proving that the most enduring transformation in digital finance may occur not on retail trading apps, but inside the settlement engines connecting central banks and global institutions."
+    ],
+    "highlights": [
+      "On 7 December 2026, the Bank of England and FCA published a joint Tokenisation Roadmap comprising 18 initiatives for UK wholesale financial markets.",
+      "The roadmap targets a permanent regulatory regime for tokenised wholesale assets and settlement by 2028.",
+      "Supported by HM Treasury and the Wholesale Digital Markets Champion, the plan focuses on moving institutional markets from small pilots to live adoption.",
+      "Key policy tests include interoperability across competing ledgers, settlement-asset safety, cyber resilience, and cross-border legal clarity."
+    ],
+    "sources": [
+      {
+        "label": "Bank of England — FCA and Bank of England Path to Wholesale Market Tokenisation (7 December 2026)",
+        "url": "https://www.bankofengland.co.uk/news/2026/december/fca-and-bank-of-england-set-out-path-to-tranform-uk-wholesale-markets-through-tokenisation"
+      },
+      {
+        "label": "Financial Conduct Authority — Tokenisation Roadmap: Plan for Wholesale Markets (7 December 2026)",
+        "url": "https://www.fca.org.uk/publications/corporate-documents/tokenisation-roadmap-our-plan-wholesale-markets"
+      },
+      {
+        "label": "Bank of England — Governor Andrew Bailey Remarks on Tokenised Markets (7 December 2026)",
+        "url": "https://www.bankofengland.co.uk/speech/2026/december/andrew-bailey-speech-at-joint-fca-and-boe-event-at-bloomberg"
+      }
+    ]
+  },
+  {
+    "id": "wmo-super-el-nino-peak-2027-climate-policy",
+    "topic": "policy",
+    "language": "en",
+    "tag": "Analysis · Policy & Climate",
+    "title": "After the Hottest Month on Record: Why the WMO Warns Super El Niño’s Effects Will Outlast Its Peak in 2027",
+    "summary": "As 2026 closes, the World Meteorological Organization reports an exceptional El Niño nearing its peak—with November 2026 marking the hottest month ever recorded globally and elevated heat, drought, and flood risks stretching deep into 2027.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2026-12-30",
+    "readTime": "4 min read",
+    "featured": false,
+    "image": "/images/wmo-el-nino-2027.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "The World Meteorological Organization (WMO) warned on 22 December 2026 that an exceptional El Niño event in the equatorial Pacific is approaching its peak—yet its economic and humanitarian consequences will linger long after ocean temperatures begin to cool. Following a November in which global average temperatures reached the highest level ever recorded for any month, WMO Secretary-General Celeste Saulo cautioned that while the phenomenon should start weakening in early 2027, “2026 will be one of the hottest years ever recorded and 2027 should be even hotter.”",
+      "## Measuring the Scale of the 2026–2027 Event",
+      "Observations compiled in the WMO’s December World Seasonal Climate Bulletin illustrate the unusual intensity of this cycle. In November 2026, sea-surface temperatures in the central Pacific reference region exceeded the historical average by 3.2°C, while anomalies in the easternmost equatorial Pacific reached 5.7°C above the 1991–2020 reference period. Seasonal forecasts indicate that very strong El Niño conditions are likely to persist between January and March 2027, with temperatures remaining roughly 3.3°C above the seasonal average across the quarter even as gradual weakening begins.",
+      "El Niño is a naturally occurring climate pattern driven by warming waters in the central and eastern Pacific that alters atmospheric circulation and rainfall belts worldwide. When superimposed on long-term human-driven global warming, strong El Niño events amplify record heatwaves, shift monsoon patterns, dry out forests and reservoirs, and intensify localized extreme rainfall.",
+      "## Regional Exposure Across the First Half of 2027",
+      "According to the WMO’s seasonal outlook, above-normal land temperatures are expected across nearly all populated regions between January and March 2027—most notably in Africa, southern Europe, the Arabian Peninsula, Asia, and tropical South America. Because agriculture, hydropower reservoirs, and municipal water systems react with a lag to months of rainfall disruption, communities can confront acute water shortages, crop stress, and higher food prices well into the second half of the year even after Pacific sea-surface readings retreat.",
+      "Those physical risks quickly ripple into macroeconomic policy. In South and Southeast Asia, drier pre-monsoon months heighten pressure on irrigation reserves, electricity demand for cooling, and urban air quality. In eastern and southern Africa, alternating drought and intense flooding strain already stretched humanitarian budgets and rural livelihoods. For central banks and finance ministries, weather-driven food and energy spikes complicate efforts to keep consumer inflation anchored—especially in emerging economies where food carries a heavy share of household spending.",
+      "## Governance and Preparedness Trade-Offs",
+      "Climate warnings are only as effective as the domestic planning they trigger. Early-warning systems, drought-resistant seed distribution, reservoir management, heat-action plans for outdoor workers, and pre-positioned disaster financing all demonstrably reduce losses when deployed months before peak stress hits. Yet governments facing tight fiscal space and elevated sovereign borrowing costs often struggle to prioritize preventive adaptation ahead of immediate political and budget demands.",
+      "As 2027 opens, the WMO’s December bulletin shifts the question from prediction to readiness. Knowing that El Niño will begin weakening in early 2027 offers little comfort if water authorities, power utilities, farmers, and humanitarian agencies mistake a declining Pacific index for an immediate return to normal weather. The countries that weather the coming year with the least human and economic damage will be those that treat the months after the ocean peak—not just the peak itself—as the critical test of policy preparedness."
+    ],
+    "highlights": [
+      "On 22 December 2026, the WMO reported that November 2026 was the hottest month ever recorded globally, with an exceptional El Niño nearing its peak.",
+      "Central Pacific sea-surface temperatures ran 3.2°C above average in November 2026, and the easternmost equatorial Pacific reached 5.7°C above the 1991–2020 baseline.",
+      "Forecasts project very strong El Niño conditions continuing from January to March 2027 (+3.3°C above seasonal average) despite gradual weakening.",
+      "WMO Secretary-General Celeste Saulo warned that 2027 could be even hotter than 2026, exposing Africa, southern Europe, the Arabian Peninsula, Asia, and tropical South America to heat, drought, and flood risks."
+    ],
+    "sources": [
+      {
+        "label": "United Nations News — As Super El Niño Peaks, Impact Will Last Through 2027 (22 December 2026)",
+        "url": "https://news.un.org/en/story/2026/12/1169045"
+      },
+      {
+        "label": "World Meteorological Organization — Exceptional El Niño Nears Its Peak (22 December 2026)",
+        "url": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+      }
+    ]
+  },
+  {
     "id": "bangladesh-crisis-petrapole-benapole-india-diplomacy-2026",
     "topic": "geopolitics",
     "language": "en",
