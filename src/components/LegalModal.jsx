@@ -117,6 +117,17 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
               </div>
 
 
+              <h4>About the Editor</h4>
+              <div className="legal-card">
+                <strong>{SITE_CONFIG.owner} &mdash; Founder, Editor &amp; Publisher</strong>
+                <p>
+                  {SITE_CONFIG.owner} holds a Bachelor of Arts in Geography and
+                  Economics. He founded <strong>{name}</strong> to provide readers with
+                  structured, primary-source explainers on how geopolitics, public
+                  institutions, economic policy, and international trade shape the world.
+                </p>
+              </div>
+
               <div className="legal-meta-bar">
                 <span><strong>Format:</strong> Long-form Explainers</span>
                 <span><strong>Language:</strong> English</span>
