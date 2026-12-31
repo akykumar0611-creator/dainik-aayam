@@ -118,14 +118,65 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
 
 
               <h4>About the Editor</h4>
-              <div className="legal-card">
-                <strong>{SITE_CONFIG.owner} &mdash; Founder, Editor &amp; Publisher</strong>
-                <p>
-                  {SITE_CONFIG.owner} holds a Bachelor of Arts in Geography and
-                  Economics. He founded <strong>{name}</strong> to provide readers with
-                  structured, primary-source explainers on how geopolitics, public
-                  institutions, economic policy, and international trade shape the world.
-                </p>
+              <div className="editor-profile-card">
+                <div className="editor-profile-top">
+                  <div className="editor-profile-avatar" aria-hidden="true">
+                    AK
+                    <span className="editor-profile-avatar-bar" />
+                  </div>
+                  <div className="editor-profile-identity">
+                    <div className="editor-profile-name">{SITE_CONFIG.owner}</div>
+                    <div className="editor-profile-role">
+                      Founder, Editor &amp; Publisher &middot; {name}
+                    </div>
+                    <div className="editor-profile-tags">
+                      <span className="editor-profile-tag">
+                        B.A. in Geography &amp; Economics
+                      </span>
+                      <span className="editor-profile-tag">{SITE_CONFIG.location}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="editor-profile-body">
+                  <p>
+                    {SITE_CONFIG.owner} holds a Bachelor of Arts in Geography and
+                    Economics. Combining spatial understanding of borders, resources, and
+                    trade corridors with macroeconomic analysis, he founded{' '}
+                    <strong>{name}</strong> to make global policy and geopolitics clear
+                    for everyday readers.
+                  </p>
+                  <p>
+                    His editorial focus centers on primary-source verification&mdash;
+                    building structured explainers anchored directly to official government
+                    records, legislation, central bank releases, and multilateral
+                    institutions rather than fast-moving headlines.
+                  </p>
+                </div>
+
+                <div className="editor-profile-footer">
+                  <div className="editor-profile-focus">
+                    <span>Focus Desks:</span> Geopolitics &middot; Economy &middot;
+                    Trade &middot; Public Policy
+                  </div>
+                  <div className="editor-profile-links">
+                    <a href={`mailto:${email}`}>{email}</a>
+                    <a
+                      href={SITE_CONFIG.xUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      X ({SITE_CONFIG.xHandle})
+                    </a>
+                    <a
+                      href={SITE_CONFIG.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      LinkedIn
+                    </a>
+                  </div>
+                </div>
               </div>
 
               <div className="legal-meta-bar">
