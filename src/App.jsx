@@ -75,7 +75,12 @@ export default function App() {
   const [showSaved, setShowSaved] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [activeLegalPage, setActiveLegalPage] = useState(null);
+  const [activeLegalPage, setActiveLegalPage] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    const params = new URLSearchParams(window.location.search);
+    const page = params.get('page');
+    return page && LEGAL_TABS.some((t) => t.id === page) ? page : null;
+  });
   const [activeArticle, setActiveArticle] = useState(() => {
     if (typeof window === 'undefined') return null;
     const params = new URLSearchParams(window.location.search);

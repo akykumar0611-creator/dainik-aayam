@@ -3725,3 +3725,132 @@ body {
   }
 }
 
+/* Dedicated About the Editor Page */
+.editor-profile-more-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.editor-profile-more-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.editor-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  margin-bottom: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+}
+
+.editor-hero-avatar {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  background: #0F172A;
+  color: #FAF9F6;
+  font-family: 'Playfair Display', 'Libre Baskerville', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(250, 249, 246, 0.18);
+}
+
+.editor-hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.editor-hero-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.editor-hero-name {
+  margin: 0 !important;
+  font-family: 'Playfair Display', 'Libre Baskerville', Georgia, serif;
+  font-size: 1.6rem !important;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.editor-hero-role {
+  margin: 0 !important;
+  font-size: 0.88rem !important;
+  color: var(--text-muted);
+}
+
+.editor-principles {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.editor-principles li {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+.editor-connect-box {
+  padding: 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.editor-connect-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.editor-connect-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .editor-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+    gap: 14px;
+  }
+  .editor-hero-avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+  }
+  .editor-hero-name {
+    font-size: 1.38rem !important;
+  }
+}
+

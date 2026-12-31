@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '../data/siteConfig.js';
 
 export const LEGAL_TABS = [
   { id: 'about', label: 'About Us' },
+  { id: 'editor', label: 'About the Editor' },
   { id: 'editorial', label: 'Editorial Policy' },
   { id: 'copyright', label: 'Copyright & Takedown' },
   { id: 'privacy', label: 'Privacy Policy' },
@@ -160,21 +161,13 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                     Trade &middot; Public Policy
                   </div>
                   <div className="editor-profile-links">
-                    <a href={`mailto:${email}`}>{email}</a>
-                    <a
-                      href={SITE_CONFIG.xUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      className="editor-profile-more-btn"
+                      onClick={() => onSelectPage('editor')}
                     >
-                      X ({SITE_CONFIG.xHandle})
-                    </a>
-                    <a
-                      href={SITE_CONFIG.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      LinkedIn
-                    </a>
+                      Read full profile &rarr;
+                    </button>
                   </div>
                 </div>
               </div>
@@ -183,6 +176,141 @@ export default function LegalModal({ activePage, onSelectPage, onClose }) {
                 <span><strong>Format:</strong> Long-form Explainers</span>
                 <span><strong>Language:</strong> English</span>
                 <span><strong>Access:</strong> Open &amp; Account-Free</span>
+              </div>
+            </>
+          )}
+
+          {activePage === 'editor' && (
+            <>
+              <div className="editor-hero">
+                <div className="editor-hero-avatar" aria-hidden="true">
+                  AK
+                  <span className="editor-profile-avatar-bar" />
+                </div>
+                <div className="editor-hero-info">
+                  <span className="editor-hero-kicker">Editor &amp; Founder Profile</span>
+                  <h3 className="editor-hero-name">{SITE_CONFIG.owner}</h3>
+                  <p className="editor-hero-role">
+                    Founder, Editor &amp; Publisher &middot; {name}
+                  </p>
+                  <div className="editor-profile-tags">
+                    <span className="editor-profile-tag">
+                      B.A. in Geography &amp; Economics
+                    </span>
+                    <span className="editor-profile-tag">{SITE_CONFIG.location}</span>
+                    <span className="editor-profile-tag">Continuous Learner</span>
+                  </div>
+                </div>
+              </div>
+
+              <h4>My Story</h4>
+              <p className="legal-lead">
+                I am {SITE_CONFIG.owner}, a graduate in Geography and Economics who is
+                actively building deeper knowledge across geopolitics, global economics,
+                and international policy.
+              </p>
+              <p>
+                My academic background taught me to look at the world through two lenses
+                at once: geography&mdash;borders, chokepoints, resources, and trade
+                routes&mdash;and economics&mdash;inflation, central banks, public budgets,
+                and development. Over time, I realized how closely those two subjects
+                shape almost every major headline in global affairs.
+              </p>
+              <p>
+                I started <strong>{name}</strong> as a disciplined space to keep learning,
+                reading original documents, and organizing what I study into clear,
+                well-sourced explainers that anyone can read without noise or sensational
+                language. I am not writing as a distant pundit; I am an earnest student of
+                global affairs committed to doing the homework carefully and sharing it
+                transparently.
+              </p>
+
+              <h4>What I Study &amp; Cover</h4>
+              <div className="legal-grid">
+                <div className="legal-card">
+                  <strong>Geopolitics &amp; Borders</strong>
+                  <p>
+                    How treaties, strategic corridors, regional diplomacy, and international
+                    law connect nations and manage disputes.
+                  </p>
+                </div>
+                <div className="legal-card">
+                  <strong>Global Economy &amp; Central Banks</strong>
+                  <p>
+                    Official policy rate decisions, inflation trends, multilateral lending
+                    programmes, and household economic impacts.
+                  </p>
+                </div>
+                <div className="legal-card">
+                  <strong>Trade &amp; Connectivity</strong>
+                  <p>
+                    Free trade agreements, WTO rulebooks, tariffs, maritime routes, and
+                    major cross-border infrastructure projects.
+                  </p>
+                </div>
+                <div className="legal-card">
+                  <strong>Public Policy &amp; Institutions</strong>
+                  <p>
+                    How governments, parliaments, regulators, and bodies like the UN, IMF,
+                    and World Bank turn policy into action.
+                  </p>
+                </div>
+              </div>
+
+              <h4>How I Approach This Journal</h4>
+              <ul className="editor-principles">
+                <li>
+                  <strong>Primary sources first:</strong> I anchor every explainer to
+                  official government releases, legislation, central bank minutes, courts,
+                  and multilateral organizations rather than secondhand commentary.
+                </li>
+                <li>
+                  <strong>Calm, balanced tone:</strong> I try to understand competing
+                  perspectives fairly instead of taking loud partisan sides.
+                </li>
+                <li>
+                  <strong>Open to learning &amp; correction:</strong> Good research means
+                  staying humble. Whenever a fact evolves or a reader points out an error,
+                  I verify it and correct the record transparently.
+                </li>
+              </ul>
+
+              <h4>Connect With Me</h4>
+              <div className="editor-connect-box">
+                <p>
+                  Readers, fellow learners, researchers, and feedback are always welcome.
+                  Feel free to reach out for editorial notes, corrections, or thoughtful
+                  discussion.
+                </p>
+                <div className="editor-connect-links">
+                  <a className="footer-channel-pill" href={`mailto:${email}`}>
+                    <span>Email:</span>
+                    <span className="footer-channel-handle">{email}</span>
+                  </a>
+                  <a
+                    className="footer-channel-pill"
+                    href={SITE_CONFIG.xUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>X</span>
+                    <span className="footer-channel-handle">{SITE_CONFIG.xHandle}</span>
+                  </a>
+                  <a
+                    className="footer-channel-pill"
+                    href={SITE_CONFIG.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>LinkedIn</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="legal-meta-bar">
+                <span><strong>Editor:</strong> {SITE_CONFIG.owner}</span>
+                <span><strong>Education:</strong> B.A., Geography &amp; Economics</span>
+                <span><strong>Region:</strong> {SITE_CONFIG.location}</span>
               </div>
             </>
           )}
