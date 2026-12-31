@@ -727,15 +727,16 @@ export default function App() {
                 <span className="footer-wordmark">{SITE_CONFIG.wordmark}</span>
               </div>
               <p className="footer-tagline">{SITE_CONFIG.tagline}</p>
+
               <div className="footer-emails">
                 <div className="footer-email-row">
-                  <span className="footer-email-label">Editorial:</span>
+                  <span className="footer-email-label">Editorial</span>
                   <a className="footer-email" href={`mailto:${SITE_CONFIG.contactEmail}`}>
                     {SITE_CONFIG.contactEmail}
                   </a>
                 </div>
                 <div className="footer-email-row">
-                  <span className="footer-email-label">Business:</span>
+                  <span className="footer-email-label">Business</span>
                   <a
                     className="footer-email"
                     href={`mailto:${SITE_CONFIG.businessEmail}?subject=${encodeURIComponent(
@@ -745,39 +746,34 @@ export default function App() {
                     {SITE_CONFIG.businessEmail}
                   </a>
                 </div>
-                <div className="footer-email-row">
-                  <span className="footer-email-label">X:</span>
-                  <a
-                    className="footer-email"
-                    href={SITE_CONFIG.xUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {SITE_CONFIG.xHandle}
-                  </a>
-                </div>
-                <div className="footer-email-row">
-                  <span className="footer-email-label">LinkedIn:</span>
-                  <a
-                    className="footer-email"
-                    href={SITE_CONFIG.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {SITE_CONFIG.linkedinLabel}
-                  </a>
-                </div>
-                <div className="footer-email-row">
-                  <span className="footer-email-label">RSS:</span>
-                  <a
-                    className="footer-email"
-                    href="/rss.xml"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    rss.xml
-                  </a>
-                </div>
+              </div>
+
+              <div className="footer-channels" aria-label="Official channels">
+                <a
+                  className="footer-channel-pill"
+                  href={SITE_CONFIG.xUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>X</span>
+                  <span className="footer-channel-handle">{SITE_CONFIG.xHandle}</span>
+                </a>
+                <a
+                  className="footer-channel-pill"
+                  href={SITE_CONFIG.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  className="footer-channel-pill"
+                  href="/rss.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>RSS Feed</span>
+                </a>
               </div>
             </div>
 
@@ -825,7 +821,7 @@ export default function App() {
 
           <div className="footer-bottom">
             <span>© 2026 {SITE_CONFIG.name}. All rights reserved.</span>
-            <span>{SITE_CONFIG.domain}</span>
+            <span className="footer-domain">{SITE_CONFIG.domain}</span>
           </div>
         </div>
       </footer>

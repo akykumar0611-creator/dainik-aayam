@@ -79,28 +79,32 @@ export default function ReferenceDesk({ onOpenArticleId }) {
             <tbody>
               {CENTRAL_BANK_RATES.map((row) => (
                 <tr key={row.code}>
-                  <td>
+                  <td data-label="Economy">
                     <span className="rate-economy">{row.economy}</span>
                     <span className="rate-code">{row.code}</span>
                   </td>
-                  <td>
-                    <div className="rate-bank">{row.bank}</div>
-                    <div className="rate-label">{row.rateLabel}</div>
+                  <td data-label="Central Bank">
+                    <div className="rate-cell-value">
+                      <div className="rate-bank">{row.bank}</div>
+                      <div className="rate-label">{row.rateLabel}</div>
+                    </div>
                   </td>
-                  <td>
-                    <div className="rate-value">{row.rate}</div>
-                    {row.secondaryNote && (
-                      <div className="rate-secondary">{row.secondaryNote}</div>
-                    )}
+                  <td data-label="Policy Rate">
+                    <div className="rate-cell-value">
+                      <div className="rate-value">{row.rate}</div>
+                      {row.secondaryNote && (
+                        <div className="rate-secondary">{row.secondaryNote}</div>
+                      )}
+                    </div>
                   </td>
-                  <td>
+                  <td data-label="Last Move">
                     <span className={`rate-move-badge ${row.moveDirection}`}>
                       {row.lastMove}
                     </span>
                   </td>
-                  <td className="rate-meta">{row.effectiveDate}</td>
-                  <td className="rate-meta">{row.nextMeeting}</td>
-                  <td>
+                  <td data-label="Effective" className="rate-meta">{row.effectiveDate}</td>
+                  <td data-label="Next Meeting" className="rate-meta">{row.nextMeeting}</td>
+                  <td data-label="Source">
                     <a
                       href={row.sourceUrl}
                       target="_blank"
@@ -123,7 +127,7 @@ export default function ReferenceDesk({ onOpenArticleId }) {
             <input
               type="search"
               className="glossary-search-input"
-              placeholder="Search a word (e.g. tariff, embargo, inflation)..."
+              placeholder="Search words (tariff, repo, sanctions)..."
               value={termQuery}
               onChange={(e) => setTermQuery(e.target.value)}
               aria-label="Search glossary terms"
