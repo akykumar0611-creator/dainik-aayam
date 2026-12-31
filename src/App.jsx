@@ -15,6 +15,8 @@ import { ARTICLES } from './data/articles.js';
 import LegalModal, { LEGAL_TABS } from './components/LegalModal.jsx';
 import ArticleReaderModal from './components/ArticleReaderModal.jsx';
 import NewsChatbot from './components/NewsChatbot.jsx';
+import FiveNumbersStrip from './components/FiveNumbersStrip.jsx';
+import ReferenceDesk from './components/ReferenceDesk.jsx';
 
 const STORAGE_BOOKMARKS = 'dainik_aayam_saved_articles';
 const STORAGE_THEME = 'dainik_aayam_theme';
@@ -127,6 +129,11 @@ export default function App() {
     } catch {
       // ignore history errors
     }
+  };
+
+  const openArticleById = (id) => {
+    const found = ARTICLES.find((a) => a.id === id);
+    if (found) openArticle(found);
   };
 
   const closeArticle = () => {
@@ -545,6 +552,10 @@ export default function App() {
           </section>
         )}
 
+        {showHero && (
+          <FiveNumbersStrip onOpenArticleId={openArticleById} />
+        )}
+
         {/* Section Header */}
         {(gridArticles.length > 0 || !showHero) && (
           <div className="meta-bar">
@@ -683,6 +694,8 @@ export default function App() {
             </button>
           </div>
         )}
+
+        <ReferenceDesk onOpenArticleId={openArticleById} />
       </main>
 
       <footer className="site-footer">
