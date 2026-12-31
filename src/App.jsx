@@ -774,6 +774,14 @@ export default function App() {
                 >
                   <span>RSS Feed</span>
                 </a>
+                <a
+                  className="footer-channel-pill"
+                  href="/magazines/the-strategic-folio-issue-01-dec-2026.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Issue 01 PDF</span>
+                </a>
               </div>
             </div>
 
