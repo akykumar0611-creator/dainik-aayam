@@ -3854,3 +3854,83 @@ body {
   }
 }
 
+/* ===== Prominent Monthly Journal PDF Banner ===== */
+.journal-pdf-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #0F172A;
+  color: #FAF9F6;
+  border-left: 5px solid #991B1B;
+  padding: 20px 26px;
+  margin: 22px 0 28px;
+}
+
+.journal-pdf-copy {
+  max-width: 680px;
+}
+
+.journal-pdf-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #FCA5A5;
+  margin-bottom: 5px;
+}
+
+.journal-pdf-title {
+  font-family: 'Playfair Display', 'Libre Baskerville', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FAF9F6;
+  margin: 0 0 5px;
+}
+
+.journal-pdf-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #CBD5E1;
+  margin: 0;
+}
+
+.journal-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 11px 20px;
+  background: #FAF9F6;
+  color: #0F172A;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #FAF9F6;
+  transition: background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.journal-pdf-btn:hover {
+  background: #991B1B;
+  border-color: #991B1B;
+  color: #FAF9F6;
+}
+
+@media (max-width: 720px) {
+  .journal-pdf-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 18px;
+    gap: 14px;
+    margin: 18px 0 22px;
+  }
+  .journal-pdf-title {
+    font-size: 1.25rem;
+  }
+  .journal-pdf-btn {
+    width: 100%;
+  }
+}

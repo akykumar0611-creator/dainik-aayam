@@ -558,7 +558,26 @@ export default function App() {
         )}
 
         {showHero && (
-          <FiveNumbersStrip onOpenArticleId={openArticleById} />
+          <>
+            <FiveNumbersStrip onOpenArticleId={openArticleById} />
+            <section className="journal-pdf-banner" aria-label="January 2027 Journal Edition PDF">
+              <div className="journal-pdf-copy">
+                <span className="journal-pdf-kicker">Monthly Journal · January 2027</span>
+                <h2 className="journal-pdf-title">The January 2027 Edition</h2>
+                <p className="journal-pdf-desc">
+                  Seventeen global journals, The Almanac, early 2027 policy dates, central bank rates, and 34 official primary sources in a 26-page print-ready PDF.
+                </p>
+              </div>
+              <a
+                href="/magazines/the-strategic-folio-january-2027.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="journal-pdf-btn"
+              >
+                Read PDF Edition →
+              </a>
+            </section>
+          </>
         )}
 
         {/* Section Header */}
@@ -781,11 +800,11 @@ export default function App() {
                 </a>
                 <a
                   className="footer-channel-pill"
-                  href="/magazines/the-strategic-folio-issue-01-dec-2026.pdf"
+                  href="/magazines/the-strategic-folio-january-2027.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>Issue 01 PDF</span>
+                  <span>January 2027 PDF</span>
                 </a>
               </div>
             </div>
@@ -833,7 +852,7 @@ export default function App() {
           </div>
 
           <div className="footer-bottom">
-            <span>© 2026 {SITE_CONFIG.name}. All rights reserved.</span>
+            <span>© 2026–2027 {SITE_CONFIG.name}. All rights reserved.</span>
             <span className="footer-domain">{SITE_CONFIG.domain}</span>
           </div>
         </div>
