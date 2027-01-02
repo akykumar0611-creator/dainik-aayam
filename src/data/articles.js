@@ -3,6 +3,216 @@
 
 export const ARTICLES = [
   {
+    "id": "eu-uk-ev-battery-rules-of-origin-2027",
+    "topic": "trade",
+    "language": "en",
+    "tag": "Automotive Trade · EU & UK",
+    "title": "Battery Rules and Temporary Fixes: Inside the EU-UK Electric Vehicle Origin Shift Taking Effect in 2027",
+    "summary": "Product-specific rules of origin under the EU-UK Trade and Cooperation Agreement tighten for electric vehicle batteries and cathode materials on 1 January 2027, softened by Partnership Council Decision No. 2/2026 allowing temporary accounting segregation.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2027-01-02",
+    "readTime": "7 min read",
+    "featured": true,
+    "image": "/images/eu-uk-ev-battery-2027.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "On 1 January 2027, one of the most technically consequential trade deadlines in European automotive manufacturing quietly took effect across the English Channel. Under the EU-UK Trade and Cooperation Agreement (TCA), stricter product-specific rules of origin now govern battery cells, battery modules, battery packs, and related parts used in electrified vehicles traded between the European Union and the United Kingdom. Crucially, those rules now extend directly into the upstream origin of cathode active materials, the chemical core that determines a large share of an electric vehicle battery's cost and performance.",
+      "To prevent an abrupt tariff shock across tightly integrated factories on both sides of the Channel, the EU-UK Partnership Council intervened shortly before the New Year. On 21 December 2026, it adopted Decision No. 2/2026, introducing two temporary procedural arrangements aimed at giving manufacturers realistic compliance flexibility without abandoning the broader push to localize European battery supply chains.",
+      "## How the New Origin Rules Work",
+      "Free trade agreements eliminate tariffs only for goods that qualify as genuinely originating inside the participating markets. In automotive manufacturing, where a finished electric vehicle blends metals, chemicals, cells, electronics, and chassis parts from multiple continents, rules of origin establish how much value or processing must occur locally for a car or battery pack to cross the border duty-free.",
+      "Under the updated EU-UK TCA schedule effective from 1 January 2027, the threshold no longer stops at final pack assembly. Battery cells, modules, packs, and electrified vehicle parts must satisfy stricter origin requirements, including provisions covering cathode active materials. For automakers accustomed to sourcing refined lithium chemicals, cathode precursors, or specialty cells from East Asia, meeting those benchmarks inside Europe remains a multi-year industrial challenge because domestic gigafactory and refining capacity has scaled unevenly.",
+      "## What Partnership Council Decision No. 2/2026 Changes",
+      "According to the official notice published by the European Commission's Directorate-General for Taxation and Customs Union on 22 December 2026, Decision No. 2/2026 creates two practical bridges for businesses moving hybrid, plug-in hybrid, and fully electric vehicles across the EU-UK frontier.",
+      "The first mechanism permits the temporary application of accounting segregation to electric vehicle batteries, cells, modules, packs, and their main components. In plain industrial terms, accounting segregation lets a factory store physically identical originating and non-originating materials together inside the same warehouse or production line, tracking their origin status through audited inventory ledgers rather than forcing companies to build expensive duplicate storage silos and parallel assembly tracks.",
+      "The second arrangement establishes temporary flexibility regarding the validity of origin documents. Together, the two measures reduce administrative friction and lower the risk that minor documentation mismatches or warehouse mixing automatically trigger standard import tariffs on compliant shipments.",
+      "## Weighing Supply-Chain Sovereignty Against Cost",
+      "Supporters of strict rules of origin argue that without firm deadlines linking duty-free access to local cathode and cell production, Europe risks turning its automotive sector into an assembly shell dependent on distant chemical refineries. Clear origin milestones create guaranteed demand for European gigafactories, mineral processors, and cathode plants seeking long-term investor financing.",
+      "Manufacturers and trade specialists counter that tightening origin rules faster than domestic supply matures imposes immediate cost pressures. Even with accounting segregation, factories that still lack enough local cathode active materials face either costly supplier switching or tariff exposure that erodes margins on electric vehicles already competing against lower-priced global models. Consumers ultimately feel those compliance costs through vehicle sticker prices and slower fleet electrification.",
+      "## What to Watch Across 2027",
+      "Through the first half of 2027, customs authorities and automotive suppliers across the EU and UK will monitor how smoothly audited accounting-segregation systems operate under real factory throughput, and how rapidly European cathode processing projects reach commercial qualification. Rather than reopening the TCA itself, Decision No. 2/2026 demonstrates how Brussels and London are leaning on targeted technical committees to keep cross-border manufacturing moving while industrial policy catches up."
+    ],
+    "highlights": [
+      "Effective 1 January 2027, updated product-specific rules of origin under the EU-UK TCA apply to EV battery cells, modules, packs, and cathode active materials.",
+      "On 21 December 2026, the EU-UK Partnership Council adopted Decision No. 2/2026 establishing two temporary arrangements for EVs and battery components.",
+      "Temporary accounting segregation lets manufacturers track originating and non-originating battery materials via audited inventory records without separate physical silos.",
+      "The temporary flexibility also covers the validity of origin documents, easing compliance risks while European cathode and gigafactory capacity expands."
+    ],
+    "sources": [
+      {
+        "label": "European Commission, Taxation and Customs Union — EU-UK TCA EV Battery Rules of Origin & Decision No. 2/2026 (22 December 2026)",
+        "url": "https://taxation-customs.ec.europa.eu/news/eu-uk-trade-and-cooperation-agreement-tca-2026-12-22_en"
+      }
+    ]
+  },
+  {
+    "id": "uk-pm-burnham-trump-middle-east-call-2027",
+    "topic": "geopolitics",
+    "language": "en",
+    "tag": "Transatlantic Diplomacy · UK & U.S.",
+    "title": "London Urges Restraint: Inside the New Year Call Between Downing Street and the White House",
+    "summary": "In a 1 January 2027 readout from 10 Downing Street, UK Prime Minister Andy Burnham pressed U.S. President Donald Trump to consider all alternatives to military action in the Middle East and emphasized restraint alongside diplomacy with Iran.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2027-01-02",
+    "readTime": "6 min read",
+    "featured": false,
+    "image": "/images/uk-us-diplomacy-2027.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "Official diplomatic readouts rarely waste words, and the brief statement issued by 10 Downing Street on the evening of 1 January 2027 was strikingly direct. Following a telephone conversation with U.S. President Donald Trump, Prime Minister Andy Burnham placed Middle East escalation at the center of transatlantic diplomacy for the opening day of the new year. According to the UK government press release, the Prime Minister pressed for all alternatives to military action in the region to be considered and reiterated the need for Iran to engage in meaningful diplomacy.",
+      "Coming at a moment when maritime chokepoints, energy inflation, and regional conflict weigh heavily on European and global economies, the wording signaled London's determination to anchor alliance discussions firmly around de-escalation. Downing Street emphasized two intertwined concerns: how ongoing conflict affects citizens both at home and inside the Middle East, and the urgent need for restraint on all sides.",
+      "## Reading the Diplomatic Signals",
+      "In bilateral diplomacy between close security allies like the United Kingdom and the United States, public summaries serve a dual purpose. First, they reassure domestic publics and regional partners that senior leaders are actively managing crisis risks directly at the head-of-government level. Second, they carefully document nuance where capitals share broad strategic objectives yet weigh tactical risks differently.",
+      "Notably, the Downing Street readout avoided declaring any formal policy breakthrough or announcing new multilateral summits. Instead, it balanced two distinct messages simultaneously. Toward Washington, London urged full exploration of non-military options before any expansion of force. Toward Tehran, the British government placed clear responsibility on Iran to pursue meaningful diplomatic engagement rather than escalating confrontation. The statement closed with the standard yet essential commitment that both leaders agreed to stay in close touch.",
+      "## Domestic Economic Exposure Behind Foreign Policy",
+      "Burnham's explicit reference to how ongoing conflict impacts people at home underscores a central reality of modern foreign policy. For the United Kingdom, Middle Eastern instability does not remain confined to distant sea lanes or diplomatic communiqués. Energy price shocks feed rapidly into household utility bills, aviation costs, shipping insurance premiums, and headline consumer inflation. With the Bank of England holding its policy Bank Rate at 4.00 percent in December 2026 amid stubborn global price pressures, another regional supply shock would complicate fiscal and monetary planning across Whitehall and Threadneedle Street alike.",
+      "That economic linkage explains why European capitals have grown increasingly vocal in urging restraint. Even when defense partnerships remain close, governments facing tight budgets and inflation-weary electorates weigh the downstream cost of wider military escalation across the Strait of Hormuz, the Red Sea, and regional energy corridors.",
+      "## Balancing Deterrence and De-escalation",
+      "Supporters of Downing Street's approach argue that early, calm allied consultation prevents miscalculation and preserves diplomatic off-ramps during volatile periods. Keeping channels open directly between London and Washington ensures that any future sanctions, maritime protection operations, or diplomatic initiatives remain coordinated rather than fragmented.",
+      "Skeptics of restraint-first messaging often raise the counterargument that appeals for diplomacy lose leverage unless backed by credible deterrence and concrete compliance from Tehran. From that perspective, diplomacy succeeds only when adversaries conclude that escalation carries unacceptable strategic and economic costs.",
+      "## Immediate Tests Ahead",
+      "Because the 1 January readout was concise, concrete diplomatic movement will become visible over the coming weeks through foreign ministry follow-ups, European Council coordination as Lithuania chairs EU Foreign Affairs talks on 25 January, and whether Tehran signals tangible willingness to enter verifiable diplomatic channels. For now, London's opening message of 2027 sets a clear tone: close alignment with Washington paired with firm advocacy for exhausting every diplomatic path before force."
+    ],
+    "highlights": [
+      "On 1 January 2027, UK Prime Minister Andy Burnham spoke with U.S. President Donald Trump specifically to address the situation in the Middle East.",
+      "According to 10 Downing Street, the Prime Minister pressed for all alternatives to military action in the region to be considered.",
+      "Burnham reiterated the need for Iran to engage in meaningful diplomacy and underlined the necessity of restraint on all sides.",
+      "The UK readout linked regional conflict directly to impacts on citizens both at home and in the Middle East; both leaders agreed to remain in close touch."
+    ],
+    "sources": [
+      {
+        "label": "UK Prime Minister's Office, 10 Downing Street — PM Call With President Trump of the United States (1 January 2027)",
+        "url": "https://www.gov.uk/government/news/pm-call-with-president-trump-of-the-united-states-1-january-2027"
+      }
+    ]
+  },
+  {
+    "id": "rbi-financial-stability-report-december-2026",
+    "topic": "economy",
+    "language": "en",
+    "tag": "Financial Stability · India",
+    "title": "Resilience With New Fault Lines: Inside the Reserve Bank of India's December 2026 Stability Report",
+    "summary": "Releasing its half-yearly Financial Stability Report on 30 December 2026, the RBI confirmed strong capital buffers across Indian banks and non-banks while warning of global debt, cyber-attacks, and AI-linked financial interconnectedness.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2027-01-02",
+    "readTime": "7 min read",
+    "featured": false,
+    "image": "/images/rbi-mumbai-finance-2027.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "Closing out 2026, India's central bank delivered a measured verdict on the health of the domestic financial system. On 30 December 2026, the Reserve Bank of India released the December 2026 edition of its half-yearly Financial Stability Report (FSR), reflecting the collective assessment of the Sub-Committee of the Financial Stability and Development Council. Its headline conclusion is reassuring yet unmistakably vigilant: Indian banks, non-banking financial companies, and insurers carry strong capital buffers and improved asset quality, even as global vulnerabilities tied to public debt, cyber-attacks, and artificial intelligence financing grow sharper.",
+      "Published alongside the RBI's December 2026 monthly Bulletin released six days earlier, the report offers a comprehensive snapshot of South Asia's largest economy entering 2027 at a moment when major central banks have tightened monetary policy to contain renewed inflation pressures.",
+      "## What Macro Stress Tests Show",
+      "The FSR evaluates how the domestic financial sector would absorb severe hypothetical shocks across credit quality, interest rates, and liquidity. According to the official RBI press release, macro stress tests reaffirmed the banking system's resilience, concluding that aggregate capital ratios remain well above regulatory minimum thresholds even under adverse scenarios.",
+      "That strength reflects several years of balance-sheet repair. Domestic banks entered 2027 with adequate capital and liquidity cushions, sustained profitability, and improved asset quality compared with earlier credit cycles. Non-banking financial intermediaries, spanning NBFCs and insurance companies, similarly posted low non-performing assets, healthy earnings, and adequate solvency buffers.",
+      "## Three Global Risks Moving Front and Center",
+      "What stood out most in the December 2026 assessment was the shift in how regulators describe emerging global risks. The RBI noted that the global financial system held up despite heightened geopolitical uncertainty and tightening financial conditions, yet highlighted a reassessment of artificial intelligence investment prospects as a live market variable.",
+      "Specifically, the report flagged three structural vulnerabilities that could amplify instability over time: elevated global public debt levels, rising financial interconnectedness linked to AI-related financing, and increasing operational risks driven by cyber-attacks. For regulators, the AI caution is especially notable. As global technology firms, lenders, and private credit funds commit massive capital to data centers and compute infrastructure, sharp repricing in AI equity or credit markets could transmit stress rapidly across interconnected balance sheets.",
+      "## Pairing Stability With Tighter Monetary Policy",
+      "The FSR lands directly alongside a firmer monetary stance detailed in the RBI's December 2026 Bulletin. While describing Indian growth as resilient through Q2 of fiscal year 2026-27 with continuing high-frequency momentum in Q3, the Bulletin noted that domestic inflationary pressures have become more entrenched and broad-based. Because inflation exceeded the upper tolerance threshold, the Monetary Policy Committee raised the policy repo rate by 50 basis points to 6.00 percent while maintaining a calibrated tightening stance.",
+      "On public finances, the Bulletin's half-yearly review of 2026-27 found strong Central government receipts driven by robust tax collections and non-debt capital receipts, alongside sustained capital expenditure momentum. Central revenue expenditure edged higher, which the study noted possibly reflected the impact of the ongoing West Asia conflict. State governments preserved their infrastructure spending thrust while containing revenue outlays, helping lower the general government gross fiscal deficit as a share of GDP in both Q1 and Q2 compared with a year earlier.",
+      "## Guarding Operational and Cyber Channels",
+      "Rounding out the regulatory picture, a separate Ombudsman Scheme study in the December Bulletin examined roughly 1.08 lakh resolved customer complaints from 2025-26, finding that digital payments, credit reporting, loan servicing, and credit card servicing accounted for nearly 60 percent of recurring grievances. Together, the findings reinforce a clear message for Indian lenders entering 2027: balance-sheet capital shields banks against traditional credit downturns, but customer trust and systemic stability increasingly depend on cyber resilience, disciplined AI governance, and reliable digital payment operations ahead of the next MPC review in early February."
+    ],
+    "highlights": [
+      "The RBI's December 2026 Financial Stability Report (30 December) confirmed that aggregate bank capital ratios stay well above regulatory minima under adverse stress scenarios.",
+      "Both NBFCs and insurers remain financially sound, supported by low non-performing assets, healthy profitability, and adequate solvency buffers.",
+      "Key emerging vulnerabilities flagged globally include elevated public debt, growing financial interconnectedness linked to AI-related financing, and cyber-attack risks.",
+      "The companion December 2026 Bulletin noted lower general government fiscal deficit-to-GDP in Q1 and Q2 2026-27 alongside the MPC's 50 bps repo rate hike."
+    ],
+    "sources": [
+      {
+        "label": "Reserve Bank of India — Financial Stability Report, December 2026 (Press Release 2026-2027/1810, 30 December 2026)",
+        "url": "https://m.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64288"
+      },
+      {
+        "label": "Reserve Bank of India — RBI Bulletin, December 2026 (Press Release 2026-2027/1776, 24 December 2026)",
+        "url": "https://m.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64254"
+      }
+    ]
+  },
+  {
+    "id": "australia-ato-proactive-cyber-pause-2027",
+    "topic": "technology",
+    "language": "en",
+    "tag": "Cybersecurity · Australia",
+    "title": "When Silence Is Defense: Inside Australia's Proactive Cyber Pause on Online Tax Services",
+    "summary": "Citing fast-developing cyber threats without any confirmed breach, the Australian Taxation Office took key online registries and portals offline between 24 December 2026 and 4 January 2027, illustrating a shift toward preemptive public-sector shutdowns.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2027-01-02",
+    "readTime": "6 min read",
+    "featured": false,
+    "image": "/images/australia-cyber-defense-2027.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "Public agencies typically take digital portals offline only after something breaks. Over the 2026-27 year-end holiday window, the Australian Taxation Office (ATO) chose a starkly different posture. Beginning 24 December 2026 and continuing through 4 January 2027, Canberra proactively deactivated a wide cluster of public-facing online services, stating explicitly that the move responded to the fast-developing nature of cyber threats rather than any confirmed intrusion.",
+      "In its official service notice, the ATO stressed twice that its core systems remain secure and that no breaches of ATO systems occurred. Yet the scope of the precaution is remarkable: more than a dozen digital gateways serving foreign investors, non-residents, corporate directors, small businesses, and departing workers were paused simultaneously to minimize attack surfaces while cybersecurity teams monitored evolving risks.",
+      "## Which Digital Services Went Offline",
+      "While the primary ATO informational website stayed live throughout the holiday stretch, several transactional portals, calculators, and forms were temporarily unavailable. The paused roster includes online services for foreign investors, non-resident services (marked unavailable until further notice), Departing Australia Superannuation Payment claims, and core business-registry portals: the Australian Business Register for applying and managing Australian Business Numbers, and Australian Business Registry Services for director identification numbers.",
+      "Additional suspended systems spanned SuperTICK, SuperMatch, online Tax File Number applications, Individual Auto Registration, the National Tax Clinics site, ATO Community, Tax, Super + You, small-business educational tools, and ATO Careers. For tax practitioners, newly appointed company directors, and non-resident taxpayers completing year-end compliance, the pause created measurable administrative friction during an already compressed calendar window.",
+      "## Why Governments Choose Holiday Preemption",
+      "Cybersecurity defenders have long noted that major public holidays represent prime targeting windows. Corporate and agency staffing thins out during late December, third-party vendor response times lengthen, and threat actors exploit the gap between initial vulnerability disclosure and emergency patching. Taking non-emergency portals offline proactively narrows the window for automated scanning, credential stuffing, or rapid exploitation of zero-day flaws.",
+      "This risk-first mindset reflects hard-earned lessons across Australia and other advanced economies over the past five years, where high-profile data breaches across telecommunications, healthcare, and financial intermediaries carried steep political, financial, and privacy costs. In that climate, protecting sensitive taxpayer identity records temporarily outweighs uninterrupted convenience for low-frequency filings.",
+      "## Weighing Disruption Against Security",
+      "Supporters of preemptive shutdowns argue that disciplined temporary isolation demonstrates mature cyber governance. Shutting doors before an intruder steps inside avoids costly forensic recovery, identity-fraud remediation for millions of citizens, and lasting erosion of public trust in digital government.",
+      "Critics and business groups highlight the practical trade-off. Relying on multi-day outages risks normalizing service disruption whenever threat intelligence spikes. Small businesses awaiting business registration numbers, investors managing filing deadlines, and non-residents facing open-ended downtime need clear fallback channels, timely status updates, and reliable restoration schedules once threat windows ease.",
+      "## The Restoration Test on 4 January",
+      "With most suspended portals scheduled to return on Monday, 4 January 2027, the ATO's precautionary pause stands as a revealing early-2027 case study in digital statecraft. As governments worldwide digitize tax registries, identity credentials, and payments, keeping systems both open and resilient is becoming one of public administration's defining operational tests."
+    ],
+    "highlights": [
+      "Between 24 December 2026 and 4 January 2027, the Australian Taxation Office proactively took over a dozen online services offline due to fast-developing cyber threats.",
+      "The agency confirmed its systems remain secure with zero breaches, framing the step strictly as a precautionary risk-reduction measure.",
+      "Impacted portals include foreign investor and non-resident services, ABR (ABN management), ABRS (director IDs), SuperTICK, SuperMatch, and online TFN applications.",
+      "Most paused services are scheduled to resume on Monday, 4 January 2027, while non-resident online services remain unavailable until further notice."
+    ],
+    "sources": [
+      {
+        "label": "Australian Taxation Office — ATO Systems December 2026 to January 2027 (Updated 24 December 2026)",
+        "url": "https://www.ato.gov.au/online-services/ato-systems-december-2026-to-january-2027"
+      }
+    ]
+  },
+  {
+    "id": "un-peacekeeping-capability-requirements-paper-2027",
+    "topic": "security",
+    "language": "en",
+    "tag": "Peace Operations · United Nations",
+    "title": "Helicopters, Drones, and Readiness Gaps: Inside the UN's December 2026 Peacekeeping Blueprint",
+    "summary": "Published on 31 December 2026 ahead of the 2027 Peacekeeping Ministerial, the UN's Uniformed Capability Requirements paper highlights an acute shortage of medium utility helicopters alongside urgent demand for drones, counter-UAS defense, and rapid-reaction units.",
+    "author": "The Strategic Folio Editorial",
+    "date": "2027-01-02",
+    "readTime": "7 min read",
+    "featured": false,
+    "image": "/images/un-peacekeeping-aviation-2027.webp",
+    "imageCredit": "Editorial Photo: The Strategic Folio",
+    "body": [
+      "United Nations peacekeeping enters 2027 facing a demanding equation: fewer resources, complex mission transitions, and increasingly sophisticated asymmetric threats. Released on 31 December 2026 through the Peacekeeping Capability Readiness System (PCRS), the UN's December 2026 Current and Emerging Uniformed Capability Requirements paper sets out a candid inventory of what blue-helmet operations actually lack today and what Member States must pledge ahead of the 2027 Peacekeeping Ministerial.",
+      "Landing on the exact day UNIFIL's core mandate in southern Lebanon concluded and days after the Security Council renewed AUSSOM in Somalia for one final transitional year, the paper underscores a pivotal shift in multilateral security doctrine. Traditional static infantry buffers are giving way to demands for agile, technologically enabled, and rapidly deployable forces capable of operating across vast terrain with tighter budgets.",
+      "## The Acute Aviation Bottleneck",
+      "Top among the paper's identified military deficits is an acute shortage of Medium Utility Helicopter units. In remote conflict zones spanning Central Africa and contested borderlands, helicopters are far more than transport luxuries. They serve as the backbone of rapid troop movement, aerial resupply during rainy-season road collapses, casualty evacuation for injured peacekeepers, and deterrence visibility across sprawling areas of responsibility.",
+      "Without sufficient utility aviation committed by troop-contributing countries, even well-trained infantry contingents struggle to respond swiftly when violence flares miles from main operating bases. Because military helicopters are expensive to deploy, insure, and maintain in harsh climates, bridging that gap requires sustained political commitment and reimbursement predictability from major UN financial contributors.",
+      "## Drones, Counter-Drones, and Modern Threats",
+      "Beyond aviation, the December 2026 blueprint reflects how rapidly modern battlefield technology has altered peace operations. The UN explicitly prioritized unmanned aircraft systems (UAS) for situational awareness alongside counter-UAS capabilities to defend personnel and bases against hostile drones. Additional high-priority military requirements include quick reaction forces, mobile infantry, military engineering, explosive ordnance disposal, and field medical support.",
+      "On the policing side, the paper emphasizes specialized Formed Police Units, rapid response capabilities, francophone contingents suited to operations across French-speaking regions of Africa, and Specialized Police Teams. Across both military and police tracks, three themes anchor future operational effectiveness: greater mobility, sharper situational awareness, and stronger force protection.",
+      "## Readiness Versus Paper Pledges",
+      "The Peacekeeping Capability Readiness System remains the UN's principal framework for generating, inspecting, and deploying uniformed units. Official examples highlighted in the release point to recent deployments and selections for MONUSCO in the Democratic Republic of the Congo and UNISFA in Abyei as evidence that the system's Rapid Deployment Level can deliver timely reinforcements when Member States meet inspection standards.",
+      "Yet the report cautions candidly that significant readiness gaps persist across several capability categories. A pledge listed on paper does not translate into immediate field availability unless equipment is maintained, personnel complete pre-deployment training, and national governments retain political clearance to deploy on short notice. Accordingly, the paper urges both fresh pledges and accelerated readiness assessments.",
+      "## Preparing for the 2027 Ministerial",
+      "The capability paper arrives against the backdrop of the UN General Assembly's newly adopted $3.39 billion regular budget for 2027 and broader reform efforts aimed at stretching multilateral funds further. Over the coming months, findings from the ongoing Peacekeeping Capability Study will guide diplomatic pledges leading up to the 2027 Peacekeeping Ministerial. Whether contributing capitals commit scarce helicopters, counter-drone sensors, and rapid-reaction units rather than only headline troop counts will determine how credibly UN peace operations protect civilians in the decade ahead."
+    ],
+    "highlights": [
+      "Released on 31 December 2026, the UN's Uniformed Capability Requirements paper highlights an acute shortage of Medium Utility Helicopter units across peace operations.",
+      "Key emerging priorities include unmanned aircraft systems (UAS), counter-UAS defenses, quick reaction forces, mobile infantry, engineering, EOD, and medical support.",
+      "Police priorities emphasize specialized Formed Police Units, rapid response units, francophone contingents, and Specialized Police Teams.",
+      "The report calls for accelerated readiness assessments and fresh Member State pledges ahead of the 2027 Peacekeeping Ministerial, citing MONUSCO and UNISFA RDL deployments."
+    ],
+    "sources": [
+      {
+        "label": "United Nations Peacekeeping Capability Readiness System — December 2026 Uniformed Capability Requirements Paper (31 December 2026)",
+        "url": "https://pcrs.un.org/en/news/december-2026-uniformed-capability-requirements-paper-out"
+      }
+    ]
+  },
+  {
     "id": "us-section-232-refined-copper-tariffs-january-2027",
     "topic": "trade",
     "language": "en",
